@@ -5,7 +5,7 @@ export const experiences: ExperienceData[] = [
   {
     id: "cgi-ai-intern",
     company: "CGI",
-    role: { en: "AI Software Engineering Intern", fr: "Stagiaire en ingénierie logicielle IA" },
+    role: { en: "Artificial Intelligence Intern", fr: "Stagiaire en intelligence artificielle" },
     type: "internship",
     title: {
       en: "Production-grade RAG agent for internal IT support",
@@ -23,7 +23,7 @@ export const experiences: ExperienceData[] = [
         en: "Internal support requests live scattered across PDFs and Jira tickets. Answering them consistently required an agent able to retrieve the right context and escalate when unsure.",
         fr: "Les demandes de support interne sont dispersées dans des PDF et des tickets Jira. Y répondre de façon cohérente demandait un agent capable de récupérer le bon contexte et d'escalader en cas de doute.",
       } as const,
-    technologies: ["Python", "LangGraph", "FastAPI", "PostgreSQL", "React", "Elasticsearch", "Docker", "NVIDIA Nemotron"],
+    technologies: ["Python", "LangGraph", "NVIDIA Nemotron", "Elasticsearch", "FastAPI", "PostgreSQL", "React", "Docker", "LangSmith", "Playwright"],
     responsibilities: [
       {
         en: "Designed and shipped a multi-agent RAG assistant (LangGraph, 6 agents) that answers internal IT support requests and escalates to a human when unsure.",
@@ -34,8 +34,8 @@ export const experiences: ExperienceData[] = [
         fr: "Mise en place d'une recherche hybride (Elasticsearch BM25 + kNN, reranking) sur la documentation PDF et l'historique des tickets Jira.",
       },
       {
-        en: "Delivered it end to end: FastAPI backend, React chat with human-in-the-loop validation, Docker deployment and LangSmith monitoring.",
-        fr: "Livraison de bout en bout : backend FastAPI, chat React avec validation humaine (human-in-the-loop), déploiement Docker et monitoring LangSmith.",
+        en: "Delivered it end to end: FastAPI backend, React chat with human-in-the-loop validation, Docker deployment, LangSmith tracing and Playwright end-to-end tests (agent-to-agent).",
+        fr: "Livraison de bout en bout : backend FastAPI, chat React avec validation humaine (human-in-the-loop), déploiement Docker, tracing LangSmith et tests end-to-end Playwright (agent-to-agent).",
       },
     ],
     projectSlug: "cgi-agentic-rag",
@@ -65,16 +65,16 @@ export const experiences: ExperienceData[] = [
     technologies: ["Python", "Pandas", "Scikit-learn", "Matplotlib", "Seaborn"],
     responsibilities: [
       {
-        en: "Automated the sales-reporting chain in Python (extraction, cleaning, transformation), replacing manual steps.",
-        fr: "Automatisation de la chaîne de reporting des ventes en Python (extraction, nettoyage, transformation), en remplacement d'étapes manuelles.",
+        en: "Built a Python data pipeline automating the extraction, cleaning and transformation of 500 MB of multi-source sales data for faster, more reliable annual reporting.",
+        fr: "Mise en place d'un pipeline de données Python automatisant l'extraction, le nettoyage et la transformation de 500 Mo de données de vente multi-sources, pour un reporting annuel plus rapide et fiable.",
       },
       {
-        en: "Compared 5 forecasting models (Random Forest, LSTM, GRU, baselines) with rolling-origin backtesting to select the most reliable one.",
-        fr: "Comparaison de 5 modèles de prévision (Random Forest, LSTM, GRU, baselines) par backtest rolling-origin pour retenir le plus fiable.",
+        en: "Built and benchmarked 13 machine learning models with Scikit-learn to select the best sales-forecasting model.",
+        fr: "Construction et comparaison de 13 modèles de machine learning avec Scikit-learn pour retenir le meilleur modèle de prévision des ventes.",
       },
       {
-        en: "Presented trends and forecast accuracy to the demand-planning team.",
-        fr: "Restitution des tendances et de la précision des prévisions à l'équipe de planification de la demande.",
+        en: "Analysed historical and seasonal trends and reported forecast accuracy to support demand planning (Matplotlib, Seaborn).",
+        fr: "Analyse des tendances historiques et saisonnières et restitution de la précision des prévisions pour la planification de la demande (Matplotlib, Seaborn).",
       },
     ],
     projectSlug: "demand-forecasting-ml",
