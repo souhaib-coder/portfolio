@@ -27,14 +27,7 @@ export async function FeaturedProjectCard({ project }: { project: Project }) {
             {project.context && <p className="mt-3 font-mono text-xs text-subtle">{project.context}</p>}
             <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-lg">{project.description}</p>
 
-            {project.highlights && (
-              <div className="mt-8">
-                <p className="mb-3 label-mono text-subtle">{project.highlightsTitle ?? t.highlights}</p>
-                <TagList items={project.highlights} tone="accent" />
-              </div>
-            )}
-
-            <div className="mt-6">
+            <div className="mt-8">
               <p className="mb-3 label-mono text-subtle">{t.stack}</p>
               <TagList items={project.technologies} />
             </div>

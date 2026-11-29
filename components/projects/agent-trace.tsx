@@ -125,12 +125,10 @@ export function AgentTrace({ trace: data }: { trace: AgentTraceData }) {
     <div ref={rootRef} className="relative flex min-w-0 flex-col border-t border-line bg-ink/60 lg:border-t-0 lg:border-l">
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
 
-      {/* Meta */}
-      <div className="relative flex flex-wrap items-center justify-between gap-2 px-7 pt-6 font-mono text-[0.6875rem] text-subtle">
-        <span>
-          {trace.slug} · {t.meta}
-        </span>
-        <span>{t.disclaimer}</span>
+      {/* Column headers */}
+      <div aria-hidden className="relative flex gap-4 px-7 pt-6 label-mono text-subtle">
+        <span className="sm:w-40 sm:shrink-0">{t.scenariosTitle}</span>
+        <span className="hidden sm:block">{t.requestTitle}</span>
       </div>
 
       {/* Scenarios */}
@@ -244,28 +242,7 @@ export function AgentTrace({ trace: data }: { trace: AgentTraceData }) {
       </div>
 
       {/* Path + controls */}
-      <div className="relative mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line px-7 py-3.5 lg:mt-auto">
-        <ol aria-label={t.executionPath} className="flex flex-wrap items-center gap-1.5 font-mono text-[0.6875rem]">
-          {steps.map((entry, index) => (
-            <li key={`${entry.agent}-${index}`} className="flex items-center gap-1.5">
-              {index > 0 && (
-                <span aria-hidden className="text-accent/60">
-                  →
-                </span>
-              )}
-              <span
-                aria-current={index === step ? "step" : undefined}
-                className={cn(
-                  "rounded border bg-raised px-[7px] py-1 transition-colors duration-300 motion-reduce:transition-none",
-                  index === step ? "border-accent/50" : "border-line-strong",
-                  index <= step ? "text-fg" : "text-subtle",
-                )}
-              >
-                {entry.agent}
-              </span>
-            </li>
-          ))}
-        </ol>
+      <div className="relative mt-4 flex flex-wrap items-center justify-end gap-3 border-t border-line px-7 py-3.5 lg:mt-auto">
         <div className="flex gap-1.5">
           <button type="button" aria-label={t.prev} onClick={() => move(-1)} className={cn(roundButton, "w-9 text-sm")}>
             ‹
