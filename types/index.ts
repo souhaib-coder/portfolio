@@ -49,6 +49,11 @@ export interface ProjectData {
   gallery?: Array<{ src: string; alt: Text; width: number; height: number; tone?: "dark" }>;
   /** When true, the card links to /projects/[slug]. */
   hasCaseStudy?: boolean;
+  /**
+   * Layered system view shown by the card's X-ray switch. Defaults to the
+   * layers of the project's case study architecture section (see lib/content.ts).
+   */
+  architecture?: ArchitectureLayerData[];
 }
 
 /** Filter keys. Display labels live in the dictionaries. */

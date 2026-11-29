@@ -88,6 +88,10 @@ export const en = {
     filterLabel: "Filter projects by category",
     shown: (count: number) => `${count} project${count === 1 ? "" : "s"} shown`,
     pipeline: "Pipeline",
+    preview: "Preview",
+    system: "System",
+    xray: "X-ray · show architecture",
+    viewLabel: (title: string) => `Project view: ${title}`,
     categories: { All: "All", AI: "AI", Data: "Data", Backend: "Backend", Frontend: "Frontend", "Big Data": "Big Data" },
   },
   skills: {

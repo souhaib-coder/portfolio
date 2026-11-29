@@ -2,9 +2,10 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useMemo, useState } from "react";
-import { ProjectCard } from "@/components/projects/project-card";
+import { ProjectCard, type ProjectView } from "@/components/projects/project-card";
 import { FilterBar } from "@/components/ui/filter-bar";
 import { useI18n } from "@/i18n/locale-provider";
+import { cn } from "@/lib/utils";
 import type { Project, ProjectCategory } from "@/types";
 
 type Filter = "All" | ProjectCategory;
@@ -13,6 +14,10 @@ export function ProjectGrid({ projects, filters }: { projects: Project[]; filter
   const { dict } = useI18n();
   const t = dict.projects;
   const [filter, setFilter] = useState<Filter>("All");
+  // X-ray: per-card overrides on top of the global default.
+  const [xrayAll, setXrayAll] = useState(false);
+  const [views, setViews] = useState<Record<string, ProjectView>>({});
+  const hasArchitecture = projects.some((project) => project.architecture?.length);
 
   const counts = useMemo(() => {
     const result: Partial<Record<Filter, number>> = { All: projects.length };
@@ -26,15 +31,47 @@ export function ProjectGrid({ projects, filters }: { projects: Project[]; filter
 
   return (
     <div>
-      <FilterBar
-        label={t.filterLabel}
-        getLabel={(option) => t.categories[option]}
-        options={filters}
-        value={filter}
-        onChange={setFilter}
-        counts={counts}
-        className="mb-8"
-      />
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+        <FilterBar
+          label={t.filterLabel}
+          getLabel={(option) => t.categories[option]}
+          options={filters}
+          value={filter}
+          onChange={setFilter}
+          counts={counts}
+        />
+        {hasArchitecture && (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={xrayAll}
+            onClick={() => {
+              setXrayAll((value) => !value);
+              setViews({});
+            }}
+            className={cn(
+              "inline-flex min-h-9 items-center gap-2.5 rounded-full border bg-raised/60 py-1.5 pr-3.5 pl-1.5 font-mono text-xs text-fg transition-colors duration-200 hover:border-accent/50 motion-reduce:transition-none",
+              xrayAll ? "border-accent/50" : "border-line-strong",
+            )}
+          >
+            <span
+              aria-hidden
+              className={cn(
+                "relative h-5 w-8 shrink-0 rounded-full transition-colors duration-200 motion-reduce:transition-none",
+                xrayAll ? "bg-accent" : "bg-line-strong",
+              )}
+            >
+              <span
+                className={cn(
+                  "absolute top-[3px] size-3.5 rounded-full bg-fg [transition:left_0.25s_var(--ease-out-expo)] motion-reduce:transition-none",
+                  xrayAll ? "left-[15px]" : "left-[3px]",
+                )}
+              />
+            </span>
+            {t.xray}
+          </button>
+        )}
+      </div>
       <p className="sr-only" aria-live="polite">
         {t.shown(visible.length)}
       </p>
@@ -50,7 +87,12 @@ export function ProjectGrid({ projects, filters }: { projects: Project[]; filter
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="h-full"
             >
-              <ProjectCard project={project} index={index} />
+              <ProjectCard
+                project={project}
+                index={index}
+                view={views[project.slug] ?? (xrayAll ? "system" : "preview")}
+                onViewChange={(view) => setViews((current) => ({ ...current, [project.slug]: view }))}
+              />
             </motion.li>
           ))}
         </AnimatePresence>

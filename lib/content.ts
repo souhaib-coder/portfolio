@@ -8,7 +8,17 @@ import { projects } from "@/data/projects";
 import { engineeringDomains, techStack } from "@/data/skills";
 import { socials } from "@/data/socials";
 import { localize, type Locale } from "@/i18n/config";
-import type { Project, SocialLink } from "@/types";
+import type { Project, ProjectData, SocialLink } from "@/types";
+
+/** Projects without their own `architecture` reuse the layers of their case study. */
+function withArchitecture(list: ProjectData[]): ProjectData[] {
+  return list.map((project) => {
+    if (project.architecture) return project;
+    const study = caseStudies.find((entry) => entry.slug === project.slug);
+    const section = study?.sections.find((entry) => entry.kind === "architecture");
+    return section?.kind === "architecture" && section.layers.length > 0 ? { ...project, architecture: section.layers } : project;
+  });
+}
 
 /**
  * Read-side access to `data/`, resolved for one locale.
@@ -20,7 +30,7 @@ function build(locale: Locale) {
     profile: localize(profile, locale),
     navigation: localize(navigation, locale),
     experiences: localize(experiences, locale),
-    projects: localize(projects, locale),
+    projects: localize(withArchitecture(projects), locale),
     caseStudies: localize(caseStudies, locale),
     certifications: localize(certifications, locale),
     education: localize(education, locale),

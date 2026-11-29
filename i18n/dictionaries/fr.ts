@@ -90,6 +90,10 @@ export const fr: Dictionary = {
     filterLabel: "Filtrer les projets par catégorie",
     shown: (count: number) => `${count} projet${count > 1 ? "s" : ""} affiché${count > 1 ? "s" : ""}`,
     pipeline: "Pipeline",
+    preview: "Aperçu",
+    system: "Système",
+    xray: "Rayons X · voir l'architecture",
+    viewLabel: (title: string) => `Vue du projet : ${title}`,
     categories: { All: "Tous", AI: "IA", Data: "Data", Backend: "Backend", Frontend: "Frontend", "Big Data": "Big Data" },
   },
   skills: {
