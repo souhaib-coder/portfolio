@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 const COMPANY_LOGOS: Record<string, { src: string; alt: string }> = {
   cgi: { src: "/logos/cgi.png", alt: "CGI logo" },
   danone: { src: "/logos/danone.png", alt: "Danone logo" },
+  "umnia bank": { src: "/logos/umniabank.png", alt: "UMNIA Bank logo" },
 };
 
 const SCHOOL_LOGOS: Record<string, { src: string; alt: string }> = {
@@ -27,29 +28,6 @@ export function CompanyLogo({ company, className }: { company: string; className
         )}
       >
         <Image src={asset.src} alt={asset.alt} width={32} height={32} className="size-full object-contain" />
-      </span>
-    );
-  }
-
-  if (key.includes("umnia")) {
-    return (
-      <span
-        aria-hidden
-        className={cn(
-          "inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-[#10b981]/30 bg-[#10b981]/10 px-3",
-          className,
-        )}
-      >
-        <svg viewBox="0 0 24 24" className="size-5 shrink-0" fill="none">
-          <path d="M12 2.5L19.5 6.8V15.2L12 19.5L4.5 15.2V6.8L12 2.5Z" stroke="#10b981" strokeWidth="1.75" />
-          <path
-            d="M8.5 9V13.2C8.5 15 10 16.2 12 16.2C14 16.2 15.5 15 15.5 13.2V9"
-            stroke="#10b981"
-            strokeWidth="1.75"
-            strokeLinecap="round"
-          />
-        </svg>
-        <span className="font-mono text-xs font-semibold tracking-wider text-[#10b981]">UMNIA</span>
       </span>
     );
   }
