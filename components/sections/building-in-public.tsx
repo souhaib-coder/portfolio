@@ -44,8 +44,8 @@ async function Activity({ username, locale, t }: { username: string; locale: Loc
   if (!activity) return <ProfileLink username={username} t={t} />;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-3">
-      <Reveal className="flex flex-col panel p-6 sm:p-8">
+    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <Reveal className="flex min-w-0 flex-col panel p-6 sm:p-8">
         <p className="label-mono text-subtle">{t.publicRepos}</p>
         <p className="mt-3 font-display text-6xl font-medium tracking-tight text-fg">{activity.repoCount}</p>
         {activity.contributions && (
@@ -65,7 +65,7 @@ async function Activity({ username, locale, t }: { username: string; locale: Loc
         </a>
       </Reveal>
 
-      <Reveal delay={0.08} className="panel p-6 sm:p-8 lg:col-span-2">
+      <Reveal delay={0.08} className="min-w-0 panel p-6 sm:p-8 lg:col-span-2">
         {activity.contributions && <ContributionGraph weeks={activity.contributions.weeks} t={t} />}
         <p className="mb-4 label-mono text-subtle">{t.recentlyUpdated}</p>
         {activity.recentRepos.length === 0 ? (

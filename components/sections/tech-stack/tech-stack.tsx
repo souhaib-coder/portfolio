@@ -34,11 +34,13 @@ export async function TechStack() {
     <Section id="tech-stack" className="pt-0 sm:pt-0">
       <SectionHeader
         id="tech-stack"
-        index={5}
-        tag={dict.techStack.tag}
-        title={dict.techStack.title}
-        description={dict.techStack.description}
+        index={4}
+        tag={dict.skills.tag}
+        title={dict.skills.title}
+        description={dict.skills.description}
       />
+
+      {/* Tech stack explorer */}
       <Reveal>
         <TechExplorer groups={groups} />
       </Reveal>

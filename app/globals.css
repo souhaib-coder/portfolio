@@ -14,7 +14,7 @@
 
   --color-fg: #e7edf4;
   --color-muted: #9aa6b6;
-  --color-subtle: #6f7c8e;
+  --color-subtle: #8492a6;
 
   --color-accent: #2de2ff;
   --color-accent-strong: #7cefff;
@@ -23,9 +23,9 @@
   --color-success: #3ee0a1;
   --color-danger: #ff6b7d;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), var(--font-inter), ui-sans-serif, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: Arial, "Helvetica Neue", Helvetica, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", ui-monospace, monospace;
 
   --text-display: clamp(3.5rem, 0.4rem + 14.5vw, 9.5rem);
   --text-display--line-height: 0.88;
@@ -91,23 +91,23 @@
   /* Light theme: same tokens, re-tuned for contrast on a light background (WCAG AA). */
   :root[data-theme="light"] {
     color-scheme: light;
-    --grid-line: rgb(15 23 42 / 0.07);
-    --color-ink: #f6f8fb;
+    --grid-line: rgb(12 74 110 / 0.055);
+    --color-ink: #f0f9ff;
     --color-surface: #ffffff;
-    --color-raised: #eef2f7;
-    --color-overlay: #e4eaf2;
-    --color-line: #dfe5ee;
-    --color-line-strong: #c5cfdc;
-    --color-fg: #0b1220;
-    --color-muted: #475569;
-    --color-subtle: #5f6b7d;
-    --color-accent: #0e7490;
-    --color-accent-strong: #155e75;
-    --color-accent-deep: #164e63;
-    --color-violet: #5b4bd6;
-    --color-success: #047857;
+    --color-raised: #e7eff5;
+    --color-overlay: #dce8f1;
+    --color-line: #d5e1e9;
+    --color-line-strong: #b7cad8;
+    --color-fg: #0c2a3e;
+    --color-muted: #3e596b;
+    --color-subtle: #526d7e;
+    --color-accent: #0369a1;
+    --color-accent-strong: #075985;
+    --color-accent-deep: #0c4a6e;
+    --color-violet: #6554a5;
+    --color-success: #168044;
     --color-danger: #c81e3a;
-    --shadow-glow: 0 0 0 1px rgb(14 116 144 / 0.25), 0 8px 30px -10px rgb(14 116 144 / 0.35);
+    --shadow-glow: 0 0 0 1px rgb(3 105 161 / 0.18), 0 8px 30px -10px rgb(3 105 161 / 0.22);
   }
 
   html {

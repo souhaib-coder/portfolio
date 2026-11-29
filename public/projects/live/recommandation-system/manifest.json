@@ -1,0 +1,148 @@
+{
+  "projectSlug": "recommandation-system",
+  "captures": [
+    {
+      "file": "00_home.png",
+      "src": "/projects/live/recommandation-system/00_home.png",
+      "route": "/",
+      "state": "landing_page",
+      "role": "public",
+      "alt": {
+        "en": "Landing page — DocStorm live app",
+        "fr": "Page d'accueil — Application DocStorm"
+      },
+      "width": 1600,
+      "height": 3339
+    },
+    {
+      "file": "01_login.png",
+      "src": "/projects/live/recommandation-system/01_login.png",
+      "route": "/auth",
+      "state": "login_form",
+      "role": "public",
+      "alt": {
+        "en": "Login page — DocStorm e-learning platform",
+        "fr": "Page de connexion — Plateforme e-learning DocStorm"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "02_register.png",
+      "src": "/projects/live/recommandation-system/02_register.png",
+      "route": "/auth",
+      "state": "register_form",
+      "role": "public",
+      "alt": {
+        "en": "Registration form: name, email, domain of interest and learning objective",
+        "fr": "Formulaire d'inscription : nom, email, domaine d'intérêt et objectif d'apprentissage"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "03_dashboard.png",
+      "src": "/projects/live/recommandation-system/03_dashboard.png",
+      "route": "/Dashboard",
+      "state": "course_catalog",
+      "role": "user",
+      "alt": {
+        "en": "Learner dashboard: recommended courses catalog with search and filters",
+        "fr": "Tableau de bord apprenant : catalogue de cours recommandés avec recherche et filtres"
+      },
+      "width": 1600,
+      "height": 1858
+    },
+    {
+      "file": "04_dashboard_filtered.png",
+      "src": "/projects/live/recommandation-system/04_dashboard_filtered.png",
+      "route": "/Dashboard",
+      "state": "filtered_informatique",
+      "role": "user",
+      "alt": {
+        "en": "Dashboard filtered by domain (e.g. Informatique)",
+        "fr": "Tableau de bord filtré par domaine (ex. Informatique)"
+      },
+      "width": 1600,
+      "height": 1858
+    },
+    {
+      "file": "05_course_detail.png",
+      "src": "/projects/live/recommandation-system/05_course_detail.png",
+      "route": "/DetailCours/1922",
+      "state": "course_detail_view",
+      "role": "user",
+      "alt": {
+        "en": "Course detail page: PDF viewer, level badge and favorite toggle",
+        "fr": "Détail d'un cours : visionneuse PDF, badge de niveau et bouton favori"
+      },
+      "width": 1600,
+      "height": 1680
+    },
+    {
+      "file": "06_favoris.png",
+      "src": "/projects/live/recommandation-system/06_favoris.png",
+      "route": "/Favoris",
+      "state": "saved_favorites",
+      "role": "user",
+      "alt": {
+        "en": "Favorites list: saved courses for quick access",
+        "fr": "Liste des favoris : cours enregistrés pour un accès rapide"
+      },
+      "width": 1600,
+      "height": 1704
+    },
+    {
+      "file": "07_profile.png",
+      "src": "/projects/live/recommandation-system/07_profile.png",
+      "route": "/Profile",
+      "state": "user_profile",
+      "role": "user",
+      "alt": {
+        "en": "User profile: preferences, consultation history and account management",
+        "fr": "Profil utilisateur : préférences, historique de consultation et gestion du compte"
+      },
+      "width": 1600,
+      "height": 1168
+    },
+    {
+      "file": "08_admin_dashboard.png",
+      "src": "/projects/live/recommandation-system/08_admin_dashboard.png",
+      "route": "/admin/dashboard",
+      "state": "analytics_kpis",
+      "role": "admin",
+      "alt": {
+        "en": "Admin analytics dashboard: user, course and consultation KPIs",
+        "fr": "Tableau de bord analytique admin : KPI utilisateurs, cours et consultations"
+      },
+      "width": 1600,
+      "height": 2213
+    },
+    {
+      "file": "09_admin_courses.png",
+      "src": "/projects/live/recommandation-system/09_admin_courses.png",
+      "route": "/admin/courses",
+      "state": "courses_crud",
+      "role": "admin",
+      "alt": {
+        "en": "Admin course management: CRUD with search and filters",
+        "fr": "Gestion des cours admin : CRUD avec recherche et filtres"
+      },
+      "width": 1600,
+      "height": 1430
+    },
+    {
+      "file": "10_admin_users.png",
+      "src": "/projects/live/recommandation-system/10_admin_users.png",
+      "route": "/admin/users",
+      "state": "users_management",
+      "role": "admin",
+      "alt": {
+        "en": "Admin user management: list, roles and account activation",
+        "fr": "Gestion des utilisateurs admin : liste, rôles et activation des comptes"
+      },
+      "width": 1600,
+      "height": 1413
+    }
+  ]
+}

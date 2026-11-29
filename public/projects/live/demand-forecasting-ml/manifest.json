@@ -1,0 +1,70 @@
+{
+  "projectSlug": "demand-forecasting-ml",
+  "captures": [
+    {
+      "file": "01_model_comparison.png",
+      "src": "/projects/live/demand-forecasting-ml/01_model_comparison.png",
+      "route": "cli:--demo",
+      "state": "mae_comparison_chart",
+      "role": "analyst",
+      "alt": {
+        "en": "Model comparison: 5-model MAE bar chart on synthetic demo data (Random Forest wins with MAE 14.7)",
+        "fr": "Comparaison des modèles : graphique MAE de 5 modèles sur données synthétiques (Random Forest gagne, MAE 14,7)"
+      },
+      "width": 1594,
+      "height": 886
+    },
+    {
+      "file": "02_per_product_mae.png",
+      "src": "/projects/live/demand-forecasting-ml/02_per_product_mae.png",
+      "route": "cli:--demo",
+      "state": "per_product_mae_chart",
+      "role": "analyst",
+      "alt": {
+        "en": "Per-product MAE: top-2 models compared across 8 synthetic products (DEMO-01 to DEMO-08)",
+        "fr": "MAE par produit : 2 meilleurs modèles comparés sur 8 produits synthétiques (DEMO-01 à DEMO-08)"
+      },
+      "width": 1587,
+      "height": 887
+    },
+    {
+      "file": "03_demand_forecast_timeseries.png",
+      "src": "/projects/live/demand-forecasting-ml/03_demand_forecast_timeseries.png",
+      "route": "cli:--demo",
+      "state": "synthetic_timeseries",
+      "role": "analyst",
+      "alt": {
+        "en": "Demand time-series: actual vs. Random Forest forecast vs. week-lag baseline (210-day synthetic panel)",
+        "fr": "Série temporelle de la demande : réel vs. prévision Random Forest vs. baseline semaine précédente (panel synthétique 210 jours)"
+      },
+      "width": 1587,
+      "height": 886
+    },
+    {
+      "file": "04_wape_comparison.png",
+      "src": "/projects/live/demand-forecasting-ml/04_wape_comparison.png",
+      "route": "cli:--demo",
+      "state": "wape_comparison_chart",
+      "role": "analyst",
+      "alt": {
+        "en": "Weighted Absolute Percentage Error (WAPE) by model on synthetic demo data",
+        "fr": "Erreur absolue pondérée (WAPE) par modèle sur données synthétiques"
+      },
+      "width": 1594,
+      "height": 886
+    },
+    {
+      "file": "05_pipeline_architecture.png",
+      "src": "/projects/live/demand-forecasting-ml/05_pipeline_architecture.png",
+      "route": "cli:--demo",
+      "state": "pipeline_architecture",
+      "role": "analyst",
+      "alt": {
+        "en": "Pipeline architecture: data → ETL → rolling backtest → 5 models → reports",
+        "fr": "Architecture du pipeline : données → ETL → backtest rolling → 5 modèles → rapports"
+      },
+      "width": 1259,
+      "height": 712
+    }
+  ]
+}

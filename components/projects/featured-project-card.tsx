@@ -4,6 +4,7 @@ import { SignalVisual } from "@/components/projects/signal-visual";
 import { Reveal } from "@/components/ui/reveal";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { TagList } from "@/components/ui/tag";
+import { toneClass } from "@/lib/utils";
 import { getI18n } from "@/i18n/server";
 import type { Project } from "@/types";
 
@@ -12,7 +13,7 @@ export async function FeaturedProjectCard({ project }: { project: Project }) {
   const t = dict.projects;
   return (
     <Reveal>
-      <SpotlightCard className="brackets overflow-hidden rounded-3xl border border-line-strong bg-surface">
+      <SpotlightCard className="overflow-hidden rounded-3xl border border-line-strong bg-surface">
         <article className="grid lg:grid-cols-2">
           <div className="flex flex-col p-6 sm:p-10">
             <p className="flex items-center gap-3 label-mono text-accent">
@@ -47,7 +48,7 @@ export async function FeaturedProjectCard({ project }: { project: Project }) {
                 alt={`${project.title} preview`}
                 fill
                 sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
+                className={`object-contain p-4 sm:p-6 ${toneClass(project.imageTone)}`}
               />
             ) : (
               <>

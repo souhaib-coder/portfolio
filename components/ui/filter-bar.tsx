@@ -9,7 +9,7 @@ interface FilterBarProps<T extends string> {
   options: readonly T[];
   value: T;
   onChange: (value: T) => void;
-  /** Item count per option; options with 0 items are disabled. */
+  /** Item count per option; options with 0 items are hidden. */
   counts?: Partial<Record<T, number>>;
   /** Display label for an option (defaults to the option value). */
   getLabel?: (option: T) => string;
@@ -26,18 +26,16 @@ export function FilterBar<T extends string>({ label, options, value, onChange, c
         {options.map((option) => {
           const active = option === value;
           const count = counts?.[option];
-          const disabled = count === 0 && !active;
+          if (count === 0 && !active) return null;
           return (
             <button
               key={option}
               type="button"
               aria-pressed={active}
-              disabled={disabled}
               onClick={() => onChange(option)}
               className={cn(
                 "relative rounded-full px-3.5 py-1.5 font-mono text-xs whitespace-nowrap transition-colors duration-200 sm:px-4",
                 active ? "text-ink" : "text-muted hover:text-fg",
-                disabled && "cursor-not-allowed opacity-40 hover:text-muted",
               )}
             >
               {active && (

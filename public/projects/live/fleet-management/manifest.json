@@ -1,0 +1,187 @@
+{
+  "projectSlug": "fleet-management",
+  "captures": [
+    {
+      "file": "01_login.png",
+      "src": "/projects/live/fleet-management/01_login.png",
+      "route": "/login",
+      "state": "login_form",
+      "role": "public",
+      "alt": {
+        "en": "Login page — Fleet management",
+        "fr": "Page de connexion — Gestion de flotte"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "02_gerant_home.png",
+      "src": "/projects/live/fleet-management/02_gerant_home.png",
+      "route": "/gerant/home",
+      "state": "manager_dashboard",
+      "role": "gerant",
+      "alt": {
+        "en": "Manager dashboard: vehicle KPIs, activity and quick links",
+        "fr": "Tableau de bord gérant : KPI véhicules, activité et liens rapides"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "03_voitures_list.png",
+      "src": "/projects/live/fleet-management/03_voitures_list.png",
+      "route": "/voitures",
+      "state": "vehicles_list",
+      "role": "gerant",
+      "alt": {
+        "en": "Vehicle fleet list: status badges, model, plate and mileage",
+        "fr": "Liste du parc véhicules : badges de statut, modèle, immatriculation et kilométrage"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "04_voiture_detail.png",
+      "src": "/projects/live/fleet-management/04_voiture_detail.png",
+      "route": "/voitures/1",
+      "state": "vehicle_detail",
+      "role": "gerant",
+      "alt": {
+        "en": "Vehicle detail: specs, reservation history and maintenance log",
+        "fr": "Détail véhicule : caractéristiques, historique de réservation et journal d'entretien"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "05_voiture_form.png",
+      "src": "/projects/live/fleet-management/05_voiture_form.png",
+      "route": "/voitures/new",
+      "state": "vehicle_form",
+      "role": "gerant",
+      "alt": {
+        "en": "Add / edit vehicle form: brand, model, plate, year",
+        "fr": "Formulaire ajout / édition véhicule : marque, modèle, immatriculation, année"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "06_clients_list.png",
+      "src": "/projects/live/fleet-management/06_clients_list.png",
+      "route": "/clients",
+      "state": "clients_list",
+      "role": "gerant",
+      "alt": {
+        "en": "Client list with search by name and contact info",
+        "fr": "Liste des clients avec recherche par nom et coordonnées"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "07_reservations_list.png",
+      "src": "/projects/live/fleet-management/07_reservations_list.png",
+      "route": "/reservations",
+      "state": "reservations_list",
+      "role": "gerant",
+      "alt": {
+        "en": "Reservations list: active and past bookings with status",
+        "fr": "Liste des réservations actives et passées avec statut"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "08_reservation_detail.png",
+      "src": "/projects/live/fleet-management/08_reservation_detail.png",
+      "route": "/reservations/1",
+      "state": "reservation_detail",
+      "role": "gerant",
+      "alt": {
+        "en": "Reservation detail: vehicle, client, dates and cost",
+        "fr": "Détail réservation : véhicule, client, dates et coût"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "09_entretiens_list.png",
+      "src": "/projects/live/fleet-management/09_entretiens_list.png",
+      "route": "/entretiens",
+      "state": "maintenance_list",
+      "role": "gerant",
+      "alt": {
+        "en": "Maintenance list: scheduled and completed services",
+        "fr": "Liste des entretiens planifiés et effectués"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "10_paiements_list.png",
+      "src": "/projects/live/fleet-management/10_paiements_list.png",
+      "route": "/paiements",
+      "state": "payments_list",
+      "role": "gerant",
+      "alt": {
+        "en": "Payments list: invoices, amounts and payment status",
+        "fr": "Liste des paiements : factures, montants et statut"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "11_notifications.png",
+      "src": "/projects/live/fleet-management/11_notifications.png",
+      "route": "/notifications",
+      "state": "notifications_list",
+      "role": "gerant",
+      "alt": {
+        "en": "Notification center: deadline alerts and messages",
+        "fr": "Centre de notifications : alertes d'échéance et messages"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "12_profile.png",
+      "src": "/projects/live/fleet-management/12_profile.png",
+      "route": "/profile",
+      "state": "user_profile",
+      "role": "gerant",
+      "alt": {
+        "en": "User profile: edit personal info and change password",
+        "fr": "Profil utilisateur : modification des informations et changement de mot de passe"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "13_employe_home.png",
+      "src": "/projects/live/fleet-management/13_employe_home.png",
+      "route": "/employe/home",
+      "state": "employee_dashboard",
+      "role": "employe",
+      "alt": {
+        "en": "Employee dashboard: limited role view",
+        "fr": "Tableau de bord employé : vue rôle limité"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "14_users_or_access_denied.png",
+      "src": "/projects/live/fleet-management/14_users_or_access_denied.png",
+      "route": "/users",
+      "state": "access_denied_employe",
+      "role": "employe",
+      "alt": {
+        "en": "Role-based access control: restricted manager-only route",
+        "fr": "Contrôle d'accès par rôle : route réservée au gérant"
+      },
+      "width": 1600,
+      "height": 900
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Lock } from "lucide-react";
 import { GitHubIcon } from "@/components/ui/brand-icons";
 import { ButtonLink } from "@/components/ui/button";
 import { getI18n } from "@/i18n/server";
@@ -10,15 +10,17 @@ export async function ProjectLinks({ project, size = "md" }: { project: Project;
   const { locale, dict } = await getI18n();
   const t = dict.projects;
 
+  const repositories = getProjectRepositories(project, t.code);
+
   return (
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       {project.hasCaseStudy && (
         <ButtonLink href={`/${locale}/projects/${project.slug}`} size={size}>
           {t.readCaseStudy}
           <ArrowRight className="size-4 transition-transform group-hover/button:translate-x-0.5" aria-hidden />
         </ButtonLink>
       )}
-      {getProjectRepositories(project, t.code).map((repo) => (
+      {repositories.map((repo) => (
         <ButtonLink
           key={repo.url}
           href={repo.url}
@@ -42,6 +44,11 @@ export async function ProjectLinks({ project, size = "md" }: { project: Project;
           {t.liveDemo}
           <ArrowUpRight className="size-4" aria-hidden />
         </ButtonLink>
+      )}
+      {repositories.length === 0 && !project.demo && (
+        <span className="inline-flex items-center gap-1.5 px-2 text-xs text-subtle">
+          <Lock className="size-3.5" aria-hidden /> {t.privateCode}
+        </span>
       )}
     </div>
   );

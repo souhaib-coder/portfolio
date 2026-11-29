@@ -1,7 +1,7 @@
 export type Theme = "dark" | "light";
 
 export const THEME_STORAGE_KEY = "theme";
-export const DEFAULT_THEME: Theme = "dark";
+export const DEFAULT_THEME: Theme = "light";
 
 /**
  * Runs inline in <head> before first paint: applies the saved theme so the

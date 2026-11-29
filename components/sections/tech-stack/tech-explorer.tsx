@@ -183,8 +183,8 @@ export function TechExplorer({ groups }: { groups: TechGroup[] }) {
         </AnimatePresence>
 
         {/* Where the inspected tool is used */}
-        <div aria-live="polite" className="mx-auto mt-10 min-h-16 max-w-3xl rounded-2xl border border-line bg-surface/80 px-5 py-4 text-sm">
-          {inspected ? (
+        {inspected && (
+          <div aria-live="polite" className="mx-auto mt-10 max-w-3xl rounded-2xl border border-line bg-surface/80 px-5 py-4 text-sm">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-6">
               <p className="flex shrink-0 items-center gap-2.5 font-medium text-fg">
                 <TechLogo item={inspected} className="size-5" />
@@ -223,10 +223,8 @@ export function TechExplorer({ groups }: { groups: TechGroup[] }) {
                 </p>
               </div>
             </div>
-          ) : (
-            <p className="text-center text-subtle">{t.hint}</p>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </div>
   );

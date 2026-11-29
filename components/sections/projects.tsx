@@ -10,16 +10,21 @@ import { getFeaturedProject, getSocial } from "@/lib/content";
 export async function Projects() {
   const { dict, content } = await getI18n();
   const t = dict.projects;
-  const featured = getFeaturedProject(content);
   const github = getSocial("github");
+  const featured = getFeaturedProject(content);
+  const others = featured ? content.projects.filter((project) => project.slug !== featured.slug) : content.projects;
 
   return (
     <Section id="projects">
       <SectionHeader id="projects" index={3} tag={t.tag} title={t.title} description={t.description} />
 
-      {featured && <FeaturedProjectCard project={featured} />}
+      {featured && (
+        <div className="mt-6">
+          <FeaturedProjectCard project={featured} />
+        </div>
+      )}
 
-      <div className="mt-20">
+      <div className="mt-16">
         <Reveal className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <h3 className="text-2xl font-medium tracking-tight text-fg">{t.allProjects}</h3>
           {github?.href && (
@@ -33,7 +38,7 @@ export async function Projects() {
             </a>
           )}
         </Reveal>
-        <ProjectGrid projects={content.projects} filters={projectFilters} />
+        <ProjectGrid projects={others} filters={projectFilters} />
       </div>
     </Section>
   );

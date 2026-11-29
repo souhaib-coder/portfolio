@@ -28,12 +28,14 @@ export interface ProjectData {
   technologies: string[];
   /** Path under /public or remote URL. `null` renders a generated visual. */
   image: string | null;
+  /** Set on covers shot on a dark UI: the card lifts brightness so they don't sink into the surface. */
+  imageTone?: "dark";
   github: string | null;
   demo: string | null;
   featured: boolean;
   /** Omit when the date isn't documented: the UI simply hides it. */
   year?: number;
-  /** Short context line, e.g. "Internship · Attijariwafa Bank". */
+  /** Short context line, e.g. "Internship · CGI". */
   context?: Text;
   /** Key features or concepts, shown as tags. */
   highlights?: Text[];
@@ -43,8 +45,8 @@ export interface ProjectData {
   repositories?: Array<{ label: Text; url: string }>;
   /** Ordered pipeline stages, rendered as a flow on the featured card. */
   pipeline?: Text[];
-  /** Screenshots under /public, shown in the case study gallery. */
-  gallery?: Array<{ src: string; alt: Text; width: number; height: number }>;
+  /** Screenshots under /public, shown in the case study gallery. `tone: "dark"` lifts the thumbnail brightness. */
+  gallery?: Array<{ src: string; alt: Text; width: number; height: number; tone?: "dark" }>;
   /** When true, the card links to /projects/[slug]. */
   hasCaseStudy?: boolean;
 }
@@ -113,6 +115,7 @@ export interface EngineeringDomainData {
   title: Text;
   summary: Text;
   icon: "brain" | "database" | "server" | "layout" | "layers" | "cloud" | "chart" | "workflow";
+  capabilities?: Text[];
   technologies: string[];
 }
 

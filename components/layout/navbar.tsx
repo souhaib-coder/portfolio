@@ -85,7 +85,7 @@ export function Navbar() {
               aria-label={dict.nav.openMenu}
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="grid size-9 place-items-center rounded-full border border-line-strong bg-raised/60 text-fg transition-colors hover:border-accent/50 lg:hidden"
+              className="grid size-11 place-items-center rounded-full border border-line-strong bg-raised/60 text-fg transition-colors hover:border-accent/50 lg:hidden"
             >
               <Menu className="size-4.5" aria-hidden />
             </button>

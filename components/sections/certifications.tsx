@@ -1,7 +1,6 @@
 import { BadgeCheck } from "lucide-react";
 import { CertificationGrid } from "@/components/certifications/certification-grid";
 import { CertificationSpotlight } from "@/components/certifications/certification-spotlight";
-import { ContentPlaceholder } from "@/components/ui/content-placeholder";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { getI18n } from "@/i18n/server";
@@ -12,6 +11,7 @@ export async function Certifications() {
   const t = dict.certifications;
   const { certifications } = content;
   const spotlight = getSpotlightCertification(content);
+  const others = spotlight ? certifications.filter((cert) => cert !== spotlight) : certifications;
 
   return (
     <Section id="certifications">
@@ -20,14 +20,7 @@ export async function Certifications() {
       {spotlight && <CertificationSpotlight certification={spotlight} />}
 
       {certifications.length > 0 ? (
-        <>
-          <CertificationGrid certifications={certifications} />
-          {certifications.some((cert) => !cert.credentialUrl) && (
-            <ContentPlaceholder file="certifications.ts" className="mt-4">
-              Some certifications have no `credentialUrl` yet: paste the verification links in data/certifications.ts.
-            </ContentPlaceholder>
-          )}
-        </>
+        <CertificationGrid certifications={others} />
       ) : (
         <Reveal>
           <div className="flex flex-col items-start gap-5 panel p-8 sm:flex-row sm:items-center sm:p-10">
@@ -39,9 +32,6 @@ export async function Certifications() {
               <p className="mt-1 text-sm text-muted">{t.emptyText}</p>
             </div>
           </div>
-          <ContentPlaceholder file="certifications.ts" className="mt-4">
-            Add your certifications (title, issuer, date, category, skills, credentialUrl…). Mark one as `featured` for the spotlight.
-          </ContentPlaceholder>
         </Reveal>
       )}
     </Section>

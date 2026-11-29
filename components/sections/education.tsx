@@ -1,4 +1,5 @@
 import { BookOpen, GraduationCap, MapPin, School, type LucideIcon } from "lucide-react";
+import { SchoolLogo } from "@/components/ui/org-logos";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeader } from "@/components/ui/section";
 import type { Locale } from "@/i18n/config";
@@ -52,9 +53,10 @@ function EducationCard({ entry, locale, dict, featured = false }: EducationCardP
   const Icon = icons[entry.kind];
   const label = dict.education.kinds[entry.kind];
   const ongoing = Boolean(entry.ongoing);
+  const customLogo = SchoolLogo({ shortName: entry.shortName, featured });
 
   return (
-    <article className={cn("relative h-full overflow-hidden panel", featured && "brackets")}>
+    <article className={"relative h-full overflow-hidden panel"}>
       {featured && entry.shortName && (
         <span
           aria-hidden
@@ -64,14 +66,16 @@ function EducationCard({ entry, locale, dict, featured = false }: EducationCardP
         </span>
       )}
       <div className={cn("relative grid gap-6", featured ? "p-6 sm:p-10 md:grid-cols-[auto_1fr] md:gap-8" : "p-6 sm:p-8")}>
-        <span
-          className={cn(
-            "grid place-items-center rounded-2xl border border-line-strong bg-raised text-accent",
-            featured ? "size-14" : "size-11 rounded-xl",
-          )}
-        >
-          <Icon className={featured ? "size-6" : "size-5"} aria-hidden />
-        </span>
+        {customLogo ?? (
+          <span
+            className={cn(
+              "grid place-items-center rounded-2xl border border-line-strong bg-raised text-accent",
+              featured ? "size-14" : "size-11 rounded-xl",
+            )}
+          >
+            <Icon className={featured ? "size-6" : "size-5"} aria-hidden />
+          </span>
+        )}
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <span className="label-mono text-accent">{label}</span>

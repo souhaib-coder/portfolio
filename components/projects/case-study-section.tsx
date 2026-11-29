@@ -3,22 +3,6 @@ import { ProjectGallery } from "@/components/projects/project-gallery";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { CaseStudySection, Project } from "@/types";
 
-/** Whether a section has something to show (empty sections are hidden in production). */
-export function isSectionFilled(section: CaseStudySection, project: Project) {
-  switch (section.kind) {
-    case "text":
-      return section.body.length > 0;
-    case "features":
-      return section.groups.length > 0;
-    case "stack":
-      return section.items.length > 0;
-    case "gallery":
-      return Boolean(project.gallery?.length);
-    default:
-      return true;
-  }
-}
-
 /** Renders one case-study section body according to its kind. */
 export function CaseStudySectionBody({ section, project, dict }: { section: CaseStudySection; project: Project; dict: Dictionary }) {
   switch (section.kind) {

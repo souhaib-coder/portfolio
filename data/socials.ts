@@ -8,22 +8,22 @@ export const socials: SocialLink[] = [
   {
     platform: "email",
     label: "Email",
-    href: "mailto:mohamedmsb6@gmail.com",
-    handle: "mohamedmsb6@gmail.com",
+    href: "mailto:souhaibsellab7@gmail.com",
+    handle: "souhaibsellab7@gmail.com",
   },
   {
     platform: "linkedin",
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/mohamed-m-8482b72a7/",
-    handle: "Mohamed M'Saboue",
+    href: "https://www.linkedin.com/in/souhaib-s-837888254",
+    handle: "Souhaib Sellab",
   },
   {
     platform: "github",
     label: "GitHub",
-    href: "https://github.com/momomsb",
-    handle: "momomsb",
+    href: "https://github.com/souhaib-coder",
+    handle: "souhaib-coder",
   },
 ];
 
 /** GitHub username used by the "Building in public" section. */
-export const githubUsername: string | null = "momomsb";
+export const githubUsername: string | null = "souhaib-coder";

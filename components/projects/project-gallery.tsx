@@ -6,7 +6,7 @@ import { createPortal } from "react-dom";
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { useI18n } from "@/i18n/locale-provider";
-import { cn, pad } from "@/lib/utils";
+import { cn, pad, toneClass } from "@/lib/utils";
 import type { Project } from "@/types";
 
 type Shot = NonNullable<Project["gallery"]>[number];
@@ -77,37 +77,52 @@ export function ProjectGallery({ images }: { images: Shot[] }) {
   return (
     <>
       <ul className="grid gap-4 sm:grid-cols-2">
-        {images.map((image, i) => (
-          <li key={image.src} className={cn(i === 0 && "sm:col-span-2")}>
-            <button
-              ref={(el) => {
-                triggerRefs.current[i] = el;
-              }}
-              type="button"
-              onClick={() => setIndex(i)}
-              aria-label={`${t.open}: ${image.alt}`}
-              className="group block w-full overflow-hidden rounded-2xl border border-line bg-surface text-left transition-colors hover:border-accent/40"
-            >
-              <span className="relative block aspect-video overflow-hidden bg-ink">
-                <Image
-                  src={image.src}
-                  alt={image.alt}
-                  width={image.width}
-                  height={image.height}
-                  sizes={i === 0 ? "(min-width: 1024px) 66vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"}
-                  className="size-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-                />
-                <span className="absolute top-3 right-3 grid size-8 place-items-center rounded-full border border-line-strong bg-ink/80 text-fg opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <Expand className="size-3.5" aria-hidden />
+        {images.map((image, i) => {
+          const portrait = image.height > image.width;
+          return (
+            <li key={image.src} className={cn((i === 0 || portrait) && "sm:col-span-2", portrait && "flex justify-center")}>
+              <button
+                ref={(el) => {
+                  triggerRefs.current[i] = el;
+                }}
+                type="button"
+                onClick={() => setIndex(i)}
+                aria-label={`${t.open}: ${image.alt}`}
+                className={cn(
+                  "group block w-full overflow-hidden rounded-2xl border border-line bg-surface text-left transition-colors hover:border-accent/40",
+                  portrait && "max-w-[340px]",
+                )}
+              >
+                <span className="relative block overflow-hidden bg-ink" style={{ aspectRatio: `${image.width} / ${image.height}` }}>
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    sizes={
+                      portrait
+                        ? "340px"
+                        : i === 0
+                          ? "(min-width: 1024px) 66vw, 100vw"
+                          : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    }
+                    className={cn(
+                      "size-full object-contain transition-transform duration-500 group-hover:scale-[1.02]",
+                      toneClass(image.tone),
+                    )}
+                  />
+                  <span className="absolute top-3 right-3 grid size-8 place-items-center rounded-full border border-line-strong bg-ink/80 text-fg opacity-0 backdrop-blur transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                    <Expand className="size-3.5" aria-hidden />
+                  </span>
                 </span>
-              </span>
-              <span className="flex items-baseline gap-3 px-4 py-3 text-sm text-muted">
-                <span className="font-mono text-xs text-subtle">{pad(i + 1)}</span>
-                {image.alt}
-              </span>
-            </button>
-          </li>
-        ))}
+                <span className="flex items-baseline gap-3 px-4 py-3 text-sm text-muted">
+                  <span className="font-mono text-xs text-subtle">{pad(i + 1)}</span>
+                  {image.alt}
+                </span>
+              </button>
+            </li>
+          );
+        })}
       </ul>
 
       {isOpen &&
@@ -163,7 +178,7 @@ export function ProjectGallery({ images }: { images: Shot[] }) {
                         alt={current.alt}
                         width={current.width}
                         height={current.height}
-                        sizes="100vw"
+                        sizes={current.height > current.width ? "500px" : "(min-width: 1280px) 1152px, 100vw"}
                         className="max-h-[calc(100svh-7rem)] w-full rounded-xl border border-line object-contain"
                       />
                     </motion.div>

@@ -11,8 +11,8 @@ export async function CertificationSpotlight({ certification }: { certification:
   const { locale, dict } = await getI18n();
   const t = dict.certifications;
   return (
-    <Reveal className="mb-12">
-      <article className="brackets relative overflow-hidden rounded-3xl border border-line-strong bg-surface">
+    <Reveal className="mb-6">
+      <article className="relative overflow-hidden rounded-3xl border border-line-strong bg-surface">
         <div aria-hidden className="absolute inset-0 bg-grid mask-fade-edges opacity-70" />
         <div aria-hidden className="absolute -top-32 -right-24 size-80 rounded-full bg-accent/10 blur-[100px]" />
         <div className="relative grid items-center gap-10 p-6 sm:p-10 lg:grid-cols-12">

@@ -47,10 +47,9 @@ export async function About() {
         </div>
 
         <Reveal delay={0.15} className="lg:col-span-5">
-          <div className="brackets overflow-hidden panel">
+          <div className="overflow-hidden panel">
             <div className="flex items-center justify-between border-b border-line px-5 py-3">
               <span className="label-mono text-subtle">{dict.about.specSheet}</span>
-              <span className="font-mono text-[0.6875rem] text-subtle">profile.ts</span>
             </div>
             <dl>
               {spec.map((row) => (

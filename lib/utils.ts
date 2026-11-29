@@ -46,3 +46,11 @@ export function formatDuration(start: PartialDate, end: PartialDate | null, loca
 export function pad(index: number) {
   return String(index).padStart(2, "0");
 }
+
+/**
+ * Screenshots shot on a dark UI need a lift so they don't sink into the dark
+ * card. Light screenshots return "" and stay untouched.
+ */
+export function toneClass(tone?: "dark") {
+  return tone === "dark" ? "brightness-110 contrast-[1.06] saturate-[1.08]" : "";
+}

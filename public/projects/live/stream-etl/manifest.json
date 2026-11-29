@@ -1,0 +1,135 @@
+{
+  "projectSlug": "stream-etl",
+  "captures": [
+    {
+      "file": "01_editor.png",
+      "src": "/projects/live/stream-etl/01_editor.png",
+      "route": "/",
+      "state": "pipeline_canvas_dark",
+      "role": "designer",
+      "alt": {
+        "en": "Pipeline editor: Kafka source, transformations and Parquet sink",
+        "fr": "Éditeur de pipeline : source Kafka, transformations et destination Parquet"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "02_kafka_node_config.png",
+      "src": "/projects/live/stream-etl/02_kafka_node_config.png",
+      "route": "/",
+      "state": "kafka_node_properties",
+      "role": "designer",
+      "alt": {
+        "en": "Kafka source configuration panel and live topic preview",
+        "fr": "Panneau de configuration de la source Kafka et aperçu du topic"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "03_transform_config.png",
+      "src": "/projects/live/stream-etl/03_transform_config.png",
+      "route": "/",
+      "state": "spark_transform_properties",
+      "role": "designer",
+      "alt": {
+        "en": "Spark transformation configuration panel",
+        "fr": "Panneau de configuration d'une transformation Spark"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "04_new_topic.png",
+      "src": "/projects/live/stream-etl/04_new_topic.png",
+      "route": "/",
+      "state": "create_topic_form",
+      "role": "designer",
+      "alt": {
+        "en": "Creating a Kafka topic from the sidebar",
+        "fr": "Création d'un topic Kafka depuis la barre latérale"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "05_history.png",
+      "src": "/projects/live/stream-etl/05_history.png",
+      "route": "/",
+      "state": "pipeline_version_history",
+      "role": "designer",
+      "alt": {
+        "en": "Pipeline version history stored in PostgreSQL",
+        "fr": "Historique des versions du pipeline stocké dans PostgreSQL"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "06_generated_code.png",
+      "src": "/projects/live/stream-etl/06_generated_code.png",
+      "route": "/",
+      "state": "generated_pyspark_code",
+      "role": "designer",
+      "alt": {
+        "en": "Generated PySpark Structured Streaming code overlay",
+        "fr": "Aperçu du code PySpark Structured Streaming généré"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "07_execution_running.png",
+      "src": "/projects/live/stream-etl/07_execution_running.png",
+      "route": "/",
+      "state": "pipeline_execution_spark",
+      "role": "designer",
+      "alt": {
+        "en": "Pipeline execution launched on the Spark cluster",
+        "fr": "Exécution du pipeline lancée sur le cluster Spark"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "08_editor_light.png",
+      "src": "/projects/live/stream-etl/08_editor_light.png",
+      "route": "/",
+      "state": "pipeline_canvas_light",
+      "role": "designer",
+      "alt": {
+        "en": "Pipeline designer in light theme",
+        "fr": "Concepteur de pipeline en thème clair"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "09_spark_master_ui.png",
+      "src": "/projects/live/stream-etl/09_spark_master_ui.png",
+      "route": "http://localhost:8081",
+      "state": "spark_master_cluster",
+      "role": "operator",
+      "alt": {
+        "en": "Spark Master web UI monitoring workers and jobs",
+        "fr": "Interface web Spark Master supervisant les workers et jobs"
+      },
+      "width": 1600,
+      "height": 900
+    },
+    {
+      "file": "10_api_docs.png",
+      "src": "/projects/live/stream-etl/10_api_docs.png",
+      "route": "http://localhost:8000/docs",
+      "state": "openapi_swagger",
+      "role": "developer",
+      "alt": {
+        "en": "FastAPI interactive OpenAPI documentation",
+        "fr": "Documentation interactive OpenAPI FastAPI du backend"
+      },
+      "width": 1600,
+      "height": 900
+    }
+  ]
+}

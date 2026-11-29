@@ -90,12 +90,39 @@ export function getSocial(platform: SocialLink["platform"]) {
 
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9+#]/g, "");
 
-/** Where a technology is actually used, derived from projects and experience. */
-export function getTechnologyUsage(content: Content, technology: string) {
-  const key = normalize(technology);
-  const matches = (list: string[]) => list.some((item) => normalize(item) === key);
-  return {
-    projects: content.projects.filter((project) => matches(project.technologies)),
-    experiences: content.experiences.filter((experience) => matches(experience.technologies)),
+type TechUsage = { projects: Project[]; experiences: Content["experiences"] };
+const usageCache = new WeakMap<Content, Map<string, TechUsage>>();
+
+function getUsageIndex(content: Content) {
+  let index = usageCache.get(content);
+  if (index) return index;
+
+  index = new Map<string, TechUsage>();
+  const ensure = (key: string) => {
+    let entry = index!.get(key);
+    if (!entry) {
+      entry = { projects: [], experiences: [] };
+      index!.set(key, entry);
+    }
+    return entry;
   };
+
+  for (const project of content.projects) {
+    for (const tech of project.technologies) {
+      ensure(normalize(tech)).projects.push(project);
+    }
+  }
+  for (const experience of content.experiences) {
+    for (const tech of experience.technologies) {
+      ensure(normalize(tech)).experiences.push(experience);
+    }
+  }
+
+  usageCache.set(content, index);
+  return index;
+}
+
+/** Where a technology is actually used, derived from projects and experience in O(1). */
+export function getTechnologyUsage(content: Content, technology: string): TechUsage {
+  return getUsageIndex(content).get(normalize(technology)) ?? { projects: [], experiences: [] };
 }

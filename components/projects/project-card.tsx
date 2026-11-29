@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Lock } from "lucide-react";
 import { SignalVisual } from "@/components/projects/signal-visual";
 import { GitHubIcon } from "@/components/ui/brand-icons";
 import { SpotlightCard } from "@/components/ui/spotlight-card";
 import { Tag } from "@/components/ui/tag";
 import { useI18n } from "@/i18n/locale-provider";
+import { cn, toneClass } from "@/lib/utils";
 import { getProjectRepositories } from "@/lib/content";
 import type { Project } from "@/types";
 
@@ -18,7 +19,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const repositories = getProjectRepositories(project, t.code);
 
   return (
-    <SpotlightCard className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface/80 transition-colors duration-300 hover:border-line-strong">
+    <SpotlightCard className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-line-strong hover:shadow-lg hover:shadow-accent/5">
       <div className="relative aspect-[16/9] overflow-hidden border-b border-line bg-ink/60">
         {project.image ? (
           <Image
@@ -26,7 +27,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             alt={`${project.title} preview`}
             fill
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className={cn("object-contain transition-transform duration-500 group-hover:scale-[1.03]", toneClass(project.imageTone))}
           />
         ) : (
           <>
@@ -82,6 +83,11 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
           )}
         </ul>
 
+        {repositories.length === 0 && !project.demo && (
+          <p className="mt-auto flex items-center gap-1.5 border-t border-line pt-4 text-xs text-subtle">
+            <Lock className="size-3.5" aria-hidden /> {t.privateCode}
+          </p>
+        )}
         {(repositories.length > 0 || project.demo) && (
           <div className="relative z-10 mt-auto flex flex-wrap gap-x-4 gap-y-2 border-t border-line pt-4 text-sm">
             {repositories.map((repo) => (

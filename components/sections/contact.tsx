@@ -1,11 +1,9 @@
 import { ArrowUpRight, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { SocialIcon } from "@/components/ui/brand-icons";
-import { ContentPlaceholder } from "@/components/ui/content-placeholder";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { StatusDot } from "@/components/ui/tag";
-import { socials } from "@/data/socials";
 import { getI18n } from "@/i18n/server";
 import { getAvailableSocials, socialLinkProps } from "@/lib/content";
 
@@ -14,7 +12,6 @@ export async function Contact() {
   const t = dict.contact;
   const { profile } = content;
   const channels = getAvailableSocials();
-  const missing = socials.filter((social) => !social.href).map((social) => social.label);
 
   return (
     <Section id="contact" className="isolate overflow-hidden">
@@ -74,12 +71,6 @@ export async function Contact() {
               </span>
             </li>
           </ul>
-
-          {missing.length > 0 && (
-            <ContentPlaceholder file="socials.ts" className="mt-4">
-              {`Missing links: ${missing.join(", ")}.`}
-            </ContentPlaceholder>
-          )}
         </Reveal>
 
         <Reveal delay={0.1} className="lg:col-span-7">

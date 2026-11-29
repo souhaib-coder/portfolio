@@ -1,4 +1,4 @@
-# Mohamed M'Saboue · AI / Data Engineer Portfolio
+# Souhaib Sellab · Software & Data Engineer Portfolio
 
 "Digital Lab" portfolio built with Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS v4 and Motion.
 Bilingual (English / French) with a dark and a light theme.

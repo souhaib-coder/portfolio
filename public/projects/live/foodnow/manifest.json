@@ -1,0 +1,109 @@
+{
+  "projectSlug": "foodnow",
+  "captures": [
+    {
+      "file": "01_home.jpg",
+      "src": "/projects/live/foodnow/01_home.jpg",
+      "route": "android:HomeFragment",
+      "state": "home_feed",
+      "role": "client",
+      "alt": {
+        "en": "Home screen: daily-discount banner, famous restaurants and popular items",
+        "fr": "Écran d'accueil : bannière de réduction, restaurants populaires et plats vedettes"
+      },
+      "width": 717,
+      "height": 1449
+    },
+    {
+      "file": "02_browse_restaurants.jpg",
+      "src": "/projects/live/foodnow/02_browse_restaurants.jpg",
+      "route": "android:AllRestaurantsFragment",
+      "state": "browse_restaurants",
+      "role": "client",
+      "alt": {
+        "en": "Browse restaurants: search bar and list with ratings",
+        "fr": "Parcourir les restaurants : barre de recherche et liste avec notes"
+      },
+      "width": 717,
+      "height": 1434
+    },
+    {
+      "file": "03_restaurant_detail.jpg",
+      "src": "/projects/live/foodnow/03_restaurant_detail.jpg",
+      "route": "android:MenuFragment",
+      "state": "restaurant_menu",
+      "role": "client",
+      "alt": {
+        "en": "Restaurant page: order, review and information tabs with the menu",
+        "fr": "Page restaurant : onglets commande, avis et informations avec le menu"
+      },
+      "width": 717,
+      "height": 1442
+    },
+    {
+      "file": "04_add_to_cart.jpg",
+      "src": "/projects/live/foodnow/04_add_to_cart.jpg",
+      "route": "android:ItemDetailsBottomSheet",
+      "state": "add_to_cart",
+      "role": "client",
+      "alt": {
+        "en": "Add to cart: item selection with the running cart total",
+        "fr": "Ajout au panier : sélection des plats avec le cumul du panier"
+      },
+      "width": 717,
+      "height": 1466
+    },
+    {
+      "file": "05_payment.jpg",
+      "src": "/projects/live/foodnow/05_payment.jpg",
+      "route": "android:PaymentBottomSheet",
+      "state": "checkout_payment",
+      "role": "client",
+      "alt": {
+        "en": "Checkout: payment method selection (card or cash on delivery)",
+        "fr": "Paiement : choix du mode de règlement (carte ou espèces à la livraison)"
+      },
+      "width": 718,
+      "height": 1452
+    },
+    {
+      "file": "06_my_orders.jpg",
+      "src": "/projects/live/foodnow/06_my_orders.jpg",
+      "route": "android:OrdersFragment",
+      "state": "orders_list",
+      "role": "client",
+      "alt": {
+        "en": "Order tracking: active and past orders with their statuses",
+        "fr": "Suivi des commandes : commandes actives et passées avec leurs statuts"
+      },
+      "width": 717,
+      "height": 1455
+    },
+    {
+      "file": "07_restaurant_dashboard.jpg",
+      "src": "/projects/live/foodnow/07_restaurant_dashboard.jpg",
+      "route": "android:RestaurantDashboardFragment",
+      "state": "revenue_dashboard",
+      "role": "restaurant",
+      "alt": {
+        "en": "Restaurant role: revenue dashboard with 7-day trend and KPIs",
+        "fr": "Rôle restaurant : tableau de bord des revenus, tendance 7 jours et KPI"
+      },
+      "width": 717,
+      "height": 1442
+    },
+    {
+      "file": "08_driver_tracking.jpg",
+      "src": "/projects/live/foodnow/08_driver_tracking.jpg",
+      "route": "android:ActiveDeliveryFragment",
+      "state": "live_gps_delivery",
+      "role": "livreur",
+      "alt": {
+        "en": "Driver role: delivery on the map with start, arrive and delivered steps",
+        "fr": "Rôle livreur : livraison sur la carte avec les étapes démarrer, arriver, livré"
+      },
+      "width": 718,
+      "height": 1470
+    }
+  ]
+}

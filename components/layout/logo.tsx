@@ -17,7 +17,7 @@ export function Logo({ className, onNavigate }: { className?: string; onNavigate
         aria-hidden
         className="relative grid size-9 place-items-center rounded-lg border border-line-strong bg-raised font-display text-sm font-semibold tracking-tight text-fg transition-colors group-hover:border-accent/60"
       >
-        MM
+        SS
         <span className="absolute -top-px -right-px size-1.5 rounded-[1px] bg-accent" />
       </span>
       <span className="hidden flex-col leading-none sm:flex lg:hidden xl:flex">
