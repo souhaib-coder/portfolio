@@ -250,6 +250,30 @@ export interface CaseStudyData {
   sections: CaseStudySectionData[];
 }
 
+/** Scripted walkthrough of an agent graph (see data/cgi-trace.ts). */
+export interface TraceAgentData {
+  /** Node name as it appears in the graph, e.g. "researcher". */
+  id: string;
+  role: Text;
+}
+
+export interface TraceScenarioData {
+  label: Text;
+  /** Support domain shown above the sample request. */
+  domain: Text;
+  query: Text;
+  /** Execution path, in order. `agent` is the supervisor's or an agent's id. */
+  steps: Array<{ agent: string; text: Text }>;
+}
+
+export interface AgentTraceData {
+  /** Project slug whose featured card shows this trace. */
+  slug: string;
+  supervisor: TraceAgentData;
+  agents: TraceAgentData[];
+  scenarios: TraceScenarioData[];
+}
+
 /* ── Resolved (single-locale) shapes used by components ─────────── */
 export type Project = Resolved<ProjectData>;
 export type Certification = Resolved<CertificationData>;
@@ -261,3 +285,4 @@ export type NavItem = Resolved<NavItemData>;
 export type CaseStudy = Resolved<CaseStudyData>;
 export type CaseStudySection = Resolved<CaseStudySectionData>;
 export type ArchitectureLayer = Resolved<ArchitectureLayerData>;
+export type AgentTrace = Resolved<AgentTraceData>;
