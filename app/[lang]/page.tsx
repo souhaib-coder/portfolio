@@ -1,3 +1,4 @@
+import { LineageSpine } from "@/components/layout/lineage-spine";
 import { About } from "@/components/sections/about";
 import { BuildingInPublic } from "@/components/sections/building-in-public";
 import { Certifications } from "@/components/sections/certifications";
@@ -11,6 +12,7 @@ import { TechStack } from "@/components/sections/tech-stack/tech-stack";
 export default function HomePage() {
   return (
     <>
+      <LineageSpine />
       <Hero />
       <About />
       <Experience />

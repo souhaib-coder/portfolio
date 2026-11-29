@@ -16,7 +16,7 @@ export async function Projects() {
 
   return (
     <Section id="projects">
-      <SectionHeader id="projects" index={3} tag={t.tag} title={t.title} description={t.description} />
+      <SectionHeader id="projects" tag={t.tag} title={t.title} description={t.description} />
 
       {featured && (
         <div className="mt-6">

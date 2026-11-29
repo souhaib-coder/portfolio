@@ -21,7 +21,7 @@ export async function Education() {
 
   return (
     <Section id="education">
-      <SectionHeader id="education" index={7} tag={dict.education.tag} title={dict.education.title} />
+      <SectionHeader id="education" tag={dict.education.tag} title={dict.education.title} />
 
       {current && (
         <Reveal>

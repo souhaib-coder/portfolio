@@ -20,7 +20,7 @@ export async function EngineeringProfile() {
   const { dict, content } = await getI18n();
   return (
     <Section id="skills">
-      <SectionHeader id="skills" index={4} tag={dict.skills.tag} title={dict.skills.title} description={dict.skills.description} />
+      <SectionHeader id="skills" tag={dict.skills.tag} title={dict.skills.title} description={dict.skills.description} />
 
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {content.engineeringDomains.map((domain, index) => {

@@ -15,7 +15,7 @@ export async function Certifications() {
 
   return (
     <Section id="certifications">
-      <SectionHeader id="certifications" index={6} tag={t.tag} title={t.title} description={t.description} />
+      <SectionHeader id="certifications" tag={t.tag} title={t.title} description={t.description} />
 
       {spotlight && <CertificationSpotlight certification={spotlight} />}
 

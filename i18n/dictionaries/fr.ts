@@ -73,6 +73,9 @@ export const fr: Dictionary = {
     details: "Survolez ou touchez pour voir les détails",
     types: { internship: "Stage", "full-time": "CDI", "part-time": "Temps partiel", freelance: "Freelance" },
   },
+  spine: {
+    label: "Sections de la page",
+  },
   projects: {
     tag: "Projets",
     title: "Les systèmes que j'ai construits.",

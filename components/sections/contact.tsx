@@ -6,6 +6,8 @@ import { Section } from "@/components/ui/section";
 import { StatusDot } from "@/components/ui/tag";
 import { getI18n } from "@/i18n/server";
 import { getAvailableSocials, socialLinkProps } from "@/lib/content";
+import { sectionIndex } from "@/lib/sections";
+import { pad } from "@/lib/utils";
 
 export async function Contact() {
   const { dict, content } = await getI18n();
@@ -25,7 +27,7 @@ export async function Contact() {
           <p className="mb-5 flex items-center gap-3 label-mono text-accent">
             <span aria-hidden className="inline-block size-1.5 rounded-[1px] bg-accent" />
             <span>
-              <span className="text-subtle">[09]</span> {t.tag}
+              <span className="text-subtle">[{pad(sectionIndex.contact)}]</span> {t.tag}
             </span>
           </p>
           <h2 id="contact-title" className="text-4xl font-medium tracking-tight text-fg sm:text-5xl lg:text-6xl">

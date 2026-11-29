@@ -29,7 +29,7 @@ export async function BuildingInPublic() {
 
   return (
     <Section id="building-in-public">
-      <SectionHeader id="building-in-public" index={8} tag={t.tag} title={t.title} description={t.description} />
+      <SectionHeader id="building-in-public" tag={t.tag} title={t.title} description={t.description} />
       <Suspense fallback={<ActivitySkeleton />}>
         <Activity username={githubUsername} locale={locale} t={t} />
       </Suspense>

@@ -71,6 +71,9 @@ export const en = {
     details: "Hover or tap for details",
     types: { internship: "Internship", "full-time": "Full-time", "part-time": "Part-time", freelance: "Freelance" },
   },
+  spine: {
+    label: "Page sections",
+  },
   projects: {
     tag: "Projects",
     title: "Systems I've built.",

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Reveal } from "@/components/ui/reveal";
+import { sectionIndex, type SectionId } from "@/lib/sections";
 import { cn, pad } from "@/lib/utils";
 
 interface SectionProps {
@@ -24,9 +25,8 @@ export function Section({ id, children, className, label }: SectionProps) {
 }
 
 interface SectionHeaderProps {
-  /** Section id, used to link the heading to its <section>. */
-  id: string;
-  index: number;
+  /** Section id, used to link the heading to its <section> and to look up its "[NN]" index. */
+  id: SectionId;
   /** Mono tag, e.g. "Subject profile". */
   tag: string;
   title: ReactNode;
@@ -36,14 +36,14 @@ interface SectionHeaderProps {
 }
 
 /** "[03] — EXPERIENCE" header shared by every lab module. */
-export function SectionHeader({ id, index, tag, title, description, className, action }: SectionHeaderProps) {
+export function SectionHeader({ id, tag, title, description, className, action }: SectionHeaderProps) {
   return (
     <Reveal className={cn("mb-14 flex flex-col gap-6 sm:mb-16 md:flex-row md:items-end md:justify-between", className)}>
       <div className="max-w-3xl">
         <p className="mb-5 flex items-center gap-3 label-mono text-accent">
           <span aria-hidden className="inline-block size-1.5 rounded-[1px] bg-accent" />
           <span>
-            <span className="text-subtle">[{pad(index)}]</span> {tag}
+            <span className="text-subtle">[{pad(sectionIndex[id])}]</span> {tag}
           </span>
         </p>
         <h2 id={`${id}-title`} className="text-4xl font-medium tracking-tight text-fg sm:text-5xl lg:text-6xl">

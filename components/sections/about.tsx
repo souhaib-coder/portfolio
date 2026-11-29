@@ -25,7 +25,7 @@ export async function About() {
 
   return (
     <Section id="about">
-      <SectionHeader id="about" index={1} tag={dict.about.tag} title={dict.about.title} />
+      <SectionHeader id="about" tag={dict.about.tag} title={dict.about.title} />
 
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-7">
