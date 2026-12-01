@@ -7,7 +7,6 @@ export default async function NotFound() {
   const t = dict.notFound;
   return (
     <section className="relative isolate flex min-h-svh items-center overflow-hidden px-4 pt-(--nav-height)">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-grid mask-fade-edges" />
       <div className="mx-auto max-w-xl text-center">
         <p className="label-mono text-accent">{t.tag}</p>
         <h1 className="mt-6 text-5xl font-medium tracking-tight text-fg sm:text-6xl">{t.title}</h1>

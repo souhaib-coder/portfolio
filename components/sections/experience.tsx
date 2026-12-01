@@ -7,7 +7,7 @@ export async function Experience() {
   const { dict, content } = await getI18n();
   return (
     <Section id="experience">
-      <SectionHeader id="experience" tag={dict.experience.tag} title={dict.experience.title} description={dict.experience.description} />
+      <SectionHeader id="experience" tag={dict.experience.tag} title={dict.experience.title} />
 
       <div className="relative">
         {/* Timeline rail */}

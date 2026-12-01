@@ -11,7 +11,7 @@ export function Tag({ children, tone = "default", className }: TagProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-md border px-2 py-1 font-mono text-[0.6875rem] leading-none tracking-wide",
+        "inline-flex items-center rounded-md border px-2 py-1 font-mono text-xs leading-none tracking-wide",
         tone === "accent" ? "border-accent/30 bg-accent/10 text-accent" : "border-line bg-raised/70 text-muted",
         className,
       )}
@@ -31,9 +31,4 @@ export function TagList({ items, className, tone }: { items: string[]; className
       ))}
     </ul>
   );
-}
-
-/** Pulsing green dot for live / available states. */
-export function StatusDot({ className }: { className?: string }) {
-  return <span aria-hidden className={cn("inline-block size-2 animate-pulse-dot rounded-full bg-success", className)} />;
 }

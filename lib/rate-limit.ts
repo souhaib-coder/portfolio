@@ -4,16 +4,27 @@
  * abuse. Swap for a shared store (e.g. Upstash Redis) if traffic grows.
  */
 const buckets = new Map<string, { count: number; resetAt: number }>();
+const MAX_BUCKETS = 5_000;
 
 export function rateLimit(key: string, { limit, windowMs }: { limit: number; windowMs: number }) {
   const now = Date.now();
   const bucket = buckets.get(key);
 
   if (!bucket || bucket.resetAt <= now) {
-    buckets.set(key, { count: 1, resetAt: now + windowMs });
-    if (buckets.size > 5_000) {
-      for (const [k, b] of buckets) if (b.resetAt <= now) buckets.delete(k);
+    if (!bucket && buckets.size >= MAX_BUCKETS) {
+      let earliestReset = Infinity;
+      for (const [storedKey, storedBucket] of buckets) {
+        if (storedBucket.resetAt <= now) buckets.delete(storedKey);
+        else earliestReset = Math.min(earliestReset, storedBucket.resetAt);
+      }
+      if (buckets.size >= MAX_BUCKETS) {
+        return {
+          ok: false,
+          retryAfter: Math.max(1, Math.ceil((earliestReset - now) / 1000)),
+        };
+      }
     }
+    buckets.set(key, { count: 1, resetAt: now + windowMs });
     return { ok: true, retryAfter: 0 };
   }
 

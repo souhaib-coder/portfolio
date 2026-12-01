@@ -1,15 +1,14 @@
 import type { CertificationData } from "@/types";
 
 /**
- * Certifications: the section, its filters, the spotlight and the AI assistant
+ * Certifications: the section and the spotlight
  * update automatically. Only add certifications you hold.
  *
  * Files live in /public/certifications. To add a verification link, fill
  * `credentialUrl` ("Verify credential" button appears automatically).
  *
  * Fields: title, issuer, date ("2026-03"), category ("AI / ML" | "Data" | "Cloud" | "Programming" | "Other"),
- * skills, credentialId?, credentialUrl?, image? (badge/logo), certificateFile? (PDF or image),
- * featured? (the first featured one goes in the spotlight).
+ * skills, credentialId?, credentialUrl?, image? (badge/logo), certificateFile? (PDF or image).
  */
 export const certifications: CertificationData[] = [
   {
@@ -17,7 +16,6 @@ export const certifications: CertificationData[] = [
     issuer: "AWS Academy",
     category: "Cloud",
     skills: ["AWS", "Data Engineering", "Cloud"],
-    featured: true,
     image: "/certifications/aws-academy-data-engineering.png",
   },
   {

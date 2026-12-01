@@ -1,32 +1,38 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, FileText } from "lucide-react";
-import { IssuerMark } from "@/components/certifications/issuer-mark";
+import { CertificationActions } from "@/components/certifications/certification-actions";
+import { TagList } from "@/components/ui/tag";
 import { useI18n } from "@/i18n/locale-provider";
 import { formatPartialDate } from "@/lib/utils";
 import type { Certification } from "@/types";
 
 const isImage = (path?: string) => Boolean(path && /\.(png|jpe?g|webp|avif)$/i.test(path));
 
-/** Compact one-line certification entry: logo, title, issuer · date, verify link. */
+/** Certification card: badge or certificate on a paper mat, then title, issuer · date, skills, ID and links. */
 export function CertificationCard({ certification }: { certification: Certification }) {
   const { locale, dict } = useI18n();
   const t = dict.certifications;
-  const logo = certification.image ?? (isImage(certification.certificateFile) ? certification.certificateFile : undefined);
+  const preview = certification.image ?? (isImage(certification.certificateFile) ? certification.certificateFile : undefined);
 
   return (
-    <article className="flex h-full items-center gap-4 rounded-2xl border border-line bg-surface/80 p-4 transition-colors duration-300 hover:border-line-strong">
-      {logo ? (
-        <span className="relative h-12 w-20 shrink-0 overflow-hidden rounded-xl border border-line bg-[#0f1724]">
-          <Image src={logo} alt="" fill sizes="80px" className="object-contain p-1.5" />
+    <article className="flex h-full flex-col border border-line bg-surface transition-colors duration-300 hover:border-line-strong">
+      {/* Fixed paper mat in both themes: badges and certificates are drawn for a light ground. */}
+      <div className="relative aspect-[16/10] border-b border-line bg-[#fbf6f0] p-4 sm:px-10 sm:py-8">
+        {preview && (
+          <div className="relative size-full">
+            <Image src={preview} alt="" fill sizes="(min-width: 1280px) 18rem, 45vw" className="object-contain" />
+          </div>
+        )}
+        <span className="absolute top-3 right-3 hidden border border-[#e2cdbb] bg-[#fff8f1] px-2 py-0.5 font-mono text-xs tracking-wider text-[#5e5650] uppercase sm:block">
+          {t.categories[certification.category]}
         </span>
-      ) : (
-        <IssuerMark issuer={certification.issuer} />
-      )}
-      <div className="min-w-0 flex-1">
-        <h3 className="text-[0.9375rem] leading-snug font-medium tracking-tight text-fg">{certification.title}</h3>
-        <p className="mt-0.5 text-xs text-muted">
+      </div>
+
+      {/* Phones show two compact cards per row: title, issuer and the link; details from 640px up. */}
+      <div className="flex flex-1 flex-col p-3 sm:p-5">
+        <h3 className="text-base leading-tight sm:text-xl font-semibold text-fg [font-stretch:80%]">{certification.title}</h3>
+        <p className="mt-1.5 text-xs text-muted sm:text-sm">
           {certification.issuer}
           {certification.date && (
             <>
@@ -35,30 +41,16 @@ export function CertificationCard({ certification }: { certification: Certificat
             </>
           )}
         </p>
+        {certification.skills.length > 0 && <TagList items={certification.skills} className="mt-4 hidden sm:flex" />}
+        {certification.credentialId && (
+          <p className="mt-4 hidden font-mono text-xs break-all text-subtle sm:block">
+            {t.credentialId} · {certification.credentialId}
+          </p>
+        )}
+        <div className="mt-auto pt-4 sm:pt-6">
+          <CertificationActions certification={certification} />
+        </div>
       </div>
-      {certification.credentialUrl ? (
-        <a
-          href={certification.credentialUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={t.verify}
-          aria-label={`${t.verify}: ${certification.title} (${dict.common.opensInNewTab})`}
-          className="grid size-9 shrink-0 place-items-center rounded-full border border-line-strong text-muted transition-colors hover:border-accent/50 hover:text-accent"
-        >
-          <ArrowUpRight className="size-4" aria-hidden />
-        </a>
-      ) : certification.certificateFile ? (
-        <a
-          href={certification.certificateFile}
-          target="_blank"
-          rel="noopener noreferrer"
-          title={t.viewCertificate}
-          aria-label={`${t.viewCertificate}: ${certification.title} (${dict.common.opensInNewTab})`}
-          className="grid size-9 shrink-0 place-items-center rounded-full border border-line-strong text-muted transition-colors hover:border-accent/50 hover:text-accent"
-        >
-          <FileText className="size-4" aria-hidden />
-        </a>
-      ) : null}
     </article>
   );
 }

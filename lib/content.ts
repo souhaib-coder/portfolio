@@ -10,6 +10,14 @@ import { socials } from "@/data/socials";
 import { localize, type Locale } from "@/i18n/config";
 import type { Project, ProjectData, SocialLink } from "@/types";
 
+/**
+ * Production rule: a project ships only once it has screenshots (a visible interface).
+ * `next dev` (NODE_ENV=development) keeps every project, so work in progress stays visible locally;
+ * `next build` / Vercel (NODE_ENV=production) leaves it out of the grid, its page and the sitemap.
+ */
+const publishedProjects =
+  process.env.NODE_ENV === "production" ? projects.filter((project) => (project.gallery?.length ?? 0) > 0) : projects;
+
 /** Projects without their own `architecture` reuse the layers of their case study. */
 function withArchitecture(list: ProjectData[]): ProjectData[] {
   return list.map((project) => {
@@ -30,7 +38,7 @@ function build(locale: Locale) {
     profile: localize(profile, locale),
     navigation: localize(navigation, locale),
     experiences: localize(experiences, locale),
-    projects: localize(withArchitecture(projects), locale),
+    projects: localize(withArchitecture(publishedProjects), locale),
     caseStudies: localize(caseStudies, locale),
     certifications: localize(certifications, locale),
     education: localize(education, locale),
@@ -52,10 +60,6 @@ export function getContent(locale: Locale): Content {
   return content;
 }
 
-export function getFeaturedProject(content: Content) {
-  return content.projects.find((project) => project.featured) ?? null;
-}
-
 export function getProject(content: Content, slug: string) {
   return content.projects.find((project) => project.slug === slug) ?? null;
 }
@@ -66,15 +70,7 @@ export function getCaseStudy(content: Content, slug: string) {
 
 /** Slugs with both a project and a case study (locale-independent). */
 export function getCaseStudySlugs() {
-  return caseStudies.filter((study) => projects.some((project) => project.slug === study.slug)).map((study) => study.slug);
-}
-
-export function getSpotlightCertification(content: Content) {
-  return content.certifications.find((cert) => cert.featured) ?? null;
-}
-
-export function getExperienceForProject(content: Content, slug: string) {
-  return content.experiences.find((experience) => experience.projectSlug === slug) ?? null;
+  return caseStudies.filter((study) => publishedProjects.some((project) => project.slug === study.slug)).map((study) => study.slug);
 }
 
 /** Every public repository of a project: the `repositories` list, or the single `github` link. */

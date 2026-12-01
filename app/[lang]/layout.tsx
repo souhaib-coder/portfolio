@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { AskAiLauncher } from "@/components/ai/ask-ai-launcher";
+import { Archivo, IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { MotionProvider } from "@/components/ui/motion-provider";
@@ -12,6 +12,12 @@ import { getPersonJsonLd, serializeJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 import { DEFAULT_THEME, themeInitScript } from "@/lib/theme";
 import "../globals.css";
+
+// Self-hosted at build time; the width axis gives condensed headings from the same family.
+const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], display: "swap", variable: "--font-archivo" });
+const sourceSerif = Source_Serif_4({ subsets: ["latin"], display: "swap", variable: "--font-source-serif" });
+const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], display: "swap", variable: "--font-plex-sans" });
+const plexMono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], display: "swap", variable: "--font-plex-mono" });
 
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
@@ -55,8 +61,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#05070a" },
-    { media: "(prefers-color-scheme: light)", color: "#f6f8fb" },
+    { media: "(prefers-color-scheme: dark)", color: "#121418" },
+    { media: "(prefers-color-scheme: light)", color: "#fff1e5" },
   ],
 };
 
@@ -67,6 +73,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     <html
       lang={locale}
+      className={`${archivo.variable} ${sourceSerif.variable} ${plexSans.variable} ${plexMono.variable}`}
       data-theme={DEFAULT_THEME}
       // The inline script may switch data-theme before hydration.
       suppressHydrationWarning
@@ -90,7 +97,6 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
               {children}
             </main>
             <Footer />
-            <AskAiLauncher />
           </MotionProvider>
         </LocaleProvider>
       </body>

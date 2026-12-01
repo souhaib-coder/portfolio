@@ -28,12 +28,12 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
       {/* Timeline node */}
       <span aria-hidden className="absolute top-1 left-0 grid size-[15px] place-items-center md:left-[25%]">
         <span className="absolute size-[15px] rounded-full bg-accent/20" />
-        <span className="size-[7px] rounded-full bg-accent shadow-[0_0_12px_2px_rgb(45_226_255/0.6)]" />
+        <span className="size-[7px] rounded-full bg-accent" />
       </span>
 
       <article className="panel p-6 transition-colors duration-300 hover:border-line-strong sm:p-8 md:col-span-3 md:ml-10">
         <p className="flex flex-wrap items-center gap-2">
-          <span className="rounded-full border border-accent/30 bg-accent/10 px-2.5 py-1 font-mono text-[0.6875rem] text-accent">
+          <span className="rounded border border-line bg-raised px-2.5 py-1 font-mono text-xs text-muted">
             {t.types[experience.type]}
           </span>
           {experience.team && <span className="font-mono text-xs text-subtle">{experience.team}</span>}
@@ -50,8 +50,8 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
         {experience.responsibilities.length > 0 && (
           <ul className="mt-6 space-y-2.5" aria-label={t.responsibilities}>
             {experience.responsibilities.map((item) => (
-              <li key={item} className="flex gap-3 text-[0.9375rem] leading-relaxed text-muted">
-                <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-accent" />
+              <li key={item} className="flex gap-3 font-serif text-base leading-relaxed text-muted">
+                <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-line-strong" />
                 {item}
               </li>
             ))}
@@ -76,7 +76,7 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
         {experience.projectSlug && (
           <Link
             href={`/${locale}/projects/${experience.projectSlug}`}
-            className="group mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent"
+            className="group mt-6 inline-flex min-h-11 sm:min-h-6 items-center gap-2 text-sm font-medium text-accent"
           >
             {t.readCaseStudy}
             <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />

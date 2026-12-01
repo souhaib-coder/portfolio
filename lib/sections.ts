@@ -9,11 +9,13 @@ export const sectionIndex = {
   projects: 3,
   "tech-stack": 4,
   skills: 4,
-  certifications: 6,
-  education: 7,
-  "building-in-public": 8,
-  contact: 9,
+  certifications: 5,
+  education: 6,
+  contact: 7,
 } as const satisfies Record<string, number>;
+
+/** Scroll depth (px) past which the Lineage Spine replaces the header on wide screens. */
+export const SPINE_TAKEOVER_PX = 420;
 
 export type SectionId = keyof typeof sectionIndex;
 

@@ -9,7 +9,6 @@ import type { ArchitectureLayer } from "@/types";
 export function ArchitectureDiagram({ layers, label, caption }: { layers: ArchitectureLayer[]; label: string; caption: string }) {
   return (
     <figure className="relative overflow-hidden panel p-4 sm:p-6">
-      <div aria-hidden className="absolute inset-0 bg-grid opacity-50" />
       <ol aria-label={label} className="relative flex flex-col items-stretch lg:flex-row">
         {layers.map((layer, index) => (
           <Fragment key={layer.title}>
@@ -24,7 +23,7 @@ export function ArchitectureDiagram({ layers, label, caption }: { layers: Archit
                     key={node.label}
                     className={cn(
                       "rounded-xl border bg-raised/90 px-4 py-3 backdrop-blur",
-                      nodeIndex === 0 ? "border-accent/40 shadow-[0_0_24px_-12px_rgb(45_226_255/0.6)]" : "border-line-strong",
+                      nodeIndex === 0 ? "border-fg" : "border-line-strong",
                     )}
                   >
                     <p className="font-mono text-sm text-fg">{node.label}</p>
@@ -36,7 +35,7 @@ export function ArchitectureDiagram({ layers, label, caption }: { layers: Archit
           </Fragment>
         ))}
       </ol>
-      <figcaption className="relative mt-5 border-t border-line pt-4 font-mono text-[0.6875rem] text-subtle">{caption}</figcaption>
+      <figcaption className="relative mt-5 border-t border-line pt-4 font-mono text-xs text-subtle">{caption}</figcaption>
     </figure>
   );
 }

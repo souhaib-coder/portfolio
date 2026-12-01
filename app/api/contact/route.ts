@@ -1,5 +1,6 @@
 import { isEmailConfigured, sendContactEmail } from "@/lib/email";
 import { getClientIp, rateLimit } from "@/lib/rate-limit";
+import { readLimitedJson } from "@/lib/read-limited-json";
 import { validateContact } from "@/lib/validation";
 import type { ContactResponse } from "@/types/api";
 
@@ -9,14 +10,13 @@ export async function POST(request: Request) {
   const limit = rateLimit(`contact:${getClientIp(request)}`, { limit: 5, windowMs: 60 * 60_000 });
   if (!limit.ok) return reply({ status: "rate_limited" }, 429, { "Retry-After": String(limit.retryAfter) });
 
-  let body: unknown;
-  try {
-    body = await request.json();
-  } catch {
+  const body = await readLimitedJson(request);
+  if (!body.ok) {
+    if (body.reason === "too_large") return reply({ status: "too_large" }, 413);
     return reply({ status: "invalid", errors: ["form"] }, 400);
   }
 
-  const parsed = validateContact(body);
+  const parsed = validateContact(body.data);
   if (!parsed.ok) return reply({ status: "invalid", errors: parsed.errors }, 422);
 
   // Honeypot filled: pretend success so bots learn nothing.

@@ -1,27 +1,21 @@
 "use client";
 
-import { motion } from "motion/react";
 import { useSyncExternalStore, type MouseEvent } from "react";
-import { Moon, Sun } from "lucide-react";
 import { useI18n } from "@/i18n/locale-provider";
 import { applyTheme, DEFAULT_THEME, readTheme, subscribeToTheme, type Theme } from "@/lib/theme";
 import { cn } from "@/lib/utils";
 
-const options: Array<{ value: Theme; icon: typeof Moon }> = [
-  { value: "dark", icon: Moon },
-  { value: "light", icon: Sun },
-];
-
 /**
- * Segmented dark/light switch. Where supported, the new theme is revealed
- * as a circle growing from the clicked button (View Transitions API).
+ * One-button dark/light switch (◐). Where supported, the new theme is revealed
+ * as a circle growing from the button (View Transitions API).
  */
 export function ThemeToggle({ className }: { className?: string }) {
   const { dict } = useI18n();
   const theme = useSyncExternalStore(subscribeToTheme, readTheme, () => DEFAULT_THEME);
+  const next: Theme = theme === "dark" ? "light" : "dark";
+  const label = next === "dark" ? dict.toggles.dark : dict.toggles.light;
 
-  function select(next: Theme, event: MouseEvent<HTMLButtonElement>) {
-    if (next === theme) return;
+  function toggle(event: MouseEvent<HTMLButtonElement>) {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!document.startViewTransition || reduceMotion) {
       applyTheme(next);
@@ -44,43 +38,14 @@ export function ThemeToggle({ className }: { className?: string }) {
   }
 
   return (
-    <div
-      role="group"
-      aria-label={dict.toggles.theme}
-      className={cn("flex rounded-full border border-line-strong bg-raised/60 p-0.5", className)}
+    <button
+      type="button"
+      onClick={toggle}
+      aria-label={label}
+      title={label}
+      className={cn("grid size-11 place-items-center sm:size-9 text-base text-fg transition-colors hover:text-accent", className)}
     >
-      {options.map(({ value, icon: Icon }) => {
-        const active = theme === value;
-        return (
-          <button
-            key={value}
-            type="button"
-            aria-pressed={active}
-            aria-label={value === "dark" ? dict.toggles.dark : dict.toggles.light}
-            title={value === "dark" ? dict.toggles.dark : dict.toggles.light}
-            onClick={(event) => select(value, event)}
-            className={cn(
-              "relative grid size-8 place-items-center rounded-full transition-colors duration-200",
-              active ? "text-ink" : "text-muted hover:text-fg",
-            )}
-          >
-            {active && (
-              <motion.span
-                layoutId="theme-indicator"
-                className="absolute inset-0 rounded-full bg-accent"
-                transition={{ type: "spring", bounce: 0.25, duration: 0.45 }}
-              />
-            )}
-            <motion.span
-              className="relative z-10"
-              animate={{ rotate: active ? 0 : value === "dark" ? -30 : 45, scale: active ? 1 : 0.9 }}
-              transition={{ type: "spring", bounce: 0.4, duration: 0.5 }}
-            >
-              <Icon className="size-4" aria-hidden />
-            </motion.span>
-          </button>
-        );
-      })}
-    </div>
+      <span aria-hidden>◐</span>
+    </button>
   );
 }

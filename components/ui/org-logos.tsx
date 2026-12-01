@@ -8,7 +8,7 @@ const COMPANY_LOGOS: Record<string, { src: string; alt: string }> = {
 };
 
 const SCHOOL_LOGOS: Record<string, { src: string; alt: string }> = {
-  ensaj: { src: "/logos/ensaj.jpeg", alt: "ENSAJ logo" },
+  ensaj: { src: "/logos/ensaj.png", alt: "ENSAJ logo" },
   "ihsane 1": { src: "/logos/ihsane.png", alt: "École IHSANE 1 logo" },
 };
 
@@ -23,7 +23,7 @@ export function CompanyLogo({ company, className }: { company: string; className
     return (
       <span
         className={cn(
-          "inline-flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-line-strong bg-white p-1.5",
+          "inline-flex size-10 shrink-0 items-center justify-center",
           className,
         )}
       >
@@ -56,7 +56,7 @@ export function SchoolLogo({ shortName, featured = false, className }: { shortNa
   return (
     <span
       className={cn(
-        "grid shrink-0 place-items-center overflow-hidden border border-line-strong bg-white",
+        "grid shrink-0 place-items-center",
         sizeClass,
         className,
       )}

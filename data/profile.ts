@@ -16,13 +16,13 @@ export const profile = {
     fr: "Élève ingénieur Data & IA à l'ENSA El Jadida · Stages chez CGI et Danone",
   } as Text,
   tagline: {
-    en: "Building intelligent systems — from raw data to production.",
-    fr: "Je construis des systèmes intelligents — de la donnée brute à la production.",
+    en: "Data pipelines and AI agents, from source to production.",
+    fr: "Pipelines de données et agents IA, de la source à la mise en production.",
   } as Text,
   summary:
     {
-      en: "Fifth-year computer engineering student (Data & AI) at ENSA El Jadida, passionate about data and AI: ETL pipelines, machine learning, LLM/RAG agents and full-stack products that ship data-driven features to production.",
-      fr: "Élève ingénieur en informatique en cinquième année (Data & IA) à l'ENSA d'El Jadida, passionné par la data et l'IA : pipelines ETL, machine learning, agents LLM/RAG et produits full-stack qui mettent des fonctionnalités data en production.",
+      en: "Final-year engineering student in Data & AI at ENSA El Jadida. I build data pipelines, machine learning models and LLM agents, and ship them as full-stack products.",
+      fr: "Élève ingénieur en dernière année, Data & IA, à l'ENSA d'El Jadida. Je conçois des pipelines de données, des modèles de machine learning et des agents LLM, livrés sous forme de produits full-stack.",
     } as Text,
   availability: {
     available: true,
@@ -31,6 +31,11 @@ export const profile = {
       fr: "Disponible pour un PFE de 6 mois dès janvier 2027",
     } as Text,
   },
+  /** Hero fact strip. Verified figures only (data/experience.ts, availability above). */
+  facts: [
+    { value: { en: "3 internships", fr: "3 stages" }, label: "CGI · Danone · UMNIA Bank" },
+    { value: { en: "Jan 2027", fr: "Janv. 2027" }, label: { en: "Available for a 6-month PFE", fr: "Disponible pour un PFE de 6 mois" } },
+  ] as { value: Text; label: Text }[],
   lookingFor: {
     en: "A 6-month PFE internship in Data Science, Data Engineering or BI — on-site El Jadida / Casablanca, or remote within Morocco.",
     fr: "Un stage PFE de 6 mois en Data Science, Data Engineering ou BI — sur site El Jadida / Casablanca, ou en remote au Maroc.",
@@ -42,22 +47,19 @@ export const profile = {
     { name: { en: "English", fr: "Anglais" }, level: { en: "Fluent", fr: "Courant" } },
   ] satisfies Language[],
   interests: [
-    { en: "Artificial Intelligence", fr: "Intelligence artificielle" },
+    { en: "Generative AI & Agents", fr: "IA générative et agents" },
     "Data Engineering",
     "Machine Learning",
-    { en: "Generative AI & Agents", fr: "IA générative et agents" },
-    { en: "Big Data", fr: "Big Data" },
     { en: "Business Intelligence", fr: "Business intelligence" },
-    { en: "Backend Development", fr: "Développement backend" },
-    { en: "Cloud / DevOps", fr: "Cloud / DevOps" },
   ] as Text[],
-  /** Portrait under /public. `null` hides it. */
-  photo: "/images/CGI_image.jpeg" as string | null,
   /**
-   * Path to the CV under /public, e.g. "/cv/souhaib-sellab-cv.pdf".
-   * `null` hides the "Download CV" button until the file is added.
+   * Hero portrait under /public: a cut-out (transparent WebP, 714x893) so the page is its backdrop. `null` hides it.
    */
-  cvPath: "/cv/CV_Souhaib_Sellab.pdf" as string | null,
+  photo: "/images/portrait-cutout.webp" as string | null,
+  /**
+   * CV under /public, one file per language: the button downloads the one of the
+   * page's language. `null` hides the "Download CV" button.
+   * shortcut: the only CV in the repo is the English one, so French visitors get it too; set `fr` once a French PDF is in /public/cv.
+   */
+  cvPath: { en: "/cv/CV_Souhaib_Sellab.pdf", fr: "/cv/CV_Souhaib_Sellab.pdf" } as Text | null,
 };
-
-export type ProfileData = typeof profile;

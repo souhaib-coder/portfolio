@@ -19,27 +19,24 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ lan
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 80px",
-        background: "#05070a",
-        backgroundImage:
-          "linear-gradient(to right, rgba(148,163,184,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.08) 1px, transparent 1px)",
-        backgroundSize: "64px 64px",
-        color: "#e7edf4",
+        background: "#fff1e5",
+        color: "#1a1817",
         fontFamily: "sans-serif",
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, letterSpacing: 6, color: "#2de2ff" }}>
-        <div style={{ width: 12, height: 12, background: "#2de2ff", borderRadius: 2 }} />
-        {profile.role.toUpperCase()} · DIGITAL LAB
+      <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, color: "#b42d19" }}>
+        <div style={{ width: 12, height: 12, background: "#b42d19", borderRadius: 0 }} />
+        {profile.role}
       </div>
       <div style={{ display: "flex", flexDirection: "column" }}>
         <div style={{ fontSize: 120, fontWeight: 700, letterSpacing: -5, lineHeight: 0.95 }}>{profile.firstName.toUpperCase()}</div>
-        <div style={{ fontSize: 120, fontWeight: 700, letterSpacing: -5, lineHeight: 0.95, color: "#9aa6b6" }}>
+        <div style={{ fontSize: 120, fontWeight: 700, letterSpacing: -5, lineHeight: 0.95, color: "#5e5650" }}>
           {profile.lastName.toUpperCase()}
         </div>
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#9aa6b6" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", fontSize: 28, color: "#5e5650" }}>
         <span>{profile.tagline}</span>
-        <span style={{ color: "#e7edf4" }}>{profile.location}</span>
+        <span style={{ color: "#1a1817" }}>{profile.location}</span>
       </div>
     </div>,
     size,

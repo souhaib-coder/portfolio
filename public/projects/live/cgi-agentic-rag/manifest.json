@@ -11,8 +11,8 @@
         "en": "Login page — CGI IT Support Agent",
         "fr": "Page de connexion — Agent de support IT CGI"
       },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     },
     {
       "file": "02_chat_empty.png",
@@ -24,8 +24,8 @@
         "en": "Chat interface: 5 support domain cards (network, system, Oracle DB, virtualisation, hosting)",
         "fr": "Interface de chat : 5 cartes de domaine de support (réseau, système, Oracle DB, virtualisation, hébergement)"
       },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     },
     {
       "file": "03_chat_active.png",
@@ -37,8 +37,8 @@
         "en": "Active conversation: Guide mode, message thread and HITL interrupt",
         "fr": "Conversation active : mode Guide, fil de messages et interrupt HITL"
       },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     },
     {
       "file": "04_admin_documents.png",
@@ -50,8 +50,8 @@
         "en": "Admin — Document management: PDF upload, domain selector, status filters and document table",
         "fr": "Admin — Gestion des documents : upload PDF, sélecteur de domaine, filtres de statut et tableau des documents"
       },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     },
     {
       "file": "05_admin_sources.png",
@@ -63,8 +63,8 @@
         "en": "Admin — Trusted web sources: add URL, label, domain; toggle active/inactive",
         "fr": "Admin — Sources web de confiance : ajout URL, label, domaine ; activation/désactivation"
       },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     },
     {
       "file": "06_admin_users.png",
@@ -76,8 +76,8 @@
         "en": "Admin — User management: create client account, status filters, activate/deactivate",
         "fr": "Admin — Gestion des utilisateurs : création de compte client, filtres de statut, activation/désactivation"
       },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     }
   ]
 }

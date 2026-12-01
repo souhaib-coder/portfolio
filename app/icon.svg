@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#05070a"/>
-  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#283345" stroke-width="3"/>
-  <path d="M28 22C26 18.5 23 18 20 18C16 18 13 20.5 13 24.5C13 28.5 16 30 20 31.5C24 33 27 34.5 27 39C27 43.5 24 46 20 46C17 46 14 45 12 42M51 22C49 18.5 46 18 43 18C39 18 36 20.5 36 24.5C36 28.5 39 30 43 31.5C47 33 50 34.5 50 39C50 43.5 47 46 43 46C40 46 37 45 35 42" fill="none" stroke="#e7edf4" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  <rect x="50" y="8" width="6" height="6" rx="1" fill="#2de2ff"/>
+  <rect width="64" height="64" rx="14" fill="#fff1e5"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#15171c" stroke-width="3"/>
+  <path d="M28 22C26 18.5 23 18 20 18C16 18 13 20.5 13 24.5C13 28.5 16 30 20 31.5C24 33 27 34.5 27 39C27 43.5 24 46 20 46C17 46 14 45 12 42M51 22C49 18.5 46 18 43 18C39 18 36 20.5 36 24.5C36 28.5 39 30 43 31.5C47 33 50 34.5 50 39C50 43.5 47 46 43 46C40 46 37 45 35 42" fill="none" stroke="#15171c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="50" y="8" width="6" height="6" rx="1" fill="#b42d19"/>
 </svg>

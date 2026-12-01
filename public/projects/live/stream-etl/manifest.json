@@ -11,8 +11,8 @@
         "en": "Pipeline editor: Kafka source, transformations and Parquet sink",
         "fr": "Éditeur de pipeline : source Kafka, transformations et destination Parquet"
       },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     },
     {
       "file": "02_kafka_node_config.png",
@@ -24,8 +24,8 @@
         "en": "Kafka source configuration panel and live topic preview",
         "fr": "Panneau de configuration de la source Kafka et aperçu du topic"
       },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     },
     {
       "file": "03_transform_config.png",
@@ -37,21 +37,8 @@
         "en": "Spark transformation configuration panel",
         "fr": "Panneau de configuration d'une transformation Spark"
       },
-      "width": 1600,
-      "height": 900
-    },
-    {
-      "file": "04_new_topic.png",
-      "src": "/projects/live/stream-etl/04_new_topic.png",
-      "route": "/",
-      "state": "create_topic_form",
-      "role": "designer",
-      "alt": {
-        "en": "Creating a Kafka topic from the sidebar",
-        "fr": "Création d'un topic Kafka depuis la barre latérale"
-      },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     },
     {
       "file": "05_history.png",
@@ -63,8 +50,8 @@
         "en": "Pipeline version history stored in PostgreSQL",
         "fr": "Historique des versions du pipeline stocké dans PostgreSQL"
       },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     },
     {
       "file": "06_generated_code.png",
@@ -76,34 +63,8 @@
         "en": "Generated PySpark Structured Streaming code overlay",
         "fr": "Aperçu du code PySpark Structured Streaming généré"
       },
-      "width": 1600,
-      "height": 900
-    },
-    {
-      "file": "07_execution_running.png",
-      "src": "/projects/live/stream-etl/07_execution_running.png",
-      "route": "/",
-      "state": "pipeline_execution_spark",
-      "role": "designer",
-      "alt": {
-        "en": "Pipeline execution launched on the Spark cluster",
-        "fr": "Exécution du pipeline lancée sur le cluster Spark"
-      },
-      "width": 1600,
-      "height": 900
-    },
-    {
-      "file": "08_editor_light.png",
-      "src": "/projects/live/stream-etl/08_editor_light.png",
-      "route": "/",
-      "state": "pipeline_canvas_light",
-      "role": "designer",
-      "alt": {
-        "en": "Pipeline designer in light theme",
-        "fr": "Concepteur de pipeline en thème clair"
-      },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     },
     {
       "file": "09_spark_master_ui.png",
@@ -115,21 +76,8 @@
         "en": "Spark Master web UI monitoring workers and jobs",
         "fr": "Interface web Spark Master supervisant les workers et jobs"
       },
-      "width": 1600,
-      "height": 900
-    },
-    {
-      "file": "10_api_docs.png",
-      "src": "/projects/live/stream-etl/10_api_docs.png",
-      "route": "http://localhost:8000/docs",
-      "state": "openapi_swagger",
-      "role": "developer",
-      "alt": {
-        "en": "FastAPI interactive OpenAPI documentation",
-        "fr": "Documentation interactive OpenAPI FastAPI du backend"
-      },
-      "width": 1600,
-      "height": 900
+      "width": 3200,
+      "height": 1800
     }
   ]
 }

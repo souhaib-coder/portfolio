@@ -1,44 +1,36 @@
 import { ArrowUpRight } from "lucide-react";
-import { FeaturedProjectCard } from "@/components/projects/featured-project-card";
 import { ProjectGrid } from "@/components/projects/project-grid";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { projectFilters } from "@/data/projects";
 import { getI18n } from "@/i18n/server";
-import { getFeaturedProject, getSocial } from "@/lib/content";
+import { getSocial } from "@/lib/content";
 
 export async function Projects() {
   const { dict, content } = await getI18n();
   const t = dict.projects;
   const github = getSocial("github");
-  const featured = getFeaturedProject(content);
-  const others = featured ? content.projects.filter((project) => project.slug !== featured.slug) : content.projects;
+  // The featured project leads the grid, marked by its badge; its live trace lives on its case study page.
+  const projects = [...content.projects].sort((a, b) => Number(b.featured) - Number(a.featured));
 
   return (
     <Section id="projects">
-      <SectionHeader id="projects" tag={t.tag} title={t.title} description={t.description} />
+      <SectionHeader id="projects" tag={t.tag} title={t.title} />
 
-      {featured && (
-        <div className="mt-6">
-          <FeaturedProjectCard project={featured} />
-        </div>
-      )}
-
-      <div className="mt-16">
-        <Reveal className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <h3 className="text-2xl font-medium tracking-tight text-fg">{t.allProjects}</h3>
+      <div>
+        <Reveal className="-mt-4 mb-6 flex justify-end">
           {github?.href && (
             <a
               href={github.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
+              className="inline-flex min-h-11 sm:min-h-6 items-center gap-1.5 text-sm text-muted transition-colors hover:text-accent"
             >
               {t.moreOnGitHub} <ArrowUpRight className="size-4" aria-hidden />
             </a>
           )}
         </Reveal>
-        <ProjectGrid projects={others} filters={projectFilters} />
+        <ProjectGrid projects={projects} filters={projectFilters} />
       </div>
     </Section>
   );

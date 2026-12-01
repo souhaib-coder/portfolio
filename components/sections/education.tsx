@@ -81,7 +81,7 @@ function EducationCard({ entry, locale, dict, featured = false }: EducationCardP
             <span className="label-mono text-accent">{label}</span>
             <span
               className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-[0.6875rem]",
+                "inline-flex items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-xs",
                 ongoing ? "border-success/30 bg-success/10 text-success" : "border-line bg-raised/60 text-muted",
               )}
             >
@@ -103,12 +103,12 @@ function EducationCard({ entry, locale, dict, featured = false }: EducationCardP
               </span>
             )}
           </div>
-          {entry.description && <p className="mt-6 max-w-2xl text-[0.9375rem] leading-relaxed text-muted">{entry.description}</p>}
+          {entry.description && <p className="mt-6 max-w-2xl font-serif text-base leading-relaxed text-muted">{entry.description}</p>}
           {entry.highlights && entry.highlights.length > 0 && (
             <ul className="mt-5 space-y-2">
               {entry.highlights.map((item) => (
                 <li key={item} className="flex gap-3 text-sm text-muted">
-                  <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-accent" />
+                  <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-line-strong" />
                   {item}
                 </li>
               ))}

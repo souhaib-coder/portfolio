@@ -28,13 +28,13 @@ export interface ProjectData {
   technologies: string[];
   /** Path under /public or remote URL. `null` renders a generated visual. */
   image: string | null;
-  /** Set on covers shot on a dark UI: the card lifts brightness so they don't sink into the surface. */
-  imageTone?: "dark";
   github: string | null;
   demo: string | null;
   featured: boolean;
   /** Omit when the date isn't documented: the UI simply hides it. */
   year?: number;
+  /** One verified result line, shown on the flagship (featured) card. */
+  result?: Text;
   /** Short context line, e.g. "Internship · CGI". */
   context?: Text;
   /** Key features or concepts, shown as tags. */
@@ -43,10 +43,17 @@ export interface ProjectData {
   highlightsTitle?: Text;
   /** Extra public repositories for multi-repo projects (e.g. frontend + backend). */
   repositories?: Array<{ label: Text; url: string }>;
-  /** Ordered pipeline stages, rendered as a flow on the featured card. */
-  pipeline?: Text[];
-  /** Screenshots under /public, shown in the case study gallery. `tone: "dark"` lifts the thumbnail brightness. */
-  gallery?: Array<{ src: string; alt: Text; width: number; height: number; tone?: "dark" }>;
+  /** Screenshots under /public, shown in the case study gallery. */
+  gallery?: Array<{
+    src: string;
+    alt: Text;
+    width: number;
+    height: number;
+    /** Short screen name, shown as a tab in the annotated interface tour. */
+    title?: Text;
+    /** Numbered callouts placed on the screenshot, `x` / `y` in % of its width / height. Only describe what the screen shows. */
+    notes?: Array<{ x: number; y: number; text: Text }>;
+  }>;
   /** When true, the card links to /projects/[slug]. */
   hasCaseStudy?: boolean;
   /**
@@ -73,8 +80,6 @@ export interface CertificationData {
   image?: string;
   /** Certificate under /public (PDF or image): shows "View certificate" and a preview when it's an image. */
   certificateFile?: string;
-  /** The first featured certification is shown in the spotlight. */
-  featured?: boolean;
 }
 
 export interface Language {
@@ -272,16 +277,15 @@ export interface AgentTraceData {
   supervisor: TraceAgentData;
   agents: TraceAgentData[];
   scenarios: TraceScenarioData[];
+  /** Architecture components (node labels of the case study's X-Ray) each agent uses. */
+  uses?: Record<string, Text[]>;
 }
 
 /* ── Resolved (single-locale) shapes used by components ─────────── */
 export type Project = Resolved<ProjectData>;
 export type Certification = Resolved<CertificationData>;
-export type SkillGroup = Resolved<SkillGroupData>;
-export type EngineeringDomain = Resolved<EngineeringDomainData>;
 export type Experience = Resolved<ExperienceData>;
 export type Education = Resolved<EducationData>;
-export type NavItem = Resolved<NavItemData>;
 export type CaseStudy = Resolved<CaseStudyData>;
 export type CaseStudySection = Resolved<CaseStudySectionData>;
 export type ArchitectureLayer = Resolved<ArchitectureLayerData>;

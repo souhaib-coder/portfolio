@@ -33,6 +33,16 @@ export const cgiTrace: AgentTraceData = {
       role: { en: "Closes the conversation turn", fr: "Clôt le tour de conversation" },
     },
   ],
+  // Main component of each "Architecture" layer in data/case-studies.ts that the agent runs on.
+  // Every agent is a LangGraph node; the clarifier also pauses the React chat, the researcher queries Elasticsearch.
+  uses: {
+    supervisor: ["LangGraph"],
+    clarifier: ["LangGraph", { en: "React chat", fr: "Chat React" }],
+    researcher: ["LangGraph", "Elasticsearch 8"],
+    guide: ["LangGraph"],
+    escalator: ["LangGraph"],
+    concluder: ["LangGraph"],
+  },
   scenarios: [
     {
       label: { en: "Answer from docs", fr: "Réponse depuis la doc" },

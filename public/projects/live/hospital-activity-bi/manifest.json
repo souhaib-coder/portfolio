@@ -1,0 +1,187 @@
+{
+  "projectSlug": "hospital-activity-bi",
+  "captures": [
+    {
+      "file": "01_patient_location.jpg",
+      "src": "/projects/live/hospital-activity-bi/01_patient_location.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304/page/p_gsap51vlyd",
+      "state": "patient_location",
+      "role": "dashboard",
+      "alt": {
+        "en": "Patient location: share of patients by city (pie) and geographic distribution across US states (map)",
+        "fr": "Localisation des patients : répartition par ville (camembert) et distribution géographique par État américain (carte)"
+      },
+      "width": 960,
+      "height": 492
+    },
+    {
+      "file": "02_top_medications.jpg",
+      "src": "/projects/live/hospital-activity-bi/02_top_medications.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304/page/p_h596j6wlyd",
+      "state": "top_medications",
+      "role": "dashboard",
+      "alt": {
+        "en": "Top prescribed medications: ranking by number of prescriptions (Acetaminophen, Ibuprofen, Prednisone…)",
+        "fr": "Médicaments les plus prescrits : classement par nombre de prescriptions (Acétaminophène, Ibuprofène, Prednisone…)"
+      },
+      "width": 800,
+      "height": 410
+    },
+    {
+      "file": "03_medications_par_departement.jpg",
+      "src": "/projects/live/hospital-activity-bi/03_medications_par_departement.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304",
+      "state": "medications_par_departement",
+      "role": "dashboard",
+      "alt": {
+        "en": "Medications per department: stacked breakdown of prescriptions across clinical departments",
+        "fr": "Médicaments par département : répartition empilée des prescriptions par service clinique"
+      },
+      "width": 800,
+      "height": 395
+    },
+    {
+      "file": "04_cout_medicaments.jpg",
+      "src": "/projects/live/hospital-activity-bi/04_cout_medicaments.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304",
+      "state": "cout_medicaments",
+      "role": "dashboard",
+      "alt": {
+        "en": "Total medication cost: spend per drug, driven by high-cost antivirals (Sofosbuvir, Velpatasvir, Ustekinumab)",
+        "fr": "Coût total des médicaments : dépense par médicament, dominée par les antiviraux coûteux (Sofosbuvir, Velpatasvir, Ustekinumab)"
+      },
+      "width": 800,
+      "height": 412
+    },
+    {
+      "file": "05_top_procedures.jpg",
+      "src": "/projects/live/hospital-activity-bi/05_top_procedures.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304",
+      "state": "top_procedures",
+      "role": "dashboard",
+      "alt": {
+        "en": "Top procedures performed: ranking by volume (outpatient visits, chronic-condition visits, blood collection…)",
+        "fr": "Procédures les plus réalisées : classement par volume (consultations externes, visites pour maladie chronique, prélèvements sanguins…)"
+      },
+      "width": 800,
+      "height": 410
+    },
+    {
+      "file": "06_cout_procedures.jpg",
+      "src": "/projects/live/hospital-activity-bi/06_cout_procedures.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304/page/p_37swjgylyd",
+      "state": "cout_procedures",
+      "role": "dashboard",
+      "alt": {
+        "en": "Total procedure cost: procedures ranked by financial impact",
+        "fr": "Coût total des procédures : procédures classées par impact financier"
+      },
+      "width": 800,
+      "height": 404
+    },
+    {
+      "file": "07_tranche_age.jpg",
+      "src": "/projects/live/hospital-activity-bi/07_tranche_age.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304",
+      "state": "tranche_age",
+      "role": "dashboard",
+      "alt": {
+        "en": "Predominant age group: patient distribution across 0-17, 18-35, 36-60 and 60+ buckets",
+        "fr": "Tranche d'âge prédominante : répartition des patients en 0-17, 18-35, 36-60 et 60 ans et plus"
+      },
+      "width": 800,
+      "height": 393
+    },
+    {
+      "file": "08_duree_sejour_departement.jpg",
+      "src": "/projects/live/hospital-activity-bi/08_duree_sejour_departement.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304",
+      "state": "duree_sejour_departement",
+      "role": "dashboard",
+      "alt": {
+        "en": "Departments keeping patients longest: average length of stay per department",
+        "fr": "Départements qui retiennent le plus longtemps les patients : durée moyenne de séjour par service"
+      },
+      "width": 1280,
+      "height": 664
+    },
+    {
+      "file": "09_maladies_frequentes.jpg",
+      "src": "/projects/live/hospital-activity-bi/09_maladies_frequentes.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304",
+      "state": "maladies_frequentes",
+      "role": "dashboard",
+      "alt": {
+        "en": "Most frequent conditions: top diagnoses by number of encounters (unspecified head injury, chest pain, shortness of breath…)",
+        "fr": "Maladies les plus fréquentes : principaux diagnostics par nombre de cas (traumatisme crânien non précisé, douleur thoracique, dyspnée…)"
+      },
+      "width": 960,
+      "height": 495
+    },
+    {
+      "file": "10_biologie_par_departement.jpg",
+      "src": "/projects/live/hospital-activity-bi/10_biologie_par_departement.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304",
+      "state": "biologie_par_departement",
+      "role": "dashboard",
+      "alt": {
+        "en": "Lab-test consumption by department: medical biology volume, led by Emergency and Obstetrics & Gynecology",
+        "fr": "Consommation de biologie médicale par département : volume d'examens, dominé par les Urgences et la Gynécologie-Obstétrique"
+      },
+      "width": 1280,
+      "height": 660
+    },
+    {
+      "file": "11_examens_demandes.jpg",
+      "src": "/projects/live/hospital-activity-bi/11_examens_demandes.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304/page/p_7ar3enxmyd",
+      "state": "examens_demandes",
+      "role": "dashboard",
+      "alt": {
+        "en": "Most requested lab tests: specimen-type mix (imaging, blood, tissue, urine)",
+        "fr": "Examens les plus demandés : répartition par type de prélèvement (imagerie, sang, tissu, urine)"
+      },
+      "width": 1280,
+      "height": 656
+    },
+    {
+      "file": "12_patients_chroniques.jpg",
+      "src": "/projects/live/hospital-activity-bi/12_patients_chroniques.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304/page/p_6qrsq3wmyd",
+      "state": "patients_chroniques",
+      "role": "dashboard",
+      "alt": {
+        "en": "Cost of chronic disease: average cost for chronic versus non-chronic patients",
+        "fr": "Coût des maladies chroniques : coût moyen des patients chroniques versus non chroniques"
+      },
+      "width": 960,
+      "height": 494
+    },
+    {
+      "file": "13_patients_readmis.jpg",
+      "src": "/projects/live/hospital-activity-bi/13_patients_readmis.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304",
+      "state": "patients_readmis",
+      "role": "dashboard",
+      "alt": {
+        "en": "Readmission rate: 15.7% of patients readmitted versus 84.3% not readmitted",
+        "fr": "Taux de réadmission : 15,7 % de patients réadmis contre 84,3 % non réadmis"
+      },
+      "width": 553,
+      "height": 366
+    },
+    {
+      "file": "14_origine_ethnique.jpg",
+      "src": "/projects/live/hospital-activity-bi/14_origine_ethnique.jpg",
+      "route": "/u/4/reporting/ca439709-5b6e-45f6-8e99-1176905d9304",
+      "state": "origine_ethnique",
+      "role": "dashboard",
+      "alt": {
+        "en": "Predominant ethnicity: patient count by ethnic group (Hispanic, White, Asian)",
+        "fr": "Appartenance ethnique prédominante : nombre de patients par groupe (hispanique, blanc, asiatique)"
+      },
+      "width": 544,
+      "height": 385
+    }
+  ]
+}

@@ -1,29 +1,33 @@
 import type { ProjectCategory, ProjectData } from "@/types";
 import type { Localized } from "@/i18n/config";
 
-/** Screenshot under /public/projects/live/stream-etl (1600×900 PNG, dark UI). */
-function streamLiveShot(file: string, alt: Localized, tone?: "dark") {
-  return { src: `/projects/live/stream-etl/${file}`, alt, width: 1600, height: 900, ...(tone ? { tone } : {}) };
+/** Screenshot under /public/projects/live/stream-etl (3200×1800 PNG, captured at 2x from the running stack). */
+function streamLiveShot(file: string, alt: Localized, tour?: { title: Localized | string; notes?: Array<{ x: number; y: number; text: Localized }> }) {
+  return { src: `/projects/live/stream-etl/${file}`, alt, width: 3200, height: 1800, ...tour };
 }
 
-/** Screenshot under /public/projects/live/demand-forecasting-ml (1600×900 PNG, dark UI). */
+/** Screenshot under /public/projects/live/demand-forecasting-ml (1600×900 PNG). */
 function dfShot(file: string, alt: Localized) {
-  return { src: `/projects/live/demand-forecasting-ml/${file}`, alt, width: 1600, height: 900, tone: "dark" as const };
+  return { src: `/projects/live/demand-forecasting-ml/${file}`, alt, width: 1600, height: 900 };
 }
 
-/** Screenshot under /public/projects/live/recommandation-system (1600×900 PNG). */
-function rsShot(file: string, alt: Localized) {
-  return { src: `/projects/live/recommandation-system/${file}`, alt, width: 1600, height: 900 };
+/** Full-page screenshot under /public/projects/live/recommandation-system (3200 px wide, captured at 2x with the demo data). */
+function rsShot(file: string, alt: Localized, height: number, tour?: { title: Localized | string; notes?: Array<{ x: number; y: number; text: Localized }> }) {
+  return { src: `/projects/live/recommandation-system/${file}`, alt, width: 3200, height, ...tour };
 }
 
-/** Screenshot under /public/projects/live/fleet-management (1600×900 PNG). */
-function fleetShot(file: string, alt: Localized) {
-  return { src: `/projects/live/fleet-management/${file}`, alt, width: 1600, height: 900 };
+/** Screenshot under /public/projects/live/fleet-management (3200×1800 PNG, captured at 2x with the demo data). */
+function fleetShot(file: string, alt: Localized, tour?: { title: Localized | string; notes?: Array<{ x: number; y: number; text: Localized }> }) {
+  return { src: `/projects/live/fleet-management/${file}`, alt, width: 3200, height: 1800, ...tour };
 }
 
-/** Screenshot under /public/projects/live/cgi-agentic-rag (1600×900 PNG). */
-function cgiShot(file: string, alt: Localized) {
-  return { src: `/projects/live/cgi-agentic-rag/${file}`, alt, width: 1600, height: 900, tone: "dark" as const };
+/** Screenshot under /public/projects/live/cgi-agentic-rag (3200×1800 PNG, captured at 2x with the demo data). */
+function cgiShot(
+  file: string,
+  alt: Localized,
+  tour?: { title: Localized | string; notes: Array<{ x: number; y: number; text: Localized }> },
+) {
+  return { src: `/projects/live/cgi-agentic-rag/${file}`, alt, width: 3200, height: 1800, ...tour };
 }
 
 /**
@@ -36,8 +40,8 @@ export const projects: ProjectData[] = [
     title: "StreamETL",
     slug: "stream-etl",
     description: {
-      en: "A low-code platform to build real-time Kafka → Spark pipelines by drag and drop. The backend validates the graph, sorts it topologically and generates a production-ready PySpark Structured Streaming job, deployed on a Spark cluster: ×11 faster than writing it by hand.",
-      fr: "Une plateforme low-code pour construire des pipelines temps réel Kafka → Spark par glisser-déposer. Le backend valide le graphe, le trie topologiquement et génère un job PySpark Structured Streaming prêt pour la production, déployé sur un cluster Spark : ×11 plus rapide qu'à la main.",
+      en: "Kafka → Spark pipelines by drag and drop, compiled to PySpark (×11 faster).",
+      fr: "Pipelines Kafka → Spark en glisser-déposer, PySpark généré ×11 plus vite.",
     },
     context: { en: "Visual designer for real-time data pipelines", fr: "Concepteur visuel de pipelines de données en temps réel" },
     categories: ["Data", "Big Data", "Backend", "Frontend"],
@@ -59,8 +63,7 @@ export const projects: ProjectData[] = [
       "Zookeeper",
       "Parquet",
     ],
-    image: "/projects/StreamETL/StreamETL.webp",
-    imageTone: "dark",
+    image: "/projects/live/stream-etl/01_editor.png",
     github: null,
     demo: null,
     featured: false,
@@ -72,48 +75,74 @@ export const projects: ProjectData[] = [
       { en: "Windows, watermarks & joins", fr: "Fenêtres, watermarks et jointures" },
       { en: "×11 faster (35 min → 3 min)", fr: "×11 plus rapide (35 min → 3 min)" },
     ],
-    pipeline: ["Kafka", "ParseJSON", "GroupBy", "Aggregate", { en: "Kafka / Parquet", fr: "Kafka / Parquet" }],
     gallery: [
-      streamLiveShot("01_editor.png", {
-        en: "Pipeline editor: Kafka source, transformations and Parquet sink",
-        fr: "Éditeur de pipeline : source Kafka, transformations et destination Parquet",
-      }, "dark"),
-      streamLiveShot("02_kafka_node_config.png", {
-        en: "Kafka source configuration panel and live topic preview",
-        fr: "Panneau de configuration de la source Kafka et aperçu du topic",
-      }, "dark"),
-      streamLiveShot("03_transform_config.png", {
-        en: "Spark transformation configuration panel",
-        fr: "Panneau de configuration d'une transformation Spark",
-      }, "dark"),
-      streamLiveShot("04_new_topic.png", {
-        en: "Creating a Kafka topic from the sidebar",
-        fr: "Création d'un topic Kafka depuis la barre latérale",
-      }, "dark"),
-      streamLiveShot("05_history.png", {
-        en: "Pipeline version history stored in PostgreSQL",
-        fr: "Historique des versions du pipeline stocké dans PostgreSQL",
-      }, "dark"),
-      streamLiveShot("06_generated_code.png", {
-        en: "Generated PySpark Structured Streaming code overlay",
-        fr: "Aperçu du code PySpark Structured Streaming généré",
-      }, "dark"),
-      streamLiveShot("07_execution_running.png", {
-        en: "Pipeline execution launched on the Spark cluster",
-        fr: "Exécution du pipeline lancée sur le cluster Spark",
-      }, "dark"),
-      streamLiveShot("08_editor_light.png", {
-        en: "Pipeline designer in light theme",
-        fr: "Concepteur de pipeline en thème clair",
-      }),
-      streamLiveShot("09_spark_master_ui.png", {
-        en: "Spark Master web UI monitoring workers and jobs",
-        fr: "Interface web Spark Master supervisant les workers et jobs",
-      }),
-      streamLiveShot("10_api_docs.png", {
-        en: "FastAPI interactive OpenAPI documentation",
-        fr: "Documentation interactive OpenAPI FastAPI du backend",
-      }),
+      streamLiveShot(
+        "01_editor.png",
+        { en: "Pipeline editor: two Kafka sources, ParseJSON transforms, a join and a Kafka sink", fr: "Éditeur de pipeline : deux sources Kafka, transformations ParseJSON, une jointure et un sink Kafka" },
+        {
+          title: { en: "Editor", fr: "Éditeur" },
+          notes: [
+          { x: 9, y: 37, text: { en: "Palette: Kafka topics, Spark transforms and file destinations.", fr: "Palette : topics Kafka, transformations Spark et destinations fichier." } },
+          { x: 45, y: 40, text: { en: "The pipeline is a graph: sources, transforms and sinks wired by drag and drop.", fr: "Le pipeline est un graphe : sources, transformations et sinks reliés par glisser-déposer." } },
+          { x: 9, y: 86, text: { en: "Generate writes the PySpark job; Execute deploys it on the Spark cluster.", fr: "Generate écrit le job PySpark ; Execute le déploie sur le cluster Spark." } },
+          ],
+        },
+      ),
+      streamLiveShot(
+        "02_kafka_node_config.png",
+        { en: "Kafka source configuration with a live preview of the topic's messages", fr: "Configuration d'une source Kafka avec un aperçu en direct des messages du topic" },
+        {
+          title: { en: "Kafka source", fr: "Source Kafka" },
+          notes: [
+          { x: 86, y: 40, text: { en: "Source settings: stream or batch read, starting offset, consumer group.", fr: "Réglages de la source : lecture stream ou batch, offset de départ, groupe de consommateurs." } },
+          { x: 86, y: 53, text: { en: "Serialization format: JSON, Avro, Protobuf or String.", fr: "Format de sérialisation : JSON, Avro, Protobuf ou String." } },
+          { x: 86, y: 79, text: { en: "Live preview of the messages arriving on the topic.", fr: "Aperçu en direct des messages qui arrivent sur le topic." } },
+          ],
+        },
+      ),
+      streamLiveShot(
+        "03_transform_config.png",
+        { en: "Join configuration: join type, keys, broadcast hint and watermarks", fr: "Configuration d'une jointure : type, clés, broadcast et watermarks" },
+        {
+          title: { en: "Join", fr: "Jointure" },
+          notes: [
+          { x: 86, y: 36, text: { en: "Join type and keys between the two streams.", fr: "Type de jointure et clés entre les deux flux." } },
+          { x: 86, y: 62, text: { en: "Broadcast hint for small tables; watermarks for stream-stream joins.", fr: "Broadcast pour les petites tables ; watermarks pour les jointures stream-stream." } },
+          { x: 86, y: 90, text: { en: "Preview of the PySpark line this node will generate.", fr: "Aperçu de la ligne PySpark que ce nœud va générer." } },
+          ],
+        },
+      ),
+      streamLiveShot(
+        "06_generated_code.png",
+        { en: "Generated PySpark Structured Streaming job", fr: "Job PySpark Structured Streaming généré" },
+        {
+          title: { en: "Generated code", fr: "Code généré" },
+          notes: [
+          { x: 78, y: 25, text: { en: "Each node becomes a step of the PySpark Structured Streaming job, in topological order.", fr: "Chaque nœud devient une étape du job PySpark Structured Streaming, dans l'ordre topologique." } },
+          ],
+        },
+      ),
+      streamLiveShot(
+        "05_history.png",
+        { en: "Pipeline version history stored in PostgreSQL", fr: "Historique des versions du pipeline stocké dans PostgreSQL" },
+        {
+          title: { en: "History", fr: "Historique" },
+          notes: [
+          { x: 85, y: 14, text: { en: "Every saved pipeline is a version in PostgreSQL, reloadable on the canvas.", fr: "Chaque pipeline enregistré est une version dans PostgreSQL, rechargeable sur le canevas." } },
+          ],
+        },
+      ),
+      streamLiveShot(
+        "09_spark_master_ui.png",
+        { en: "Spark Master UI: the generated job running on the cluster", fr: "Interface Spark Master : le job généré en cours d'exécution sur le cluster" },
+        {
+          title: { en: "Spark cluster", fr: "Cluster Spark" },
+          notes: [
+          { x: 30, y: 37, text: { en: "A Spark worker of the Docker cluster.", fr: "Un worker Spark du cluster Docker." } },
+          { x: 26, y: 51, text: { en: "StreamETL_App: the generated job, running.", fr: "StreamETL_App : le job généré, en cours d'exécution." } },
+          ],
+        },
+      ),
     ],
     hasCaseStudy: true,
   },
@@ -124,8 +153,8 @@ export const projects: ProjectData[] = [
     },
     slug: "alumni-career-trajectories",
     description: {
-      en: "An end-to-end data platform to track ENSAJ graduates: 361 LinkedIn profiles collected, normalised by an LLM, loaded into a star-schema data warehouse, and 4 predictive models served by FastAPI to a React dashboard.",
-      fr: "Une plateforme data de bout en bout pour le suivi des lauréats de l'ENSAJ : 361 profils LinkedIn collectés, normalisés par LLM, chargés dans un data warehouse en étoile, et 4 modèles prédictifs servis par FastAPI à un dashboard React.",
+      en: "361 LinkedIn profiles, an LLM-cleaned warehouse and 4 predictive models.",
+      fr: "361 profils LinkedIn, entrepôt nettoyé par LLM et 4 modèles prédictifs.",
     },
     context: { en: "Year-end project (PFA) · ENSAJ", fr: "Projet de fin d'année (PFA) · ENSAJ" },
     categories: ["AI", "Data", "Backend", "Frontend"],
@@ -152,7 +181,10 @@ export const projects: ProjectData[] = [
     highlights: [
       { en: "Insertion sector: 96.1% accuracy (LightGBM)", fr: "Secteur d'insertion : 96,1 % d'accuracy (LightGBM)" },
       { en: "Time to first job: 98.3% accuracy (XGBoost)", fr: "Délai d'insertion : 98,3 % d'accuracy (XGBoost)" },
-      { en: "Career trajectory: 81.1% · similar profiles: Precision@5 94.1%", fr: "Trajectoire : 81,1 % · profils similaires : Precision@5 94,1 %" },
+      {
+        en: "Career trajectory: 81.1% · similar profiles: Precision@5 94.1%",
+        fr: "Trajectoire : 81,1 % · profils similaires : Precision@5 94,1 %",
+      },
       { en: "LLM normalisation + star-schema data warehouse", fr: "Normalisation par LLM + data warehouse en étoile" },
     ],
     gallery: [
@@ -214,17 +246,16 @@ export const projects: ProjectData[] = [
     hasCaseStudy: true,
   },
   {
-    title: { en: "Demand Forecasting ML (Danone internship)", fr: "Prévision de la demande ML (stage Danone)" },
+    title: { en: "Demand Forecasting ML", fr: "Prévision de la demande ML" },
     slug: "demand-forecasting-ml",
     description: {
-      en: "A Python ML pipeline comparing 5 forecasting models (Random Forest, GRU, LSTM, historical baselines) on daily sales data, with rolling-origin backtesting, automated reporting and a dependency-free SVG chart.",
-      fr: "Un pipeline ML Python comparant 5 modèles de prévision (Random Forest, GRU, LSTM, baselines historiques) sur des données de vente quotidiennes, avec backtest rolling-origin, reporting automatisé et graphique SVG sans dépendance.",
+      en: "5 forecasting models (RF, GRU, LSTM, baselines) under rolling backtests.",
+      fr: "5 modèles (RF, GRU, LSTM, baselines) comparés en backtest glissant.",
     },
     context: { en: "Internship · Danone Casablanca", fr: "Stage · Danone Casablanca" },
     categories: ["AI", "Data"],
     technologies: ["Python", "PyTorch", "Scikit-learn", "Pandas", "NumPy", "Matplotlib"],
     image: "/projects/live/demand-forecasting-ml/01_model_comparison.png",
-    imageTone: "dark",
     github: null,
     demo: null,
     featured: false,
@@ -234,14 +265,10 @@ export const projects: ProjectData[] = [
       { en: "Best model selected by backtest (Random Forest)", fr: "Meilleur modèle retenu par backtest (Random Forest)" },
       { en: "Rolling-origin backtest (leakage-proof)", fr: "Backtest rolling-origin (sans fuite de données)" },
       { en: "Automated CSV / JSON / SVG reports", fr: "Rapports CSV / JSON / SVG automatisés" },
-      { en: "Public demo on synthetic data (Danone data is confidential)", fr: "Démo publique sur données synthétiques (données Danone confidentielles)" },
-    ],
-    pipeline: [
-      { en: "Sales data", fr: "Données de vente" },
-      "ETL + features",
-      { en: "Rolling backtest", fr: "Backtest rolling" },
-      { en: "5 models", fr: "5 modèles" },
-      { en: "Reports (MAE, WAPE)", fr: "Rapports (MAE, WAPE)" },
+      {
+        en: "Public demo on synthetic data (Danone data is confidential)",
+        fr: "Démo publique sur données synthétiques (données Danone confidentielles)",
+      },
     ],
     gallery: [
       dfShot("01_model_comparison.png", {
@@ -271,40 +298,229 @@ export const projects: ProjectData[] = [
     title: { en: "CGI Agentic RAG — IT Support Agent", fr: "CGI Agentic RAG — Agent de support IT" },
     slug: "cgi-agentic-rag",
     description: {
-      en: "A production-grade multi-agent RAG system for internal IT support at CGI: a supervised LangGraph StateGraph (6 nodes), hybrid Elasticsearch retrieval (BM25 + kNN + RRF) with CrossEncoder reranking, NVIDIA Nemotron LLMs, human-in-the-loop clarification and automatic Jira escalation.",
-      fr: "Un système RAG multi-agents de niveau production pour le support IT interne chez CGI : StateGraph LangGraph supervisé (6 nœuds), recherche hybride Elasticsearch (BM25 + kNN + RRF) avec reranking CrossEncoder, LLM NVIDIA Nemotron, clarification human-in-the-loop et escalade automatique vers Jira.",
+      en: "Multi-agent RAG for CGI's IT support: 6 supervised LangGraph agents, hybrid Elasticsearch search (BM25 + kNN, reranked), human-in-the-loop and Jira escalation.",
+      fr: "RAG multi-agents pour le support IT de CGI : 6 agents LangGraph supervisés, recherche hybride Elasticsearch (BM25 + kNN, reranking), human-in-the-loop et escalade Jira.",
     },
     context: { en: "Internship · CGI Casablanca", fr: "Stage · CGI Casablanca" },
+    result: {
+      en: "Delivered end to end during the internship: FastAPI backend, React chat, Docker deployment, LangSmith tracing and Playwright end-to-end tests.",
+      fr: "Livré de bout en bout pendant le stage : backend FastAPI, chat React, déploiement Docker, tracing LangSmith et tests end-to-end Playwright.",
+    },
     categories: ["AI", "Backend", "Frontend"],
-    technologies: ["Python", "LangGraph", "NVIDIA Nemotron", "Elasticsearch", "FastAPI", "PostgreSQL", "React", "Docker", "LangSmith", "Playwright"],
-    image: "/projects/live/cgi-agentic-rag/01_login.png",
-    imageTone: "dark",
+    technologies: [
+      "Python",
+      "LangGraph",
+      "NVIDIA Nemotron",
+      "Elasticsearch",
+      "Tavily",
+      "FastAPI",
+      "PostgreSQL",
+      "React",
+      "Docker",
+      "LangSmith",
+      "Playwright",
+    ],
+    image: "/projects/live/cgi-agentic-rag/03_chat_active.png",
     github: null,
     demo: null,
     featured: true,
     year: 2026,
     highlights: [
-      { en: "LangGraph multi-agent: supervisor, clarifier, researcher, guide, escalator, concluder", fr: "Multi-agent LangGraph : supervisor, clarifier, researcher, guide, escalator, concluder" },
-      { en: "Hybrid Elasticsearch (BM25 + kNN + RRF) + CrossEncoder reranker", fr: "Elasticsearch hybride (BM25 + kNN + RRF) + reranker CrossEncoder" },
+      {
+        en: "LangGraph multi-agent: supervisor, clarifier, researcher, guide, escalator, concluder",
+        fr: "Multi-agent LangGraph : supervisor, clarifier, researcher, guide, escalator, concluder",
+      },
+      {
+        en: "Hybrid Elasticsearch (BM25 + kNN + RRF) + CrossEncoder reranker",
+        fr: "Elasticsearch hybride (BM25 + kNN + RRF) + reranker CrossEncoder",
+      },
       { en: "Human-in-the-loop interrupt/resume", fr: "Interrupt/resume human-in-the-loop" },
       { en: "PDF + Jira CSV automated ingestion", fr: "Ingestion automatisée PDF + tickets Jira CSV" },
       { en: "Automatic Jira Cloud escalation", fr: "Escalade automatique vers Jira Cloud" },
       { en: "LangSmith tracing, Playwright E2E tests, Docker", fr: "Tracing LangSmith, tests E2E Playwright, Docker" },
     ],
-    pipeline: [
-      { en: "PDFs / Jira tickets", fr: "PDFs / tickets Jira" },
-      "Elasticsearch",
-      "LangGraph agent",
-      { en: "FastAPI / JWT", fr: "FastAPI / JWT" },
-      { en: "React chat UI", fr: "Interface chat React" },
-    ],
     gallery: [
-      cgiShot("01_login.png", { en: "Login page — CGI IT Support Agent", fr: "Page de connexion — Agent de support IT CGI" }),
-      cgiShot("02_chat_empty.png", { en: "Chat interface: 5 support domain cards (network, system, Oracle DB, virtualisation, hosting)", fr: "Interface de chat : 5 cartes de domaine de support (réseau, système, Oracle DB, virtualisation, hébergement)" }),
-      cgiShot("03_chat_active.png", { en: "Active conversation: Guide mode, message thread and HITL interrupt", fr: "Conversation active : mode Guide, fil de messages et interrupt HITL" }),
-      cgiShot("04_admin_documents.png", { en: "Admin — Document management: PDF upload, domain selector, status filters and document table", fr: "Admin — Gestion des documents : upload PDF, sélecteur de domaine, filtres de statut et tableau des documents" }),
-      cgiShot("05_admin_sources.png", { en: "Admin — Trusted web sources: add URL, label, domain; toggle active/inactive", fr: "Admin — Sources web de confiance : ajout URL, label, domaine ; activation/désactivation" }),
-      cgiShot("06_admin_users.png", { en: "Admin — User management: create client account, status filters, activate/deactivate", fr: "Admin — Gestion des utilisateurs : création de compte client, filtres de statut, activation/désactivation" }),
+      // Callouts describe only what each screenshot shows.
+      cgiShot(
+        "01_login.png",
+        { en: "Login page — CGI IT Support Agent", fr: "Page de connexion — Agent de support IT CGI" },
+        {
+          title: { en: "Sign-in", fr: "Connexion" },
+          notes: [
+            {
+              x: 25,
+              y: 41,
+              text: {
+                en: "CGI IT support portal for employees and clients.",
+                fr: "Portail de support IT CGI pour les collaborateurs et les clients.",
+              },
+            },
+            {
+              x: 74,
+              y: 50,
+              text: {
+                en: "Sign-in with email and password; the API issues a JWT.",
+                fr: "Connexion par email et mot de passe ; l'API délivre un JWT.",
+              },
+            },
+          ],
+        },
+      ),
+      cgiShot(
+        "02_chat_empty.png",
+        {
+          en: "Chat: support domains, conversation history and the Guide / Explanation answer modes",
+          fr: "Chat : domaines de support, historique des conversations et modes de réponse Guide / Explication",
+        },
+        {
+          title: "Chat",
+          notes: [
+            {
+              x: 59,
+              y: 63,
+              text: {
+                en: "The user picks a support domain: network, system, Oracle, virtualisation or hosting.",
+                fr: "L'utilisateur choisit un domaine de support : réseau, système, Oracle, virtualisation ou hébergement.",
+              },
+            },
+            {
+              x: 9,
+              y: 45,
+              text: {
+                en: "Past conversations stay in the history, grouped by date.",
+                fr: "Les conversations passées restent dans l'historique, groupées par date.",
+              },
+            },
+            {
+              x: 87,
+              y: 11,
+              text: {
+                en: "Two answer modes: Guide (step by step) or Explanation.",
+                fr: "Deux modes de réponse : Guide (pas à pas) ou Explication.",
+              },
+            },
+          ],
+        },
+      ),
+      cgiShot(
+        "03_chat_active.png",
+        { en: "Chat: a support conversation (demo data)", fr: "Chat : une conversation de support (données de démonstration)" },
+        {
+          title: { en: "Conversation", fr: "Conversation" },
+          notes: [
+            {
+              x: 50,
+              y: 30,
+              text: {
+                en: "When the request lacks details, the assistant asks a question first.",
+                fr: "Quand la demande manque de détails, l'assistant pose d'abord une question.",
+              },
+            },
+            {
+              x: 45,
+              y: 63,
+              text: {
+                en: "The answer gives steps taken from the knowledge-base procedure.",
+                fr: "La réponse donne des étapes tirées de la procédure de la base de connaissances.",
+              },
+            },
+            {
+              x: 9,
+              y: 28,
+              text: {
+                en: "Each conversation is saved and can be reopened from the history.",
+                fr: "Chaque conversation est sauvegardée et peut être rouverte depuis l'historique.",
+              },
+            },
+          ],
+        },
+      ),
+      cgiShot(
+        "04_admin_documents.png",
+        {
+          en: "Admin — Document management: PDF upload, domain selector, status filters and document table",
+          fr: "Admin — Gestion des documents : upload PDF, sélecteur de domaine, filtres de statut et tableau des documents",
+        },
+        {
+          title: "Documents",
+          notes: [
+            {
+              x: 50,
+              y: 44,
+              text: { en: "Upload a PDF and pick its support domain.", fr: "Import d'un PDF avec choix de son domaine de support." },
+            },
+            {
+              x: 30,
+              y: 60,
+              text: {
+                en: "Filter by status: active, inactive, pending, error.",
+                fr: "Filtres par statut : actifs, inactifs, en attente, erreur.",
+              },
+            },
+            {
+              x: 50,
+              y: 76,
+              text: {
+                en: "Indexed knowledge base: PDF and Markdown files by domain and status.",
+                fr: "Base de connaissances indexée : fichiers PDF et Markdown par domaine et statut.",
+              },
+            },
+          ],
+        },
+      ),
+      cgiShot(
+        "05_admin_sources.png",
+        {
+          en: "Admin — Trusted web sources: add URL, label, domain; toggle active/inactive",
+          fr: "Admin — Sources web de confiance : ajout URL, label, domaine ; activation/désactivation",
+        },
+        {
+          title: { en: "Web sources", fr: "Sources web" },
+          notes: [
+            {
+              x: 50,
+              y: 22,
+              text: { en: "Add a link: URL, label and support domain.", fr: "Ajout d'un lien : URL, libellé et domaine de support." },
+            },
+            {
+              x: 45,
+              y: 48,
+              text: {
+                en: "Domains the assistant may search on the web, when the user turns web search on in the chat.",
+                fr: "Domaines autorisés pour la recherche web de l'assistant, quand l'utilisateur l'active dans le chat.",
+              },
+            },
+          ],
+        },
+      ),
+      cgiShot(
+        "06_admin_users.png",
+        {
+          en: "Admin — User management: create client account, status filters, activate/deactivate",
+          fr: "Admin — Gestion des utilisateurs : création de compte client, filtres de statut, activation/désactivation",
+        },
+        {
+          title: { en: "Users", fr: "Utilisateurs" },
+          notes: [
+            {
+              x: 32,
+              y: 43,
+              text: {
+                en: "Create a client account with email and password.",
+                fr: "Création d'un compte client avec email et mot de passe.",
+              },
+            },
+            {
+              x: 46,
+              y: 68,
+              text: {
+                en: "Roles (Client, Super Admin) and account status: activate or deactivate.",
+                fr: "Rôles (Client, Super Admin) et statut du compte : activation ou désactivation.",
+              },
+            },
+          ],
+        },
+      ),
     ],
     hasCaseStudy: true,
   },
@@ -312,8 +528,8 @@ export const projects: ProjectData[] = [
     title: "DriftLedger",
     slug: "driftledger",
     description: {
-      en: "A federated learning platform (Flower + PyTorch) where 3 to 5 clients train a shared model without sharing raw data, with real-time concept-drift detection (ADWIN, Page-Hinkley) and an immutable audit trail of every round on blockchain and IPFS.",
-      fr: "Une plateforme de federated learning (Flower + PyTorch) où 3 à 5 clients entraînent un modèle commun sans partager leurs données brutes, avec détection de concept drift en temps réel (ADWIN, Page-Hinkley) et traçabilité immuable de chaque round sur blockchain et IPFS.",
+      en: "Federated learning on 3–5 clients, drift detection, blockchain audit.",
+      fr: "Federated learning sur 3 à 5 clients, drift détecté, audit blockchain.",
     },
     context: { en: "Federated learning · Concept drift · Blockchain", fr: "Federated learning · Concept drift · Blockchain" },
     categories: ["AI", "Data"],
@@ -330,25 +546,21 @@ export const projects: ProjectData[] = [
       { en: "Divergent clients weighted or excluded", fr: "Clients divergents pondérés ou exclus" },
       { en: "Model hashes & metrics on blockchain / IPFS", fr: "Hash des modèles et métriques sur blockchain / IPFS" },
     ],
-    pipeline: [
-      { en: "Local clients", fr: "Clients locaux" },
-      { en: "Drift detection", fr: "Détection de drift" },
-      "FedAvg",
-      "Blockchain / IPFS",
-      "Streamlit",
-    ],
   },
   {
     title: { en: "Hospital Activity BI (Pilotage de l'activité hospitalière)", fr: "BI : Pilotage de l'activité hospitalière" },
     slug: "hospital-activity-bi",
     description: {
-      en: "An end-to-end decision-support chain for a hospital: Pentaho ETL from clinical sources (admissions, consultations, pharmacy, lab), a ROLAP OLAP cube and Looker Studio dashboards, revealing a 15.7% readmission rate and a Pareto concentration of drug spending.",
-      fr: "Une chaîne décisionnelle de bout en bout pour un hôpital : ETL Pentaho depuis les sources cliniques (admissions, consultations, pharmacie, laboratoire), cube OLAP ROLAP et tableaux de bord Looker Studio, mettant en évidence un taux de réadmission de 15,7 % et une concentration de type Pareto des dépenses en médicaments.",
+      en: "Pentaho ETL, ROLAP cube and Looker dashboards: 15.7% readmission rate.",
+      fr: "ETL Pentaho, cube ROLAP et Looker, révélant 15,7 % de réadmissions.",
     },
-    context: { en: "End-to-end BI project: ETL → Data Warehouse → dashboards", fr: "Projet BI de bout en bout : ETL → Data Warehouse → dashboards" },
+    context: {
+      en: "End-to-end BI project: ETL → Data Warehouse → dashboards",
+      fr: "Projet BI de bout en bout : ETL → Data Warehouse → dashboards",
+    },
     categories: ["Data"],
     technologies: ["Pentaho PDI", "Pentaho Mondrian", "ROLAP", "Looker Studio", "MySQL"],
-    image: null,
+    image: "/projects/live/hospital-activity-bi/01_patient_location.jpg",
     github: null,
     demo: null,
     featured: false,
@@ -360,24 +572,145 @@ export const projects: ProjectData[] = [
       { en: "Looker Studio executive dashboards", fr: "Tableaux de bord Looker Studio" },
       { en: "Readmission rate: 15.7%", fr: "Taux de réadmission : 15,7 %" },
     ],
-    pipeline: [
-      { en: "Source data", fr: "Données sources" },
-      "ETL (PDI)",
-      "Data Warehouse",
-      "ROLAP",
-      { en: "Dashboards", fr: "Tableaux de bord" },
+    gallery: [
+      {
+        src: "/projects/live/hospital-activity-bi/01_patient_location.jpg",
+        alt: {
+          en: "Patient location: share of patients by city (pie) and geographic distribution across US states (map)",
+          fr: "Localisation des patients : répartition par ville (camembert) et distribution géographique par État américain (carte)",
+        },
+        width: 960,
+        height: 492,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/02_top_medications.jpg",
+        alt: {
+          en: "Top prescribed medications: ranking by number of prescriptions (Acetaminophen, Ibuprofen, Prednisone…)",
+          fr: "Médicaments les plus prescrits : classement par nombre de prescriptions (Acétaminophène, Ibuprofène, Prednisone…)",
+        },
+        width: 800,
+        height: 410,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/03_medications_par_departement.jpg",
+        alt: {
+          en: "Medications per department: stacked breakdown of prescriptions across clinical departments",
+          fr: "Médicaments par département : répartition empilée des prescriptions par service clinique",
+        },
+        width: 800,
+        height: 395,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/04_cout_medicaments.jpg",
+        alt: {
+          en: "Total medication cost: spend per drug, driven by high-cost antivirals (Sofosbuvir, Velpatasvir, Ustekinumab)",
+          fr: "Coût total des médicaments : dépense par médicament, dominée par les antiviraux coûteux (Sofosbuvir, Velpatasvir, Ustekinumab)",
+        },
+        width: 800,
+        height: 412,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/05_top_procedures.jpg",
+        alt: {
+          en: "Top procedures performed: ranking by volume (outpatient visits, chronic-condition visits, blood collection…)",
+          fr: "Procédures les plus réalisées : classement par volume (consultations externes, visites pour maladie chronique, prélèvements sanguins…)",
+        },
+        width: 800,
+        height: 410,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/06_cout_procedures.jpg",
+        alt: {
+          en: "Total procedure cost: procedures ranked by financial impact",
+          fr: "Coût total des procédures : procédures classées par impact financier",
+        },
+        width: 800,
+        height: 404,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/07_tranche_age.jpg",
+        alt: {
+          en: "Predominant age group: patient distribution across 0-17, 18-35, 36-60 and 60+ buckets",
+          fr: "Tranche d'âge prédominante : répartition des patients en 0-17, 18-35, 36-60 et 60 ans et plus",
+        },
+        width: 800,
+        height: 393,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/08_duree_sejour_departement.jpg",
+        alt: {
+          en: "Departments keeping patients longest: average length of stay per department",
+          fr: "Départements qui retiennent le plus longtemps les patients : durée moyenne de séjour par service",
+        },
+        width: 1280,
+        height: 664,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/09_maladies_frequentes.jpg",
+        alt: {
+          en: "Most frequent conditions: top diagnoses by number of encounters (unspecified head injury, chest pain, shortness of breath…)",
+          fr: "Maladies les plus fréquentes : principaux diagnostics par nombre de cas (traumatisme crânien non précisé, douleur thoracique, dyspnée…)",
+        },
+        width: 960,
+        height: 495,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/10_biologie_par_departement.jpg",
+        alt: {
+          en: "Lab-test consumption by department: medical biology volume, led by Emergency and Obstetrics & Gynecology",
+          fr: "Consommation de biologie médicale par département : volume d'examens, dominé par les Urgences et la Gynécologie-Obstétrique",
+        },
+        width: 1280,
+        height: 660,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/11_examens_demandes.jpg",
+        alt: {
+          en: "Most requested lab tests: specimen-type mix (imaging, blood, tissue, urine)",
+          fr: "Examens les plus demandés : répartition par type de prélèvement (imagerie, sang, tissu, urine)",
+        },
+        width: 1280,
+        height: 656,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/12_patients_chroniques.jpg",
+        alt: {
+          en: "Cost of chronic disease: average cost for chronic versus non-chronic patients",
+          fr: "Coût des maladies chroniques : coût moyen des patients chroniques versus non chroniques",
+        },
+        width: 960,
+        height: 494,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/13_patients_readmis.jpg",
+        alt: {
+          en: "Readmission rate: 15.7% of patients readmitted versus 84.3% not readmitted",
+          fr: "Taux de réadmission : 15,7 % de patients réadmis contre 84,3 % non réadmis",
+        },
+        width: 553,
+        height: 366,
+      },
+      {
+        src: "/projects/live/hospital-activity-bi/14_origine_ethnique.jpg",
+        alt: {
+          en: "Predominant ethnicity: patient count by ethnic group (Hispanic, White, Asian)",
+          fr: "Appartenance ethnique prédominante : nombre de patients par groupe (hispanique, blanc, asiatique)",
+        },
+        width: 544,
+        height: 385,
+      },
     ],
   },
   {
     title: { en: "E-Learning Platform & Recommendation System", fr: "Plateforme E-Learning & système de recommandation" },
     slug: "recommandation-system",
     description: {
-      en: "DocStorm, a full-stack e-learning platform: a Flask REST API and a React interface for courses, profiles, reviews and favorites, with a content-based recommendation engine that suggests resources from each learner's profile, interests and history.",
-      fr: "DocStorm, une plateforme e-learning full-stack : API REST Flask et interface React pour les cours, profils, avis et favoris, avec un moteur de recommandation basé sur le contenu qui suggère des ressources selon le profil, les centres d'intérêt et l'historique de l'apprenant.",
+      en: "DocStorm: e-learning recommending courses from each learner's profile.",
+      fr: "DocStorm : e-learning qui recommande des cours selon le profil.",
     },
     categories: ["AI", "Backend", "Frontend"],
     technologies: ["Python", "Flask", "SQLAlchemy", "SQLite", "React", "REST API", "JWT"],
-    image: "/projects/live/recommandation-system/00_home.png",
+    image: "/projects/live/recommandation-system/03_dashboard.png",
     github: null,
     demo: null,
     featured: false,
@@ -389,16 +722,56 @@ export const projects: ProjectData[] = [
       { en: "REST API + JWT auth", fr: "API REST + auth JWT" },
     ],
     gallery: [
-      rsShot("00_home.png", { en: "Landing page — DocStorm live app", fr: "Page d'accueil — Application DocStorm" }),
-      rsShot("01_login.png", { en: "Login page — DocStorm e-learning platform", fr: "Page de connexion — Plateforme e-learning DocStorm" }),
-      rsShot("03_dashboard.png", { en: "Learner dashboard: recommended courses catalog with search and filters", fr: "Tableau de bord apprenant : catalogue de cours recommandés avec recherche et filtres" }),
-      rsShot("04_dashboard_filtered.png", { en: "Dashboard filtered by domain (e.g. Informatique)", fr: "Tableau de bord filtré par domaine (ex. Informatique)" }),
-      rsShot("05_course_detail.png", { en: "Course detail page: PDF viewer, level badge and favorite toggle", fr: "Détail d'un cours : visionneuse PDF, badge de niveau et bouton favori" }),
-      rsShot("06_favoris.png", { en: "Favorites list: saved courses for quick access", fr: "Liste des favoris : cours enregistrés pour un accès rapide" }),
-      rsShot("07_profile.png", { en: "User profile: preferences, consultation history and account management", fr: "Profil utilisateur : préférences, historique de consultation et gestion du compte" }),
-      rsShot("08_admin_dashboard.png", { en: "Admin analytics dashboard: user, course and consultation KPIs", fr: "Tableau de bord analytique admin : KPI utilisateurs, cours et consultations" }),
-      rsShot("09_admin_courses.png", { en: "Admin course management: CRUD with search and filters", fr: "Gestion des cours admin : CRUD avec recherche et filtres" }),
-      rsShot("10_admin_users.png", { en: "Admin user management: list, roles and account activation", fr: "Gestion des utilisateurs admin : liste, rôles et activation des comptes" }),
+      rsShot(
+        "03_dashboard.png",
+        { en: "Learner dashboard: recommended courses with filters and progress", fr: "Tableau de bord apprenant : cours recommandés avec filtres et progression" },
+        3716,
+        {
+          title: { en: "Recommendations", fr: "Recommandations" },
+          notes: [
+          { x: 22, y: 30, text: { en: "Filters by domain, resource type and level.", fr: "Filtres par domaine, type de ressource et niveau." } },
+          { x: 63, y: 21, text: { en: "Courses recommended from the learner's profile.", fr: "Cours recommandés à partir du profil de l'apprenant." } },
+          { x: 22, y: 50, text: { en: "Learning progress and favorites.", fr: "Progression et favoris." } },
+          ],
+        },
+      ),
+      rsShot(
+        "02_register.png",
+        { en: "Registration form: name, email, domain of interest and learning objective", fr: "Formulaire d'inscription : nom, email, domaine d'intérêt et objectif d'apprentissage" },
+        1800,
+        {
+          title: { en: "Sign-up", fr: "Inscription" },
+        },
+      ),
+      rsShot(
+        "08_admin_dashboard.png",
+        { en: "Admin analytics dashboard: user, course and consultation KPIs", fr: "Tableau de bord analytique admin : KPI utilisateurs, cours et consultations" },
+        4426,
+        {
+          title: { en: "Admin analytics", fr: "Analytique admin" },
+          notes: [
+          { x: 50, y: 19, text: { en: "Platform KPIs: users, courses, daily consultations, new sign-ups.", fr: "KPI de la plateforme : utilisateurs, cours, consultations du jour, inscriptions." } },
+          { x: 36, y: 33, text: { en: "Consultations and favorites over time.", fr: "Consultations et favoris dans le temps." } },
+          { x: 50, y: 64, text: { en: "Top 10 most-viewed courses with rating and favorites.", fr: "Top 10 des cours les plus consultés, avec note et favoris." } },
+          ],
+        },
+      ),
+      rsShot(
+        "09_admin_courses.png",
+        { en: "Admin course management: CRUD with search and filters", fr: "Gestion des cours admin : CRUD avec recherche et filtres" },
+        2860,
+        {
+          title: { en: "Courses", fr: "Cours" },
+        },
+      ),
+      rsShot(
+        "10_admin_users.png",
+        { en: "Admin user management: list, roles and account activation", fr: "Gestion des utilisateurs admin : liste, rôles et activation des comptes" },
+        2826,
+        {
+          title: { en: "Users", fr: "Utilisateurs" },
+        },
+      ),
     ],
     hasCaseStudy: true,
   },
@@ -406,8 +779,8 @@ export const projects: ProjectData[] = [
     title: "StageFinder",
     slug: "stagefinder",
     description: {
-      en: "A web application to search and manage internship offers: users, postings and applications, with a Laravel backend and an interactive frontend.",
-      fr: "Une application web de recherche et de gestion d'offres de stage : utilisateurs, offres et candidatures, avec un backend Laravel et un frontend interactif.",
+      en: "A web app to search internship offers and manage applications.",
+      fr: "Recherche d'offres de stage et gestion des candidatures.",
     },
     categories: ["Backend", "Frontend"],
     technologies: ["Laravel", "PHP", "MySQL", "HTML", "CSS", "JavaScript"],
@@ -447,8 +820,8 @@ export const projects: ProjectData[] = [
     title: "FoodNow",
     slug: "foodnow",
     description: {
-      en: "A multi-role food-delivery mobile app (customers, restaurants, drivers, admin): Kotlin MVVM Android app, Spring Boot backend secured with JWT, real-time GPS tracking over WebSockets and an admin portal to validate partners and follow KPIs.",
-      fr: "Une application mobile de livraison de repas multi-rôles (clients, restaurants, livreurs, admin) : app Android Kotlin en MVVM, backend Spring Boot sécurisé par JWT, suivi GPS temps réel via WebSockets et portail admin pour valider les partenaires et suivre les KPI.",
+      en: "Food delivery for 4 roles, JWT security and live GPS over WebSockets.",
+      fr: "Livraison de repas pour 4 rôles, JWT et suivi GPS via WebSockets.",
     },
     context: { en: "Team project · ENSAJ", fr: "Projet de groupe · ENSAJ" },
     categories: ["Backend", "Frontend"],
@@ -544,8 +917,8 @@ export const projects: ProjectData[] = [
     title: { en: "Automobile Fleet Management", fr: "Gestion de Flotte Automobile" },
     slug: "fleet-management",
     description: {
-      en: "A web application for automobile fleet management: vehicles, reservations, maintenance and payments, with a role-based system (manager/employee), automatic deadline notifications, an interactive dashboard and PDF report generation, secured with Spring Security.",
-      fr: "Une application web de gestion de flotte automobile : la gestion des véhicules, des réservations, des entretiens et des paiements, avec un système de rôles (gérant/employé), des notifications automatiques d'échéance, un tableau de bord interactif et la génération de rapports PDF, le tout sécurisé via Spring Security.",
+      en: "Fleet manager: vehicles, bookings, maintenance, payments and roles.",
+      fr: "Flotte : véhicules, réservations, entretiens, paiements et rôles.",
     },
     categories: ["Backend", "Frontend"],
     technologies: ["Spring Boot", "Spring MVC", "Thymeleaf", "Spring Security", "MySQL"],
@@ -560,22 +933,84 @@ export const projects: ProjectData[] = [
       { en: "Interactive dashboard & PDF reports", fr: "Tableau de bord interactif et rapports PDF" },
       { en: "Team project with MARWA & Asmae", fr: "Projet en équipe avec MARWA et Asmae" },
     ],
-    image: "/projects/live/fleet-management/01_login.png",
+    image: "/projects/live/fleet-management/02_gerant_home.png",
     gallery: [
-      fleetShot("01_login.png", { en: "Login page — Fleet management", fr: "Page de connexion — Gestion de flotte" }),
-      fleetShot("02_gerant_home.png", { en: "Manager dashboard: vehicle KPIs, activity and quick links", fr: "Tableau de bord gérant : KPI véhicules, activité et liens rapides" }),
-      fleetShot("03_voitures_list.png", { en: "Vehicle fleet list: status badges, model, plate and mileage", fr: "Liste du parc véhicules : badges de statut, modèle, immatriculation et kilométrage" }),
-      fleetShot("04_voiture_detail.png", { en: "Vehicle detail: specs, reservation history and maintenance log", fr: "Détail véhicule : caractéristiques, historique de réservation et journal d'entretien" }),
-      fleetShot("05_voiture_form.png", { en: "Add / edit vehicle form: brand, model, plate, year", fr: "Formulaire ajout / édition véhicule : marque, modèle, immatriculation, année" }),
-      fleetShot("06_clients_list.png", { en: "Client list with search by name and contact info", fr: "Liste des clients avec recherche par nom et coordonnées" }),
-      fleetShot("07_reservations_list.png", { en: "Reservations list: active and past bookings with status", fr: "Liste des réservations actives et passées avec statut" }),
-      fleetShot("08_reservation_detail.png", { en: "Reservation detail: vehicle, client, dates and cost", fr: "Détail réservation : véhicule, client, dates et coût" }),
-      fleetShot("09_entretiens_list.png", { en: "Maintenance list: scheduled and completed services", fr: "Liste des entretiens planifiés et effectués" }),
-      fleetShot("10_paiements_list.png", { en: "Payments list: invoices, amounts and payment status", fr: "Liste des paiements : factures, montants et statut" }),
-      fleetShot("11_notifications.png", { en: "Notification center: deadline alerts and messages", fr: "Centre de notifications : alertes d'échéance et messages" }),
-      fleetShot("12_profile.png", { en: "User profile: edit personal info and change password", fr: "Profil utilisateur : modification des informations et changement de mot de passe" }),
-      fleetShot("13_employe_home.png", { en: "Employee dashboard: limited role view", fr: "Tableau de bord employé : vue rôle limité" }),
-      fleetShot("14_users_or_access_denied.png", { en: "Role-based access control: restricted manager-only route", fr: "Contrôle d'accès par rôle : route réservée au gérant" }),
+      fleetShot(
+        "02_gerant_home.png",
+        { en: "Manager dashboard: vehicle, reservation, maintenance and payment KPIs", fr: "Tableau de bord gérant : KPI véhicules, réservations, entretiens et paiements" },
+        {
+          title: { en: "Dashboard", fr: "Tableau de bord" },
+          notes: [
+          { x: 50, y: 30, text: { en: "Live KPIs: available cars, ongoing reservations, pending maintenance, monthly payments.", fr: "KPI en direct : voitures disponibles, réservations en cours, entretiens en attente, paiements du mois." } },
+          { x: 30, y: 55, text: { en: "Quick actions reserved to the manager role.", fr: "Actions rapides réservées au rôle gérant." } },
+          ],
+        },
+      ),
+      fleetShot(
+        "03_voitures_list.png",
+        { en: "Vehicle fleet: plate, model, year and status", fr: "Parc automobile : immatriculation, modèle, année et statut" },
+        {
+          title: { en: "Vehicles", fr: "Véhicules" },
+          notes: [
+          { x: 65, y: 30, text: { en: "Status of each car: available, reserved, in maintenance or out of service.", fr: "Statut de chaque voiture : disponible, réservée, en entretien ou hors service." } },
+          { x: 81, y: 25, text: { en: "View, edit and delete actions.", fr: "Actions consulter, modifier et supprimer." } },
+          ],
+        },
+      ),
+      fleetShot(
+        "07_reservations_list.png",
+        { en: "Reservations: client, car, dates and status", fr: "Réservations : client, voiture, dates et statut" },
+        {
+          title: { en: "Reservations", fr: "Réservations" },
+          notes: [
+          { x: 53, y: 22, text: { en: "Booking period per client and car.", fr: "Période de location par client et par voiture." } },
+          { x: 75, y: 46, text: { en: "Status changed inline: pending, confirmed, finished, cancelled, refused.", fr: "Statut modifié directement : en attente, confirmée, terminée, annulée, refusée." } },
+          ],
+        },
+      ),
+      fleetShot(
+        "09_entretiens_list.png",
+        { en: "Maintenance log: type, date, provider and cost", fr: "Journal d'entretien : type, date, prestataire et coût" },
+        {
+          title: { en: "Maintenance", fr: "Entretiens" },
+          notes: [
+          { x: 44, y: 31, text: { en: "Service type: oil change, inspection, tyres, repair.", fr: "Type d'intervention : vidange, visite technique, pneumatiques, réparation." } },
+          { x: 84, y: 31, text: { en: "Provider and cost of each service.", fr: "Prestataire et coût de chaque intervention." } },
+          ],
+        },
+      ),
+      fleetShot(
+        "10_paiements_list.png",
+        { en: "Payments: amount, method and status per reservation", fr: "Paiements : montant, mode et statut par réservation" },
+        {
+          title: { en: "Payments", fr: "Paiements" },
+          notes: [
+          { x: 47, y: 27, text: { en: "Amount and date of each payment.", fr: "Montant et date de chaque paiement." } },
+          { x: 81, y: 33, text: { en: "Method and status: paid or pending.", fr: "Mode et statut : payé ou en attente." } },
+          ],
+        },
+      ),
+      fleetShot(
+        "14_users_or_access_denied.png",
+        { en: "User management: roles and account status", fr: "Gestion des utilisateurs : rôles et statut des comptes" },
+        {
+          title: { en: "Users", fr: "Utilisateurs" },
+          notes: [
+          { x: 59, y: 49, text: { en: "Two roles enforced by Spring Security: manager and employee.", fr: "Deux rôles appliqués par Spring Security : gérant et employé." } },
+          { x: 69, y: 75, text: { en: "Accounts can be deactivated.", fr: "Les comptes peuvent être désactivés." } },
+          ],
+        },
+      ),
+      fleetShot(
+        "13_employe_home.png",
+        { en: "Employee dashboard: the same data without the manager actions", fr: "Tableau de bord employé : les mêmes données sans les actions du gérant" },
+        {
+          title: { en: "Employee view", fr: "Vue employé" },
+          notes: [
+          { x: 40, y: 3, text: { en: "Employee menu: reservations, clients, maintenance and payments, no user management.", fr: "Menu employé : réservations, clients, entretiens et paiements, sans gestion des utilisateurs." } },
+          ],
+        },
+      ),
     ],
     hasCaseStudy: true,
   },

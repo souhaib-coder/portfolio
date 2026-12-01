@@ -2,32 +2,6 @@
   "projectSlug": "recommandation-system",
   "captures": [
     {
-      "file": "00_home.png",
-      "src": "/projects/live/recommandation-system/00_home.png",
-      "route": "/",
-      "state": "landing_page",
-      "role": "public",
-      "alt": {
-        "en": "Landing page — DocStorm live app",
-        "fr": "Page d'accueil — Application DocStorm"
-      },
-      "width": 1600,
-      "height": 3339
-    },
-    {
-      "file": "01_login.png",
-      "src": "/projects/live/recommandation-system/01_login.png",
-      "route": "/auth",
-      "state": "login_form",
-      "role": "public",
-      "alt": {
-        "en": "Login page — DocStorm e-learning platform",
-        "fr": "Page de connexion — Plateforme e-learning DocStorm"
-      },
-      "width": 1600,
-      "height": 900
-    },
-    {
       "file": "02_register.png",
       "src": "/projects/live/recommandation-system/02_register.png",
       "route": "/auth",
@@ -52,58 +26,6 @@
       },
       "width": 1600,
       "height": 1858
-    },
-    {
-      "file": "04_dashboard_filtered.png",
-      "src": "/projects/live/recommandation-system/04_dashboard_filtered.png",
-      "route": "/Dashboard",
-      "state": "filtered_informatique",
-      "role": "user",
-      "alt": {
-        "en": "Dashboard filtered by domain (e.g. Informatique)",
-        "fr": "Tableau de bord filtré par domaine (ex. Informatique)"
-      },
-      "width": 1600,
-      "height": 1858
-    },
-    {
-      "file": "05_course_detail.png",
-      "src": "/projects/live/recommandation-system/05_course_detail.png",
-      "route": "/DetailCours/1922",
-      "state": "course_detail_view",
-      "role": "user",
-      "alt": {
-        "en": "Course detail page: PDF viewer, level badge and favorite toggle",
-        "fr": "Détail d'un cours : visionneuse PDF, badge de niveau et bouton favori"
-      },
-      "width": 1600,
-      "height": 1680
-    },
-    {
-      "file": "06_favoris.png",
-      "src": "/projects/live/recommandation-system/06_favoris.png",
-      "route": "/Favoris",
-      "state": "saved_favorites",
-      "role": "user",
-      "alt": {
-        "en": "Favorites list: saved courses for quick access",
-        "fr": "Liste des favoris : cours enregistrés pour un accès rapide"
-      },
-      "width": 1600,
-      "height": 1704
-    },
-    {
-      "file": "07_profile.png",
-      "src": "/projects/live/recommandation-system/07_profile.png",
-      "route": "/Profile",
-      "state": "user_profile",
-      "role": "user",
-      "alt": {
-        "en": "User profile: preferences, consultation history and account management",
-        "fr": "Profil utilisateur : préférences, historique de consultation et gestion du compte"
-      },
-      "width": 1600,
-      "height": 1168
     },
     {
       "file": "08_admin_dashboard.png",

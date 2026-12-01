@@ -166,6 +166,7 @@ export const techStack: SkillGroupData[] = [
       { name: "ChromaDB", icon: "database" },
       { name: "MCP", icon: "network" },
       { name: "LangSmith", icon: "lineChart" },
+      { name: "Tavily", icon: "search" },
       { name: "Hugging Face", logo: "huggingface" },
       { name: "Scikit-learn", logo: "scikitlearn" },
       { name: "LightGBM", icon: "brain" },

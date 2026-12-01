@@ -21,7 +21,6 @@ export default function GlobalNotFound() {
       </head>
       <body>
         <main className="relative isolate flex min-h-svh items-center overflow-hidden px-4">
-          <div aria-hidden className="absolute inset-0 -z-10 bg-grid mask-fade-edges" />
           <div className="mx-auto max-w-xl text-center">
             <p className="label-mono text-accent">{en.tag}</p>
             <h1 className="mt-6 text-5xl font-medium tracking-tight text-fg sm:text-6xl">{en.title}</h1>

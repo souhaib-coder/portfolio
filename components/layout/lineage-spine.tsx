@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from "react";
 import { useI18n } from "@/i18n/locale-provider";
-import { getSectionIndex } from "@/lib/sections";
+import { getSectionIndex, SPINE_TAKEOVER_PX } from "@/lib/sections";
 import { cn, pad } from "@/lib/utils";
 
 /** Below this viewport width the spine is hidden. */
-const MIN_WIDTH = 1100;
+const MIN_WIDTH = 1024;
 /** Width of the centred content column (max-w-7xl). */
 const CONTENT_WIDTH = 1280;
 /** Labels need at least this much room in the left gutter. */
@@ -21,6 +21,8 @@ interface SpineState {
   /** (scrollY + probe) / document height, clamped to 1. */
   progress: number;
   viewport: number;
+  /** False near the top of the page, where the header navigation is shown instead. */
+  shown: boolean;
 }
 
 /**
@@ -49,7 +51,7 @@ export function LineageSpine() {
         if (element && element.getBoundingClientRect().top + y <= probe) active = index;
       });
       if (y + height >= docHeight - 4) active = ids.length - 1;
-      setState({ tops, active, progress: Math.min(1, probe / docHeight), viewport: window.innerWidth });
+      setState({ tops, active, progress: Math.min(1, probe / docHeight), viewport: window.innerWidth, shown: y > SPINE_TAKEOVER_PX });
     };
 
     const measure = () => {
@@ -94,13 +96,17 @@ export function LineageSpine() {
   return (
     <nav
       aria-label={dict.spine.label}
-      className="fixed top-[120px] bottom-14 z-40 hidden w-0.5 min-[1100px]:block"
+      inert={!state.shown}
+      className={cn(
+        "fixed top-[120px] bottom-14 z-40 hidden w-0.5 transition-opacity duration-300 min-[1024px]:block motion-reduce:transition-none",
+        state.shown ? "opacity-100" : "opacity-0",
+      )}
       style={{ left: showLabels ? `${Math.max(24, gutter - 128)}px` : "14px" }}
     >
       <span aria-hidden className="absolute inset-y-0 left-0 w-px bg-line" />
       <span
         aria-hidden
-        className="absolute top-0 left-0 w-px bg-accent/75 transition-[height] duration-150 ease-linear motion-reduce:transition-none"
+        className="absolute top-0 left-0 w-px bg-fg transition-[height] duration-150 ease-linear motion-reduce:transition-none"
         style={{ height: `${state.progress * 100}%` }}
       />
 
@@ -115,22 +121,22 @@ export function LineageSpine() {
                 href={`#${item.sectionId}`}
                 aria-current={current ? "location" : undefined}
                 aria-label={`[${pad(indexOf(position))}] ${item.label}`}
-                className="group absolute -left-[5px] flex -translate-y-1/2 items-center gap-2.5 rounded-sm py-3 pr-2"
+                className="group absolute -left-[5px] flex min-w-6 -translate-y-1/2 items-center gap-2.5 rounded-sm py-3 pr-2"
                 style={{ top: `${(state.tops[position] ?? 0) * 100}%` }}
               >
                 <span
                   aria-hidden
                   className={cn(
                     "size-[11px] shrink-0 rounded-[2px] border transition-all duration-[250ms] motion-reduce:transition-none",
-                    current ? "border-accent bg-accent" : past ? "border-accent bg-accent/20" : "border-line-strong bg-ink",
+                    current ? "border-accent bg-accent" : past ? "border-fg bg-fg" : "border-line-strong bg-ink",
                   )}
                 />
                 {showLabels && (
                   <span
                     aria-hidden
                     className={cn(
-                      "font-mono text-[10px] leading-none font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-colors duration-200 group-hover:text-fg motion-reduce:transition-none",
-                      current ? "text-fg" : "text-subtle",
+                      "text-xs leading-none whitespace-nowrap transition-colors duration-200 group-hover:text-fg motion-reduce:transition-none",
+                      current ? "font-semibold text-fg" : past ? "text-fg" : "text-subtle",
                     )}
                   >
                     {label}
@@ -142,7 +148,7 @@ export function LineageSpine() {
         })}
       </ol>
 
-      <p aria-hidden className="absolute -bottom-[30px] -left-[5px] font-mono text-[10px] tracking-[0.12em] whitespace-nowrap text-subtle">
+      <p aria-hidden className="absolute -bottom-[30px] -left-[5px] font-mono text-xs tracking-[0.12em] whitespace-nowrap text-subtle">
         {pad(indexOf(state.active))} / {pad(indexOf(items.length - 1))}
       </p>
     </nav>

@@ -1,26 +1,20 @@
 import { BadgeCheck } from "lucide-react";
 import { CertificationGrid } from "@/components/certifications/certification-grid";
-import { CertificationSpotlight } from "@/components/certifications/certification-spotlight";
 import { Reveal } from "@/components/ui/reveal";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { getI18n } from "@/i18n/server";
-import { getSpotlightCertification } from "@/lib/content";
 
 export async function Certifications() {
   const { dict, content } = await getI18n();
   const t = dict.certifications;
   const { certifications } = content;
-  const spotlight = getSpotlightCertification(content);
-  const others = spotlight ? certifications.filter((cert) => cert !== spotlight) : certifications;
 
   return (
     <Section id="certifications">
-      <SectionHeader id="certifications" tag={t.tag} title={t.title} description={t.description} />
-
-      {spotlight && <CertificationSpotlight certification={spotlight} />}
+      <SectionHeader id="certifications" tag={t.tag} title={t.title} />
 
       {certifications.length > 0 ? (
-        <CertificationGrid certifications={others} />
+        <CertificationGrid certifications={certifications} />
       ) : (
         <Reveal>
           <div className="flex flex-col items-start gap-5 panel p-8 sm:flex-row sm:items-center sm:p-10">

@@ -2,12 +2,9 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { SocialIcon } from "@/components/ui/brand-icons";
 import { Reveal } from "@/components/ui/reveal";
-import { Section } from "@/components/ui/section";
-import { StatusDot } from "@/components/ui/tag";
+import { Section, SectionHeader } from "@/components/ui/section";
 import { getI18n } from "@/i18n/server";
 import { getAvailableSocials, socialLinkProps } from "@/lib/content";
-import { sectionIndex } from "@/lib/sections";
-import { pad } from "@/lib/utils";
 
 export async function Contact() {
   const { dict, content } = await getI18n();
@@ -16,30 +13,10 @@ export async function Contact() {
   const channels = getAvailableSocials();
 
   return (
-    <Section id="contact" className="isolate overflow-hidden">
-      <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-full">
-        <div className="absolute inset-0 bg-grid mask-fade-edges" />
-        <div className="absolute top-1/3 left-1/2 size-[640px] -translate-x-1/2 rounded-full bg-accent/[0.06] blur-[140px]" />
-      </div>
-
+    <Section id="contact">
       <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-5">
-          <p className="mb-5 flex items-center gap-3 label-mono text-accent">
-            <span aria-hidden className="inline-block size-1.5 rounded-[1px] bg-accent" />
-            <span>
-              <span className="text-subtle">[{pad(sectionIndex.contact)}]</span> {t.tag}
-            </span>
-          </p>
-          <h2 id="contact-title" className="text-4xl font-medium tracking-tight text-fg sm:text-5xl lg:text-6xl">
-            {t.title}
-          </h2>
-          <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{profile.lookingFor}</p>
-
-          {profile.availability.available && (
-            <p className="mt-8 inline-flex items-center gap-2.5 text-sm text-fg">
-              <StatusDot /> {profile.availability.label}
-            </p>
-          )}
+          <SectionHeader id="contact" tag={t.tag} title={t.title} description={profile.lookingFor} className="mb-0 sm:mb-0" />
 
           <ul className="mt-10 divide-y divide-line border-y border-line">
             {channels.map((channel) => (

@@ -122,7 +122,7 @@ export function TechExplorer({ groups }: { groups: TechGroup[] }) {
                 onClick={() => selectTab(index)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={cn(
-                  "relative rounded-full px-3.5 py-2 text-[0.8125rem] whitespace-nowrap transition-colors duration-200 sm:px-4",
+                  "relative min-h-11 rounded-full px-3.5 py-2 text-[0.8125rem] whitespace-nowrap sm:min-h-0 transition-colors duration-200 sm:px-4",
                   active ? "text-ink" : "text-muted hover:text-fg",
                 )}
               >
@@ -135,7 +135,7 @@ export function TechExplorer({ groups }: { groups: TechGroup[] }) {
                 )}
                 <span className="relative z-10">
                   {item.label}
-                  <span className={cn("ml-1.5 font-mono text-[0.6875rem]", active ? "text-ink/60" : "text-subtle")}>{item.count}</span>
+                  <span className={cn("ml-1.5 font-mono text-xs", active ? "text-ink/60" : "text-subtle")}>{item.count}</span>
                 </span>
               </button>
             );
@@ -244,7 +244,7 @@ function TechTile({ item, active, onInspect }: { item: TechItem; active: boolean
       )}
     >
       <TechLogo item={item} className="size-9 transition-transform duration-300 group-hover:scale-110" />
-      <span className="line-clamp-2 text-center font-mono text-[0.6875rem] leading-tight text-muted transition-colors group-hover:text-fg">
+      <span className="line-clamp-2 text-center font-mono text-xs leading-tight text-muted transition-colors group-hover:text-fg">
         {item.name}
       </span>
     </button>

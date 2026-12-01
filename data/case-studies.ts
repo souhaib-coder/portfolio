@@ -109,7 +109,7 @@ export const caseStudies: CaseStudyData[] = [
       {
         kind: "gallery",
         id: "gallery",
-        title: { en: "Screenshots", fr: "Captures d'écran" },
+        title: "Interface",
       },
     ],
   },
@@ -138,6 +138,7 @@ export const caseStudies: CaseStudyData[] = [
           fr: "StateGraph : supervisor, clarifier, researcher, guide, escalator, concluder",
         }),
         node("NVIDIA Nemotron", { en: "Reasoning & tool calling, traced with LangSmith", fr: "Raisonnement et tool calling, tracé avec LangSmith" }),
+        node("Tavily", { en: "Web search", fr: "Recherche web" }),
         node("Jira Cloud", { en: "Pre-filled ticket when the agent escalates", fr: "Ticket pré-rempli quand l'agent escalade" }),
       ]),
       layer({ en: "Retrieval", fr: "Recherche" }, [
@@ -149,7 +150,7 @@ export const caseStudies: CaseStudyData[] = [
     stack: [
       item("Frontend", "React, Vite"),
       item("Backend", { en: "Python, FastAPI, async SQLAlchemy, JWT", fr: "Python, FastAPI, SQLAlchemy async, JWT" }),
-      item({ en: "AI / agents", fr: "IA / agents" }, "LangGraph, NVIDIA Nemotron, LangSmith"),
+      item({ en: "AI / agents", fr: "IA / agents" }, "LangGraph, NVIDIA Nemotron, Tavily (web search), LangSmith"),
       item({ en: "Search", fr: "Recherche" }, "Elasticsearch (BM25, kNN, RRF), CrossEncoder"),
       item({ en: "Database", fr: "Base de données" }, "PostgreSQL"),
       item({ en: "Quality", fr: "Qualité" }, { en: "Playwright E2E tests (agent-to-agent), RAGAS benchmark", fr: "Tests E2E Playwright (agent-to-agent), benchmark RAGAS" }),
@@ -453,7 +454,7 @@ function study(input: {
     sections: [
       { kind: "architecture", id: "architecture", title: "Architecture", body: [input.overview], layers: input.layers },
       { kind: "stack", id: "technologies", title: "Technologies", items: input.stack },
-      { kind: "gallery", id: "gallery", title: { en: "Screenshots", fr: "Captures d'écran" } },
+      { kind: "gallery", id: "gallery", title: "Interface" },
     ],
   };
 }

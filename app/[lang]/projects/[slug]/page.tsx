@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { CaseStudySectionBody } from "@/components/projects/case-study-section";
 import { CaseStudyToc } from "@/components/projects/case-study-toc";
-import { ProjectGallery } from "@/components/projects/project-gallery";
+import { InterfaceTour } from "@/components/projects/interface-tour";
 import { ButtonLink } from "@/components/ui/button";
 import { TagList } from "@/components/ui/tag";
 import { defaultLocale, hasLocale } from "@/i18n/config";
@@ -16,7 +16,7 @@ import { getRenderableCaseStudySections } from "@/lib/case-study";
 import { getCaseStudy, getCaseStudySlugs, getContent, getProject } from "@/lib/content";
 import { serializeJsonLd } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
-import { cn, toneClass } from "@/lib/utils";
+import { SCREENSHOT_QUALITY, cn } from "@/lib/utils";
 
 export function generateStaticParams() {
   return getCaseStudySlugs().map((slug) => ({ slug }));
@@ -87,6 +87,8 @@ async function ProjectGalleryContent({ params }: { params: PageProps<"/[lang]/pr
   const sections = getRenderableCaseStudySections(study, project);
   const hasGallerySection = sections.some((section) => section.kind === "gallery");
   const hasContents = sections.length > 0;
+  // The Technologies section already lists the stack with each tool's role.
+  const hasStackSection = sections.some((section) => section.kind === "stack");
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -103,7 +105,7 @@ async function ProjectGalleryContent({ params }: { params: PageProps<"/[lang]/pr
     <article className="relative isolate">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
-      <header className="border-b border-line bg-raised/40 pt-(--nav-height)">
+      <header className="border-b border-fg pt-(--nav-height)">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
           <Link
             href={`/${locale}/#projects`}
@@ -118,17 +120,19 @@ async function ProjectGalleryContent({ params }: { params: PageProps<"/[lang]/pr
                 {dict.caseStudy.label}
                 {project.year && ` · ${project.year}`}
               </p>
-              <h1 className="mt-4 max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight text-fg sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 max-w-3xl text-6xl leading-[0.86] font-extrabold text-fg [font-stretch:62%] sm:text-7xl lg:text-8xl">
                 {project.title}
               </h1>
-              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted">{study?.tagline ?? project.description}</p>
+              <p className="mt-5 max-w-2xl font-serif text-xl leading-relaxed text-muted">{study?.tagline ?? project.description}</p>
               <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-subtle">
                 <span>{project.categories.join(" · ")}</span>
                 {project.context && <span>{project.context}</span>}
               </div>
-              <div className="mt-7">
-                <TagList items={project.technologies} />
-              </div>
+              {!hasStackSection && (
+                <div className="mt-7">
+                  <TagList items={project.technologies} />
+                </div>
+              )}
               {project.github && (
                 <a
                   href={project.github}
@@ -142,14 +146,15 @@ async function ProjectGalleryContent({ params }: { params: PageProps<"/[lang]/pr
             </div>
 
             {project.image && (
-              <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-line bg-surface shadow-xl shadow-ink/10">
+              <div className="group relative aspect-[16/10] overflow-hidden border border-line bg-surface">
                 <Image
+                  quality={SCREENSHOT_QUALITY}
                   src={project.image}
                   alt={`${project.title} — ${dict.caseStudy.cover}`}
                   fill
                   priority
                   sizes="(min-width: 1024px) 45vw, 100vw"
-                  className={cn("object-cover object-top", toneClass(project.imageTone))}
+                  className="object-cover object-top"
                 />
               </div>
             )}
@@ -160,7 +165,7 @@ async function ProjectGalleryContent({ params }: { params: PageProps<"/[lang]/pr
       <div
         className={cn(
           "mx-auto grid max-w-7xl gap-7 px-4 py-8 sm:px-6 sm:py-12 lg:gap-16 lg:px-8 lg:py-16",
-          hasContents && "lg:grid-cols-[15rem_minmax(0,1fr)]"
+          hasContents && "lg:grid-cols-[15rem_minmax(0,1fr)]",
         )}
       >
         {hasContents && (
@@ -186,7 +191,7 @@ async function ProjectGalleryContent({ params }: { params: PageProps<"/[lang]/pr
               <h2 id="screenshots-title" className="mb-7 text-3xl font-semibold tracking-tight text-fg sm:text-4xl">
                 {dict.caseStudy.screenshots}
               </h2>
-              <ProjectGallery images={project.gallery} />
+              <InterfaceTour images={project.gallery} />
             </section>
           )}
 

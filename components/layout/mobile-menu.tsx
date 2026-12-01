@@ -72,7 +72,6 @@ export function MobileMenu({ open, activeSection, onClose }: MobileMenuProps) {
           transition={{ duration: 0.3 }}
           className="fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-ink/95 backdrop-blur-2xl lg:hidden"
         >
-          <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid mask-fade-edges" />
 
           <div className="relative flex h-(--nav-height) shrink-0 items-center justify-between px-4 sm:px-6">
             <Logo onNavigate={onClose} />

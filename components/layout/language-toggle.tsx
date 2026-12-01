@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { localeNames, locales, rememberLocale, switchLocalePath, type Locale } from "@/i18n/config";
@@ -9,7 +8,8 @@ import { cn } from "@/lib/utils";
 
 /** Id of the section currently at the top of the viewport, to land on the same spot. */
 function currentSectionId() {
-  const offset = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-height")) * 16 || 72;
+  // Anchor jumps stop at scroll-padding-top, so a section just jumped to sits that far down.
+  const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 88;
   let current: string | null = null;
   for (const section of document.querySelectorAll<HTMLElement>("main section[id]")) {
     if (section.getBoundingClientRect().top <= offset + 1) current = section.id;
@@ -36,15 +36,14 @@ export function LanguageToggle({ className }: { className?: string }) {
     rememberLocale(target);
     const section = currentSectionId();
     const url = switchLocalePath(pathname, target) + (section ? `#${section}` : "");
-    // Let the indicator slide before the page changes.
-    window.setTimeout(() => window.location.assign(url), 180);
+    window.location.assign(url);
   }
 
   return (
     <div
       role="group"
       aria-label={dict.toggles.language}
-      className={cn("flex rounded-full border border-line-strong bg-raised/60 p-0.5", className)}
+      className={cn("flex items-center gap-1", className)}
     >
       {locales.map((value) => {
         const active = value === selected;
@@ -58,18 +57,11 @@ export function LanguageToggle({ className }: { className?: string }) {
             title={localeNames[value]}
             onClick={() => select(value)}
             className={cn(
-              "relative h-8 min-w-9 rounded-full px-2 font-mono text-[0.6875rem] font-semibold tracking-wider uppercase transition-colors duration-200",
-              active ? "text-ink" : "text-muted hover:text-fg",
+              "h-11 min-w-11 px-1 text-xs uppercase sm:h-9 sm:min-w-8 transition-colors duration-200",
+              active ? "font-semibold text-fg" : "text-muted hover:text-fg",
             )}
           >
-            {active && (
-              <motion.span
-                layoutId="language-indicator"
-                className="absolute inset-0 rounded-full bg-accent"
-                transition={{ type: "spring", bounce: 0.25, duration: 0.45 }}
-              />
-            )}
-            <span className="relative z-10">{value}</span>
+            {value}
           </button>
         );
       })}

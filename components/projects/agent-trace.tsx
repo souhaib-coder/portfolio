@@ -1,52 +1,51 @@
 "use client";
 
-import { useReducedMotion } from "motion/react";
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useState, type KeyboardEvent } from "react";
 import { localize } from "@/i18n/config";
 import { useI18n } from "@/i18n/locale-provider";
 import { cn, pad } from "@/lib/utils";
-import type { AgentTraceData } from "@/types";
+import type { AgentTraceData, ArchitectureLayer } from "@/types";
 
 /** Delay between two steps while the walkthrough plays. */
-const STEP_MS = 1900;
+const STEP_MS = 2000;
 /** The agent that pauses the graph to ask the user a question (human in the loop). */
 const HUMAN_IN_THE_LOOP = "clarifier";
 
-type NodeState = "active" | "waiting" | "done" | "queued" | "skipped";
+type StepState = "active" | "waiting" | "done" | "queued";
 
-const nodeStyles: Record<NodeState, { card: string; marker: string; label: string }> = {
-  active: { card: "border-accent/50 bg-accent/7", marker: "bg-accent", label: "text-accent" },
-  waiting: { card: "border-violet/60 bg-violet/8", marker: "bg-violet", label: "text-violet" },
-  done: { card: "border-accent/22 bg-raised/85", marker: "bg-accent-deep", label: "text-success" },
-  queued: { card: "border-line bg-raised/85", marker: "bg-line-strong", label: "text-subtle" },
-  skipped: { card: "border-line bg-raised/85 opacity-40", marker: "bg-line-strong", label: "text-subtle" },
-};
-
-const roundButton =
-  "inline-flex h-9 items-center justify-center rounded-full border border-line-strong bg-raised/60 text-fg transition-colors duration-200 hover:border-accent/50 motion-reduce:transition-none";
+const control =
+  "inline-flex h-9 items-center justify-center border border-plate-line px-3 text-xs text-plate-mute transition-colors hover:border-plate-ink hover:text-plate-ink motion-reduce:transition-none";
 
 /**
- * Step-by-step walkthrough of a supervised LangGraph agent graph, with
- * scenarios, play/pause and prev/next. Scripted: not connected to the system.
+ * The instrument plate of a case study: a scripted walkthrough of a supervised
+ * LangGraph agent graph (scenarios, play/pause, prev/next) linked to the
+ * architecture X-Ray. The current step lights the components it uses; selecting
+ * a component jumps to the first step that uses it. Not connected to the system.
  */
-export function AgentTrace({ trace: data }: { trace: AgentTraceData }) {
+export function AgentTrace({ trace: data, layers: allLayers = [] }: { trace: AgentTraceData; layers?: ArchitectureLayer[] }) {
   const { locale, dict } = useI18n();
   const t = dict.trace;
   const trace = useMemo(() => localize(data, locale), [data, locale]);
-  const reduceMotion = useReducedMotion();
   const baseId = useId();
-  const rootRef = useRef<HTMLDivElement>(null);
+  // The plate keeps it simple: only each layer's main component (its first node).
+  const layers = allLayers.map((layer) => ({ ...layer, nodes: layer.nodes.slice(0, 1) }));
 
   const [scenarioIndex, setScenarioIndex] = useState(0);
   const [step, setStep] = useState(0);
   const [playing, setPlaying] = useState(false);
+  /** Component picked in the X-Ray that the current scenario never uses. */
+  const [picked, setPicked] = useState<{ label: string; detail: string } | null>(null);
 
   const scenario = trace.scenarios[scenarioIndex];
   const steps = scenario.steps;
   const last = steps.length - 1;
   const current = steps[step].agent;
+  const uses = trace.uses ?? {};
+  const roles = new Map([trace.supervisor, ...trace.agents].map((agent) => [agent.id, agent.role]));
+  const lit = new Set(uses[current] ?? []);
+  const human = current === HUMAN_IN_THE_LOOP;
 
-  // Advance one step per tick; stop on the last step.
+  // Advance one step per tick while playing; stop on the last step. Playback only starts on request.
   useEffect(() => {
     if (!playing) return;
     const timer = window.setTimeout(() => {
@@ -57,52 +56,39 @@ export function AgentTrace({ trace: data }: { trace: AgentTraceData }) {
     return () => window.clearTimeout(timer);
   }, [playing, step, last]);
 
-  // Autoplay once when the trace scrolls into view; pause when it leaves.
-  const autoplayed = useRef(false);
-  useEffect(() => {
-    const element = rootRef.current;
-    if (!element || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !autoplayed.current && !reduceMotion) {
-          autoplayed.current = true;
-          setPlaying(true);
-        }
-        if (!entry.isIntersecting) setPlaying(false);
-      },
-      { threshold: 0.4 },
-    );
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, [reduceMotion]);
-
-  function play() {
-    if (step >= last) setStep(0);
-    setPlaying(true);
+  function goTo(index: number) {
+    setPicked(null);
+    setStep(Math.max(0, Math.min(last, index)));
   }
 
   function move(delta: number) {
     setPlaying(false);
-    setStep((value) => Math.max(0, Math.min(last, value + delta)));
+    goTo(step + delta);
+  }
+
+  function play() {
+    setPicked(null);
+    if (step >= last) setStep(0);
+    setPlaying(true);
   }
 
   function selectScenario(index: number) {
-    autoplayed.current = true;
+    setPlaying(false);
+    setPicked(null);
     setScenarioIndex(index);
     setStep(0);
-    setPlaying(!reduceMotion);
+  }
+
+  function pickComponent(label: string, detail: string) {
+    setPlaying(false);
+    const index = steps.findIndex((entry) => (uses[entry.agent] ?? []).includes(label));
+    if (index >= 0) goTo(index);
+    else setPicked({ label, detail });
   }
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLButtonElement>, index: number) {
     const count = trace.scenarios.length;
-    const targets: Record<string, number> = {
-      ArrowRight: index + 1,
-      ArrowDown: index + 1,
-      ArrowLeft: index - 1,
-      ArrowUp: index - 1,
-      Home: 0,
-      End: count - 1,
-    };
+    const targets: Record<string, number> = { ArrowRight: index + 1, ArrowLeft: index - 1, Home: 0, End: count - 1 };
     if (!(event.key in targets)) return;
     event.preventDefault();
     const target = (targets[event.key] + count) % count;
@@ -110,156 +96,179 @@ export function AgentTrace({ trace: data }: { trace: AgentTraceData }) {
     document.getElementById(`${baseId}-tab-${target}`)?.focus();
   }
 
-  const visited = new Set(steps.slice(0, step).map((entry) => entry.agent));
-  const inPath = new Set(steps.map((entry) => entry.agent));
-  function stateOf(id: string): NodeState {
-    if (id === current) return id === HUMAN_IN_THE_LOOP ? "waiting" : "active";
-    if (visited.has(id)) return "done";
-    return inPath.has(id) ? "queued" : "skipped";
+  function stateOf(index: number): StepState {
+    if (index < step) return "done";
+    if (index > step) return "queued";
+    return human ? "waiting" : "active";
   }
 
-  const supervisorState = stateOf(trace.supervisor.id);
   const atEnd = step >= last;
+  /** Half a column, in %: the progress line runs between the centres of the first and last stops. */
+  const half = 50 / steps.length;
 
   return (
-    <div ref={rootRef} className="relative flex min-w-0 flex-col border-t border-line bg-ink/60 lg:border-t-0 lg:border-l">
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
-
-      {/* Column headers */}
-      <div aria-hidden className="relative flex gap-4 px-7 pt-6 label-mono text-subtle">
-        <span className="sm:w-40 sm:shrink-0">{t.scenariosTitle}</span>
-        <span className="hidden sm:block">{t.requestTitle}</span>
+    <figure className="m-0 border border-plate-line bg-plate text-plate-ink">
+      {/* Title bar + scenarios */}
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-plate-line px-4 py-3 text-xs text-plate-mute sm:px-5">
+        <span className="font-mono font-medium text-plate-ink">{t.figure}</span>
+        <span>{t.scripted}</span>
+        <div role="tablist" aria-label={t.scenarios} className="flex flex-wrap gap-1.5 sm:ml-auto">
+          {trace.scenarios.map((entry, index) => {
+            const selected = index === scenarioIndex;
+            return (
+              <button
+                key={entry.label}
+                id={`${baseId}-tab-${index}`}
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                aria-controls={`${baseId}-panel`}
+                tabIndex={selected ? 0 : -1}
+                onClick={() => selectScenario(index)}
+                onKeyDown={(event) => handleTabKeyDown(event, index)}
+                className={cn(control, "h-8", selected && "border-plate-ink text-plate-ink")}
+              >
+                {entry.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Scenarios */}
-      <div className="relative flex flex-col px-7 pt-4">
-        <div className="flex flex-col gap-3 sm:flex-row sm:gap-4">
-          <div
-            role="tablist"
-            aria-label={t.scenarios}
-            aria-orientation="vertical"
-            className="flex flex-wrap gap-1.5 sm:w-40 sm:shrink-0 sm:flex-col sm:flex-nowrap sm:gap-2"
-          >
-            {trace.scenarios.map((entry, index) => {
-              const selected = index === scenarioIndex;
-              return (
+      <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${scenarioIndex}`} className="grid gap-7 p-4 sm:p-6">
+        {/* 1. What the user asked */}
+        <div className="max-w-xl border-l-2 border-plate-line pl-4">
+          <p className="font-mono text-xs text-plate-mute">
+            {t.sampleRequest} · {scenario.domain}
+          </p>
+          <p className="mt-1 font-serif text-xl leading-snug">“{scenario.query}”</p>
+        </div>
+
+        {/* 2. The path through the graph: one numbered stop per agent step, joined by a progress line */}
+        <ol className="relative grid gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
+          <span aria-hidden className="absolute top-[1.125rem] h-px bg-plate-line" style={{ left: `${half}%`, right: `${half}%` }} />
+          <span
+            aria-hidden
+            className={cn(
+              "absolute top-[1.125rem] h-px transition-[width] duration-300 motion-reduce:transition-none",
+              human ? "bg-plate-human" : "bg-plate-signal",
+            )}
+            style={{ left: `${half}%`, width: `${(100 - 2 * half) * (last > 0 ? step / last : 1)}%` }}
+          />
+          {steps.map((entry, index) => {
+            const state = stateOf(index);
+            const now = state === "active" || state === "waiting";
+            return (
+              <li key={`${entry.agent}-${index}`} className="relative flex min-w-0 flex-col items-center text-center">
                 <button
-                  key={entry.label}
-                  id={`${baseId}-tab-${index}`}
                   type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls={`${baseId}-panel`}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => selectScenario(index)}
-                  onKeyDown={(event) => handleTabKeyDown(event, index)}
+                  onClick={() => {
+                    setPlaying(false);
+                    goTo(index);
+                  }}
+                  aria-current={now ? "step" : undefined}
+                  aria-label={`${pad(index + 1)} ${entry.agent}: ${t.states[state]}`}
                   className={cn(
-                    "group flex min-h-9 items-center gap-2 rounded-full border px-3.5 text-left text-xs font-medium transition-colors duration-200 motion-reduce:transition-none sm:flex-col sm:items-start sm:gap-1 sm:rounded-xl sm:px-3 sm:py-2.5",
-                    selected
-                      ? "border-accent/50 bg-accent/10 text-accent"
-                      : "border-line-strong text-muted hover:border-accent/30 hover:text-fg",
+                    "relative z-10 grid size-9 place-items-center rounded-full border font-mono text-xs transition-colors duration-200 motion-reduce:transition-none",
+                    state === "done" && "border-plate-ink bg-plate-ink text-plate",
+                    state === "active" && "border-plate-signal bg-plate-signal text-plate",
+                    state === "waiting" && "border-plate-human bg-plate-human text-plate",
+                    state === "queued" && "border-plate-line bg-plate text-plate-mute hover:border-plate-mute",
                   )}
                 >
-                  <span className="hidden font-mono text-[10px] tracking-[0.12em] uppercase sm:block">
-                    <span className={selected ? "text-accent" : "text-subtle"}>{pad(index + 1)}</span>
-                    <span className="text-subtle"> · {entry.domain}</span>
-                  </span>
-                  <span className="leading-snug">{entry.label}</span>
+                  {state === "done" ? "✓" : pad(index + 1)}
                 </button>
-              );
-            })}
-          </div>
+                <span
+                  className={cn(
+                    "mt-2 max-w-full truncate font-mono text-xs sm:text-[0.8125rem]",
+                    now ? "text-plate-ink" : "text-plate-mute",
+                  )}
+                >
+                  {entry.agent}
+                </span>
+              </li>
+            );
+          })}
+        </ol>
 
-          {/* Request */}
-          <div className="flex min-w-0 flex-col justify-center gap-1 rounded-xl border border-line-strong bg-raised px-3.5 py-3 sm:flex-1">
-            <span className="font-mono text-[10px] tracking-[0.16em] text-subtle uppercase">
-              {t.sampleRequest} · {scenario.domain}
-            </span>
-            <span className="text-[15px] leading-[1.4] text-fg">“{scenario.query}”</span>
+        {/* 3. What happens at this step */}
+        <div
+          aria-live="polite"
+          className="grid gap-4 border border-plate-line bg-plate-2 p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-start sm:p-5"
+        >
+          <div className="min-w-0">
+            {picked ? (
+              <>
+                <p className="font-mono text-xs text-plate-mute">{t.xray}</p>
+                <p className="mt-1 text-lg font-semibold">{picked.label}</p>
+                <p className="mt-1 text-sm leading-relaxed text-plate-mute">{picked.detail}</p>
+              </>
+            ) : (
+              <>
+                <p className={cn("font-mono text-xs", human ? "text-plate-human" : "text-plate-signal")}>
+                  {t.step(step + 1, steps.length)} · {t.states[stateOf(step)]}
+                </p>
+                <p className="mt-1 text-lg font-semibold">
+                  <span className="font-mono">{current}</span>
+                  <span className="font-normal text-plate-mute"> · {roles.get(current)}</span>
+                </p>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-plate-mute">{steps[step].text}</p>
+              </>
+            )}
+          </div>
+          <div className="flex gap-1.5">
+            <button type="button" aria-label={t.prev} onClick={() => move(-1)} className={control}>
+              ◀
+            </button>
+            <button
+              type="button"
+              aria-label={playing ? t.pauseLabel : t.playLabel}
+              onClick={() => (playing ? setPlaying(false) : play())}
+              className={cn(control, "min-w-24 border-plate-ink font-mono text-plate-ink")}
+            >
+              <span aria-hidden>{playing ? `❚❚ ${t.pause}` : atEnd ? `↻ ${t.replay}` : `▶ ${t.play}`}</span>
+            </button>
+            <button type="button" aria-label={t.next} onClick={() => move(1)} className={control}>
+              ▶
+            </button>
           </div>
         </div>
 
-        <div id={`${baseId}-panel`} role="tabpanel" aria-labelledby={`${baseId}-tab-${scenarioIndex}`}>
-          {/* Graph */}
-          <div className="flex flex-col items-stretch pt-5">
-            <div
-              className={cn(
-                "flex w-[min(260px,100%)] items-center gap-2.5 self-center rounded-xl border px-3 py-2.5 transition-all duration-300 motion-reduce:transition-none",
-                nodeStyles[supervisorState].card,
-              )}
-            >
-              <span aria-hidden className={cn("size-[9px] shrink-0 rounded-[2px]", nodeStyles[supervisorState].marker)} />
-              <span className="flex min-w-0 flex-col gap-0.5">
-                <span className="font-mono text-[13px] text-fg">{trace.supervisor.id}</span>
-                <span className="text-[11.5px] leading-[1.35] text-muted">{trace.supervisor.role}</span>
-              </span>
-            </div>
-            <span aria-hidden className="h-3.5 w-px self-center bg-line-strong" />
-            <span aria-hidden className="mx-[10%] h-px bg-line-strong" />
-
-            <ul className="grid grid-cols-[repeat(auto-fit,minmax(96px,1fr))] gap-2">
-              {trace.agents.map((agent) => {
-                const state = stateOf(agent.id);
-                const styles = nodeStyles[state];
-                return (
-                  <li key={agent.id} className="flex flex-col items-center">
-                    <span
-                      aria-hidden
+        {/* 4. Architecture X-Ray: four equal tiles; the layers this step runs on light up */}
+        {layers.length > 0 && (
+          <div>
+            <p className="font-mono text-xs text-plate-mute">{t.xray}</p>
+            <p className="mt-1 mb-3 text-xs text-plate-mute">{t.xrayHint}</p>
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+              {layers.map((layer) =>
+                layer.nodes.map((node) => {
+                  const on = lit.has(node.label);
+                  return (
+                    <button
+                      key={node.label}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => pickComponent(node.label, node.detail)}
                       className={cn(
-                        "h-3.5 w-px transition-colors duration-300 motion-reduce:transition-none",
-                        state === "active" || state === "waiting" ? "bg-accent" : "bg-line-strong",
-                      )}
-                    />
-                    <div
-                      className={cn(
-                        "flex min-h-[108px] w-full flex-col gap-1.5 rounded-xl border p-2.5 transition-all duration-300 motion-reduce:transition-none",
-                        styles.card,
+                        "flex h-full flex-col items-start border bg-plate-2 px-3 py-3 text-left transition-[border-color,box-shadow] duration-150 motion-reduce:transition-none",
+                        on
+                          ? human
+                            ? "border-plate-human shadow-[inset_0_3px_0_var(--color-plate-human)]"
+                            : "border-plate-signal shadow-[inset_0_3px_0_var(--color-plate-signal)]"
+                          : "border-plate-line hover:border-plate-mute",
+                        picked?.label === node.label && "outline outline-1 outline-offset-2 outline-plate-ink outline-dashed",
                       )}
                     >
-                      <span className="flex items-center gap-[7px]">
-                        <span aria-hidden className={cn("size-2 shrink-0 rounded-[2px]", styles.marker)} />
-                        <span className="font-mono text-xs text-fg">{agent.id}</span>
-                      </span>
-                      <span className="text-[11.5px] leading-[1.35] text-muted">{agent.role}</span>
-                      <span className={cn("mt-auto font-mono text-[10px] tracking-[0.1em] uppercase", styles.label)}>
-                        {t.states[state]}
-                      </span>
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+                      <span className="font-mono text-xs text-plate-mute">{layer.title}</span>
+                      <span className="mt-1 text-sm font-medium">{node.label}</span>
+                    </button>
+                  );
+                }),
+              )}
+            </div>
           </div>
-
-          {/* Narration */}
-          <div aria-live="polite" className="mt-5 flex min-h-[84px] flex-col gap-1.5 border-t border-line pt-4">
-            <span className="font-mono text-[10px] tracking-[0.16em] text-accent uppercase">
-              {t.step(step + 1, steps.length)} · {current}
-            </span>
-            <span className="text-sm leading-[1.55] text-pretty text-fg">{steps[step].text}</span>
-          </div>
-        </div>
+        )}
       </div>
-
-      {/* Path + controls */}
-      <div className="relative mt-4 flex flex-wrap items-center justify-end gap-3 border-t border-line px-7 py-3.5 lg:mt-auto">
-        <div className="flex gap-1.5">
-          <button type="button" aria-label={t.prev} onClick={() => move(-1)} className={cn(roundButton, "w-9 text-sm")}>
-            ‹
-          </button>
-          <button
-            type="button"
-            aria-label={playing ? t.pauseLabel : t.playLabel}
-            onClick={() => (playing ? setPlaying(false) : play())}
-            className={cn(roundButton, "px-3.5 font-mono text-[0.6875rem]")}
-          >
-            <span aria-hidden>{playing ? `❚❚ ${t.pause}` : atEnd ? `↻ ${t.replay}` : `▶ ${t.play}`}</span>
-          </button>
-          <button type="button" aria-label={t.next} onClick={() => move(1)} className={cn(roundButton, "w-9 text-sm")}>
-            ›
-          </button>
-        </div>
-      </div>
-    </div>
+    </figure>
   );
 }

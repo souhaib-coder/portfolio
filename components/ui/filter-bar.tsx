@@ -34,7 +34,7 @@ export function FilterBar<T extends string>({ label, options, value, onChange, c
               aria-pressed={active}
               onClick={() => onChange(option)}
               className={cn(
-                "relative rounded-full px-3.5 py-1.5 font-mono text-xs whitespace-nowrap transition-colors duration-200 sm:px-4",
+                "relative min-h-11 rounded-full px-3.5 py-1.5 font-mono text-xs whitespace-nowrap sm:min-h-0 transition-colors duration-200 sm:px-4",
                 active ? "text-ink" : "text-muted hover:text-fg",
               )}
             >

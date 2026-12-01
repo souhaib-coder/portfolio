@@ -23,7 +23,7 @@ export const experiences: ExperienceData[] = [
         en: "Internal support requests live scattered across PDFs and Jira tickets. Answering them consistently required an agent able to retrieve the right context and escalate when unsure.",
         fr: "Les demandes de support interne sont dispersées dans des PDF et des tickets Jira. Y répondre de façon cohérente demandait un agent capable de récupérer le bon contexte et d'escalader en cas de doute.",
       } as const,
-    technologies: ["Python", "LangGraph", "NVIDIA Nemotron", "Elasticsearch", "FastAPI", "PostgreSQL", "React", "Docker", "LangSmith", "Playwright"],
+    technologies: ["Python", "LangGraph", "NVIDIA Nemotron", "Elasticsearch", "Tavily", "FastAPI", "PostgreSQL", "React", "Docker", "LangSmith", "Playwright"],
     responsibilities: [
       {
         en: "Designed and shipped a multi-agent RAG assistant (LangGraph, 6 agents) that answers internal IT support requests and escalates to a human when unsure.",

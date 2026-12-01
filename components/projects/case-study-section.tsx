@@ -1,5 +1,7 @@
+import { AgentTrace } from "@/components/projects/agent-trace";
 import { ArchitectureDiagram } from "@/components/projects/architecture-diagram";
-import { ProjectGallery } from "@/components/projects/project-gallery";
+import { InterfaceTour } from "@/components/projects/interface-tour";
+import { cgiTrace } from "@/data/cgi-trace";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { CaseStudySection, Project } from "@/types";
 
@@ -14,7 +16,12 @@ export function CaseStudySectionBody({ section, project, dict }: { section: Case
         <>
           <Prose paragraphs={section.body} />
           <div className="mt-8">
-            <ArchitectureDiagram layers={section.layers} label={dict.caseStudy.diagramLabel} caption={dict.caseStudy.diagramCaption} />
+            {/* The CGI agent's architecture is shown as its instrument plate, linked to the live trace. */}
+            {project.slug === cgiTrace.slug ? (
+              <AgentTrace trace={cgiTrace} layers={section.layers} />
+            ) : (
+              <ArchitectureDiagram layers={section.layers} label={dict.caseStudy.diagramLabel} caption={dict.caseStudy.diagramCaption} />
+            )}
           </div>
         </>
       );
@@ -62,7 +69,7 @@ export function CaseStudySectionBody({ section, project, dict }: { section: Case
               <li key={indicator.name} className="panel p-5">
                 <p className="flex items-baseline justify-between gap-3">
                   <span className="font-display text-2xl font-medium tracking-tight text-accent">{indicator.name}</span>
-                  <span className="text-right font-mono text-[0.6875rem] text-subtle">{indicator.fullName}</span>
+                  <span className="text-right font-mono text-xs text-subtle">{indicator.fullName}</span>
                 </p>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{indicator.description}</p>
               </li>
@@ -75,7 +82,7 @@ export function CaseStudySectionBody({ section, project, dict }: { section: Case
       return (
         <>
           {section.body && <Prose paragraphs={section.body} />}
-          {project.gallery && <ProjectGallery images={project.gallery} />}
+          {project.gallery && <InterfaceTour images={project.gallery} />}
         </>
       );
   }
@@ -84,7 +91,7 @@ export function CaseStudySectionBody({ section, project, dict }: { section: Case
 function Prose({ paragraphs, bullets }: { paragraphs: string[]; bullets?: string[] }) {
   if (paragraphs.length === 0 && !bullets?.length) return null;
   return (
-    <div className="mb-8 max-w-3xl space-y-5 text-lg leading-relaxed text-muted last:mb-0">
+    <div className="mb-8 max-w-3xl space-y-5 font-serif text-xl leading-relaxed text-muted last:mb-0">
       {paragraphs.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>
       ))}
