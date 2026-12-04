@@ -8,15 +8,15 @@ export const experiences: ExperienceData[] = [
     role: { en: "Artificial Intelligence Intern", fr: "Stagiaire en intelligence artificielle" },
     type: "internship",
     title: {
-      en: "Production-grade RAG agent for internal IT support",
-      fr: "Agent RAG de niveau production pour le support IT interne",
+      en: "Multi-agent RAG for internal IT support",
+      fr: "Agent RAG multi-agents pour le support IT interne",
     },
     start: "2026-07",
     end: "2026-08",
     location: { en: "Casablanca, Morocco", fr: "Casablanca, Maroc" },
     context: {
-      en: "Internship at CGI: designed and shipped a multi-agent RAG system used to answer internal IT support requests.",
-      fr: "Stage chez CGI : conception et livraison d'un système RAG multi-agents utilisé pour répondre aux demandes de support IT internes.",
+      en: "Internship at CGI: designed a multi-agent RAG system intended to answer internal IT support requests.",
+      fr: "Stage chez CGI : conception d'un système RAG multi-agents destiné à répondre aux demandes de support IT internes.",
     },
     problem:
       {
@@ -26,16 +26,16 @@ export const experiences: ExperienceData[] = [
     technologies: ["Python", "LangGraph", "NVIDIA Nemotron", "Elasticsearch", "Tavily", "FastAPI", "PostgreSQL", "React", "Docker", "LangSmith", "Playwright"],
     responsibilities: [
       {
-        en: "Designed and shipped a multi-agent RAG assistant (LangGraph, 6 agents) that answers internal IT support requests and escalates to a human when unsure.",
-        fr: "Conception et livraison d'un assistant RAG multi-agents (LangGraph, 6 agents) qui répond aux demandes de support IT interne et escalade vers un humain en cas de doute.",
+        en: "Designed a multi-agent RAG assistant (LangGraph, 6 agents) intended to answer internal IT support requests, with escalation to a human when unsure.",
+        fr: "Conception d'un assistant RAG multi-agents (LangGraph, 6 agents) destiné à répondre aux demandes de support IT interne, avec escalade vers un humain en cas de doute.",
       },
       {
         en: "Built hybrid search (Elasticsearch BM25 + kNN, reranking) over the PDF documentation and Jira ticket history.",
         fr: "Mise en place d'une recherche hybride (Elasticsearch BM25 + kNN, reranking) sur la documentation PDF et l'historique des tickets Jira.",
       },
       {
-        en: "Delivered it end to end: FastAPI backend, React chat with human-in-the-loop validation, Docker deployment, LangSmith tracing and Playwright end-to-end tests (agent-to-agent).",
-        fr: "Livraison de bout en bout : backend FastAPI, chat React avec validation humaine (human-in-the-loop), déploiement Docker, tracing LangSmith et tests end-to-end Playwright (agent-to-agent).",
+        en: "Developed it end to end: FastAPI backend, React chat with human-in-the-loop validation, Docker deployment, LangSmith tracing and Playwright end-to-end tests (agent-to-agent).",
+        fr: "Développement de bout en bout : backend FastAPI, chat React avec validation humaine (human-in-the-loop), déploiement Docker, tracing LangSmith et tests end-to-end Playwright (agent-to-agent).",
       },
     ],
     projectSlug: "cgi-agentic-rag",
@@ -62,15 +62,15 @@ export const experiences: ExperienceData[] = [
         en: "Sales reporting was manual and slow, and demand planning needed a reliable, data-backed forecast instead of gut feeling.",
         fr: "Le reporting des ventes était manuel et lent, et la planification de la demande nécessitait une prévision fiable fondée sur la donnée plutôt que sur l'intuition.",
       } as const,
-    technologies: ["Python", "Pandas", "Scikit-learn", "Matplotlib", "Seaborn"],
+    technologies: ["Python", "Pandas", "Scikit-learn", "XGBoost", "LightGBM", "Matplotlib", "Seaborn"],
     responsibilities: [
       {
-        en: "Built a Python data pipeline automating the extraction, cleaning and transformation of 500 MB of multi-source sales data for faster, more reliable annual reporting.",
-        fr: "Mise en place d'un pipeline de données Python automatisant l'extraction, le nettoyage et la transformation de 500 Mo de données de vente multi-sources, pour un reporting annuel plus rapide et fiable.",
+        en: "Built a Python data pipeline automating the extraction, cleaning and transformation of multi-source sales data for faster, more reliable annual reporting.",
+        fr: "Mise en place d'un pipeline de données Python automatisant l'extraction, le nettoyage et la transformation de données de vente multi-sources, pour un reporting annuel plus rapide et fiable.",
       },
       {
-        en: "Built and benchmarked 13 machine learning models with Scikit-learn to select the best sales-forecasting model.",
-        fr: "Construction et comparaison de 13 modèles de machine learning avec Scikit-learn pour retenir le meilleur modèle de prévision des ventes.",
+        en: "Built and compared 13 regression models with Scikit-learn, XGBoost and LightGBM for sales forecasting.",
+        fr: "Construction et comparaison de 13 modèles de régression avec Scikit-learn, XGBoost et LightGBM pour la prévision des ventes.",
       },
       {
         en: "Analysed historical and seasonal trends and reported forecast accuracy to support demand planning (Matplotlib, Seaborn).",

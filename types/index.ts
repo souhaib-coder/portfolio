@@ -161,8 +161,6 @@ export interface EducationData {
   shortName?: string;
   program: Text;
   status: Text;
-  /** Highlights the entry as ongoing. */
-  ongoing?: boolean;
   start?: PartialDate;
   end?: PartialDate | null;
   location?: Text;

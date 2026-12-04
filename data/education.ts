@@ -11,10 +11,9 @@ export const education: EducationData[] = [
       en: "Engineering Degree: Computer Science & Emerging Technologies (2ITE)",
       fr: "Cycle d'ingénieur : Informatique et Technologies Émergentes (2ITE)",
     },
-    status: { en: "Third and final year, in progress — diploma expected July 2027", fr: "Troisième et dernière année, en cours — diplôme prévu en juillet 2027" },
-    ongoing: true,
+    status: { en: "Final year, in progress", fr: "Dernière année, en cours" },
     start: "2024-09",
-    end: "2027-07",
+    end: "2027-06",
     location: { en: "El Jadida, Morocco", fr: "El Jadida, Maroc" },
     highlights: [
       {
@@ -24,8 +23,8 @@ export const education: EducationData[] = [
       { en: "Business Intelligence, Advanced Databases, Cloud Computing", fr: "Business Intelligence, Bases de données avancées, Cloud computing" },
     ],
     description: {
-      en: "Engineering cycle in computer science and emerging technologies, with a personal focus on data and AI. Top 10% of the cohort.",
-      fr: "Cycle ingénieur en informatique et technologies émergentes, avec une orientation personnelle vers la data et l'IA. Top 10% de la promotion.",
+      en: "Engineering cycle in computer science and emerging technologies, with a personal focus on data and AI.",
+      fr: "Cycle ingénieur en informatique et technologies émergentes, avec une orientation personnelle vers la data et l'IA.",
     },
   },
   {

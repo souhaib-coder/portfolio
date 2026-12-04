@@ -14,7 +14,7 @@ export const socials: SocialLink[] = [
   {
     platform: "linkedin",
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/souhaib-s-837888254",
+    href: "https://www.linkedin.com/in/souhaib-sellab",
     handle: "Souhaib Sellab",
   },
   {

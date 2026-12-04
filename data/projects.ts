@@ -179,12 +179,8 @@ export const projects: ProjectData[] = [
     featured: false,
     year: 2026,
     highlights: [
-      { en: "Insertion sector: 96.1% accuracy (LightGBM)", fr: "Secteur d'insertion : 96,1 % d'accuracy (LightGBM)" },
-      { en: "Time to first job: 98.3% accuracy (XGBoost)", fr: "Délai d'insertion : 98,3 % d'accuracy (XGBoost)" },
-      {
-        en: "Career trajectory: 81.1% · similar profiles: Precision@5 94.1%",
-        fr: "Trajectoire : 81,1 % · profils similaires : Precision@5 94,1 %",
-      },
+      { en: "361 graduate profiles collected and processed", fr: "361 profils de lauréats collectés et traités" },
+      { en: "Prediction of insertion sector, time to first job and career trajectory", fr: "Prédiction du secteur d'insertion, du délai et de la trajectoire" },
       { en: "LLM normalisation + star-schema data warehouse", fr: "Normalisation par LLM + data warehouse en étoile" },
     ],
     gallery: [
@@ -252,7 +248,7 @@ export const projects: ProjectData[] = [
       en: "5 forecasting models (RF, GRU, LSTM, baselines) under rolling backtests.",
       fr: "5 modèles (RF, GRU, LSTM, baselines) comparés en backtest glissant.",
     },
-    context: { en: "Internship · Danone Casablanca", fr: "Stage · Danone Casablanca" },
+    context: { en: "Version rebuilt on synthetic data, based on the Danone internship", fr: "Version reconstruite sur données synthétiques, d'après le stage Danone" },
     categories: ["AI", "Data"],
     technologies: ["Python", "PyTorch", "Scikit-learn", "Pandas", "NumPy", "Matplotlib"],
     image: "/projects/live/demand-forecasting-ml/01_model_comparison.png",

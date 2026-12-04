@@ -31,57 +31,60 @@ export function ExperienceCard({ experience }: { experience: Experience }) {
         <span className="size-[7px] rounded-full bg-accent" />
       </span>
 
-      <article className="panel p-6 transition-colors duration-300 hover:border-line-strong sm:p-8 md:col-span-3 md:ml-10">
-        <p className="flex flex-wrap items-center gap-2">
-          <span className="rounded border border-line bg-raised px-2.5 py-1 font-mono text-xs text-muted">
-            {t.types[experience.type]}
-          </span>
-          {experience.team && <span className="font-mono text-xs text-subtle">{experience.team}</span>}
-          {experience.location && <span className="font-mono text-xs text-subtle">{experience.location}</span>}
-        </p>
-        <h3 className="mt-4 flex flex-wrap items-center gap-3.5">
-          <CompanyLogo company={experience.company} />
-          <span className="font-display text-2xl font-medium tracking-tight text-fg sm:text-3xl">{experience.company}</span>
-        </h3>
-        <p className="mt-2 text-base text-muted sm:text-lg">
-          <span className="text-fg/90">{experience.role}</span> · {experience.title}
-        </p>
+      {/* Same anatomy as the project and certification cards: a ruled header, then the body. */}
+      <article className="border border-line bg-surface transition-colors duration-300 hover:border-line-strong md:col-span-3 md:ml-10">
+        <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-b border-line px-6 py-4 sm:px-8">
+          <h3 className="flex items-center gap-3">
+            <CompanyLogo company={experience.company} />
+            <span className="text-3xl leading-tight font-semibold text-fg [font-stretch:80%]">{experience.company}</span>
+          </h3>
+          <p className="font-mono text-xs tracking-[0.12em] text-subtle uppercase">
+            {[t.types[experience.type], experience.team, experience.location].filter(Boolean).join(" · ")}
+          </p>
+        </header>
 
-        {experience.responsibilities.length > 0 && (
-          <ul className="mt-6 space-y-2.5" aria-label={t.responsibilities}>
-            {experience.responsibilities.map((item) => (
-              <li key={item} className="flex gap-3 font-serif text-base leading-relaxed text-muted">
-                <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-line-strong" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        )}
+        <div className="p-6 sm:p-8">
+          <p className="text-base sm:text-lg">
+            <span className="font-medium text-fg">{experience.role}</span>
+            <span className="text-muted"> · {experience.title}</span>
+          </p>
 
-        {experience.results.length > 0 && (
-          <ul className="mt-5 space-y-2.5" aria-label={t.results}>
-            {experience.results.map((item) => (
-              <li key={item} className="flex gap-3 text-[0.9375rem] leading-relaxed text-fg">
-                <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-success" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        )}
+          {experience.responsibilities.length > 0 && (
+            <ul className="mt-5 space-y-2.5" aria-label={t.responsibilities}>
+              {experience.responsibilities.map((item) => (
+                <li key={item} className="flex gap-3 font-serif text-base leading-relaxed text-muted">
+                  <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
 
-        <div className="mt-6">
-          <TagList items={experience.technologies} />
+          {experience.results.length > 0 && (
+            <ul className="mt-5 space-y-2.5" aria-label={t.results}>
+              {experience.results.map((item) => (
+                <li key={item} className="flex gap-3 text-[0.9375rem] leading-relaxed text-fg">
+                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-fg" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <div className="mt-6">
+            <TagList items={experience.technologies} />
+          </div>
+
+          {experience.projectSlug && (
+            <Link
+              href={`/${locale}/projects/${experience.projectSlug}`}
+              className="group mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-accent sm:min-h-6"
+            >
+              {t.readCaseStudy}
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
+            </Link>
+          )}
         </div>
-
-        {experience.projectSlug && (
-          <Link
-            href={`/${locale}/projects/${experience.projectSlug}`}
-            className="group mt-6 inline-flex min-h-11 sm:min-h-6 items-center gap-2 text-sm font-medium text-accent"
-          >
-            {t.readCaseStudy}
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden />
-          </Link>
-        )}
       </article>
     </div>
   );

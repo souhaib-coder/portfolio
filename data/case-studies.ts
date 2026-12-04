@@ -183,9 +183,9 @@ export const caseStudies: CaseStudyData[] = [
         }),
       ]),
       layer({ en: "Models", fr: "Modèles" }, [
-        node("LightGBM", { en: "Insertion sector 96.1% · career trajectory 81.1%", fr: "Secteur d'insertion 96,1 % · trajectoire 81,1 %" }),
-        node("XGBoost", { en: "Time to first job 98.3%", fr: "Délai d'insertion 98,3 %" }),
-        node("KNN (cosine)", { en: "Similar profiles, Precision@5 94.1%", fr: "Profils similaires, Precision@5 94,1 %" }),
+        node("LightGBM", { en: "Insertion sector · career trajectory", fr: "Secteur d'insertion · trajectoire" }),
+        node("XGBoost", { en: "Time to first job", fr: "Délai d'insertion" }),
+        node("KNN (cosine)", { en: "Similar profiles", fr: "Profils similaires" }),
       ]),
       layer({ en: "Application", fr: "Application" }, [
         node("FastAPI", { en: "Async REST API, auth, joblib models loaded at startup (lifespan)", fr: "API REST async, auth, modèles joblib chargés au démarrage (lifespan)" }),

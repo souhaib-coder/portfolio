@@ -99,7 +99,7 @@ export function TechExplorer({ groups }: { groups: TechGroup[] }) {
   return (
     <div>
       {/* Category tabs */}
-      <div className="-mx-4 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
+      <div className="-mx-4 [scrollbar-width:none] overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
         <div
           role="tablist"
           aria-label={t.categoriesLabel}
@@ -122,7 +122,7 @@ export function TechExplorer({ groups }: { groups: TechGroup[] }) {
                 onClick={() => selectTab(index)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
                 className={cn(
-                  "relative min-h-11 rounded-full px-3.5 py-2 text-[0.8125rem] whitespace-nowrap sm:min-h-0 transition-colors duration-200 sm:px-4",
+                  "relative min-h-11 rounded-full px-3.5 py-2 text-[0.8125rem] whitespace-nowrap transition-colors duration-200 sm:min-h-0 sm:px-4",
                   active ? "text-ink" : "text-muted hover:text-fg",
                 )}
               >

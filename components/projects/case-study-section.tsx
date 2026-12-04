@@ -37,7 +37,7 @@ export function CaseStudySectionBody({ section, project, dict }: { section: Case
                 <ul className="space-y-2.5">
                   {group.items.map((item) => (
                     <li key={item} className="flex gap-3 text-[0.9375rem] leading-relaxed text-muted">
-                      <span aria-hidden className="mt-2.5 h-px w-3 shrink-0 bg-accent" />
+                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
                       {item}
                     </li>
                   ))}
@@ -99,7 +99,7 @@ function Prose({ paragraphs, bullets }: { paragraphs: string[]; bullets?: string
         <ul className="space-y-3 pt-2">
           {bullets.map((bullet) => (
             <li key={bullet} className="flex gap-3 text-base text-fg/90">
-              <span aria-hidden className="mt-3 h-px w-4 shrink-0 bg-accent" />
+              <span aria-hidden className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
               {bullet}
             </li>
           ))}

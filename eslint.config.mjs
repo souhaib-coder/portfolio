@@ -21,6 +21,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Claude Code skills (third-party tooling, not site code).
     ".claude/**",
+    ".agents/**",
   ]),
 ]);
 

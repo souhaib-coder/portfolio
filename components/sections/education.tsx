@@ -52,7 +52,6 @@ interface EducationCardProps {
 function EducationCard({ entry, locale, dict, featured = false }: EducationCardProps) {
   const Icon = icons[entry.kind];
   const label = dict.education.kinds[entry.kind];
-  const ongoing = Boolean(entry.ongoing);
   const customLogo = SchoolLogo({ shortName: entry.shortName, featured });
 
   return (
@@ -79,13 +78,7 @@ function EducationCard({ entry, locale, dict, featured = false }: EducationCardP
         <div>
           <div className="flex flex-wrap items-center gap-3">
             <span className="label-mono text-accent">{label}</span>
-            <span
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-2.5 py-1 font-mono text-xs",
-                ongoing ? "border-success/30 bg-success/10 text-success" : "border-line bg-raised/60 text-muted",
-              )}
-            >
-              {ongoing && <span aria-hidden className="size-1.5 rounded-full bg-success" />}
+            <span className="inline-flex items-center border border-line bg-raised/60 px-2.5 py-1 font-mono text-xs text-muted">
               {entry.status}
             </span>
           </div>
@@ -108,7 +101,7 @@ function EducationCard({ entry, locale, dict, featured = false }: EducationCardP
             <ul className="mt-5 space-y-2">
               {entry.highlights.map((item) => (
                 <li key={item} className="flex gap-3 text-sm text-muted">
-                  <span aria-hidden className="mt-2 h-px w-3 shrink-0 bg-line-strong" />
+                  <span aria-hidden className="mt-[0.45rem] size-1.5 shrink-0 rounded-full bg-accent" />
                   {item}
                 </li>
               ))}

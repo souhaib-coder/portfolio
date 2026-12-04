@@ -37,8 +37,8 @@ export const profile = {
     { value: { en: "Jan 2027", fr: "Janv. 2027" }, label: { en: "Available for a 6-month PFE", fr: "Disponible pour un PFE de 6 mois" } },
   ] as { value: Text; label: Text }[],
   lookingFor: {
-    en: "A 6-month PFE internship in Data Science, Data Engineering or BI — on-site El Jadida / Casablanca, or remote within Morocco.",
-    fr: "Un stage PFE de 6 mois en Data Science, Data Engineering ou BI — sur site El Jadida / Casablanca, ou en remote au Maroc.",
+    en: "A 6-month PFE internship in Data Science, Data Engineering or BI — on-site, remote or hybrid.",
+    fr: "Un stage PFE de 6 mois en Data Science, Data Engineering ou BI — sur site, en remote ou en hybride.",
   } as Text,
   location: { en: "El Jadida, Morocco", fr: "El Jadida, Maroc" } as Text,
   languages: [
@@ -59,7 +59,7 @@ export const profile = {
   /**
    * CV under /public, one file per language: the button downloads the one of the
    * page's language. `null` hides the "Download CV" button.
-   * shortcut: the only CV in the repo is the English one, so French visitors get it too; set `fr` once a French PDF is in /public/cv.
+   * Both are generated with career-ops from main_fr.tex (Data & AI versions).
    */
-  cvPath: { en: "/cv/CV_Souhaib_Sellab.pdf", fr: "/cv/CV_Souhaib_Sellab.pdf" } as Text | null,
+  cvPath: { en: "/cv/CV_Souhaib_Sellab_Data_AI_EN.pdf", fr: "/cv/CV_Souhaib_Sellab_Data_IA_FR.pdf" } as Text | null,
 };
